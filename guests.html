@@ -1,0 +1,2877 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064875">
+  <title>Familienportal | ErlebnisWald Trappenkamp</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #064875;
+      --deep: #033557;
+      --leaf: #77b82a;
+      --paper: #f3f6f7;
+      --ink: #263746;
+      --muted: #647583;
+      --line: #dce4e9;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(119, 184, 42, .5); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    header { color: #fff; background: var(--forest); }
+    .header-inner, main { width: min(1050px, calc(100% - 36px)); margin: 0 auto; }
+    .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: #fff; font-weight: 800; letter-spacing: .1em; text-decoration: none; }
+    nav { display: flex; gap: 18px; }
+    nav a { color: #fff; font-size: 13px; font-weight: 700; }
+    main { padding: 46px 0 64px; }
+    .intro { max-width: 700px; margin-bottom: 26px; }
+    .eyebrow { color: #5b9420; font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 10px 0; color: var(--deep); font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
+    h2 { margin: 0 0 12px; color: var(--forest); font-size: 21px; }
+    p { line-height: 1.55; }
+    .muted { color: var(--muted); }
+    .panel, .booking { padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(6,72,117,.06); }
+    .login { max-width: 500px; }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 6px; color: #394b59; font-size: 13px; font-weight: 700; }
+    input, textarea, select { width: 100%; padding: 11px 12px; color: var(--ink); background: #fff; border: 1px solid #cbd6dc; border-radius: 8px; }
+    textarea { min-height: 82px; resize: vertical; }
+    button { min-height: 42px; padding: 9px 15px; color: #fff; background: var(--forest); border: 0; border-radius: 8px; font-weight: 750; }
+    button:hover { background: var(--deep); }
+    button:disabled { opacity: .6; cursor: wait; }
+    .secondary { color: var(--forest); background: #edf5df; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .topline h2 { margin: 0; }
+    .booking-list { display: grid; gap: 14px; }
+    .booking h3 { margin: 0; color: var(--forest); font-size: 18px; }
+    .portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .portal-grid h2 { margin-bottom: 8px; }
+    .news-list, .message-list { display: grid; gap: 10px; }
+    .news-card, .message-card { padding: 14px; background: #f8fafb; border: 1px solid var(--line); border-radius: 10px; }
+    .news-card h3, .message-card h3 { margin: 5px 0; color: var(--forest); font-size: 16px; }
+    .news-card p, .message-card p { margin: 8px 0 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .news-meta { color: #5b9420; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .community-form { margin: 14px 0 20px; }
+    .community-form button { justify-self: start; }
+    .community-form h3 { margin: 18px 0 0; color: var(--forest); font-size: 16px; }
+    .assortment { margin-bottom: 20px; }
+    .assortment h3 { margin: 20px 0 8px; color: var(--forest); font-size: 18px; }
+    .assortment h4 { margin: 14px 0 8px; color: #526457; font-size: 14px; }
+    .assortment-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .assortment-item { min-width: 0; padding: 14px; background: #f8faf5; border: 1px solid #dce8ce; border-radius: 10px; overflow-wrap: anywhere; }
+    .assortment-item h5 { margin: 0; color: var(--forest); font-size: 15px; }
+    .assortment-item p { margin: 6px 0 0; font-size: 13px; }
+    .assortment-item ul { margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+    .catering-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .catering-fields > label { max-width: 520px; margin: 14px 0; }
+    .assortment-item label { margin-top: 10px; }
+    .catering-request { margin-top: 12px; padding: 12px; background: #f8faf5; border-radius: 8px; }
+    .catering-request p { margin: 5px 0; }
+    .kids-entry { margin-bottom: 20px; background: #f3fae9; border-top: 4px solid var(--leaf); }
+    .kids-entry p { max-width: 720px; }
+    .kids-panel { overflow: hidden; background: #f5f9e9; border-top: 6px solid var(--leaf); }
+    .kids-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 220px); align-items: center; gap: 16px; padding: clamp(20px, 4vw, 34px); color: #fff; background: linear-gradient(120deg, #064875, #075e7e); border-radius: 42px 8px 42px 8px; }
+    .kids-hero .eyebrow { color: #d3ef9c; }
+    .kids-hero h2 { margin: 8px 0; color: #fff; font-family: Georgia, serif; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+    .kids-hero p { max-width: 620px; margin-bottom: 0; }
+    .kids-hero-art { display: block; width: 100%; height: auto; }
+    .kids-choose { margin: 30px 0 4px; color: var(--forest); font-family: Georgia, serif; font-size: clamp(24px, 3vw, 30px); }
+    .kids-activities { display: grid; gap: 18px; margin: 16px 0 0; }
+    .kids-activity-group { overflow: hidden; background: #fff; border: 1px solid #d6e5cb; border-radius: 26px 6px 26px 6px; box-shadow: 0 7px 20px rgba(6,72,117,.07); }
+    .kids-group-header { padding: 17px 20px; color: #fff; background-color: var(--forest); background-position: center; background-size: cover; }
+    .kids-group-play .kids-group-header { background-image: linear-gradient(90deg, rgba(3,53,87,.98) 0%, rgba(3,53,87,.89) 56%, rgba(3,53,87,.45) 100%), url("/assets/track-photos/extra-fox.jpg"); }
+    .kids-group-nature .kids-group-header { background-image: linear-gradient(90deg, rgba(3,53,87,.98) 0%, rgba(3,53,87,.89) 56%, rgba(3,53,87,.45) 100%), url("/assets/track-photos/extra-squirrel.jpg"); }
+    .kids-group-create .kids-group-header { background-image: linear-gradient(90deg, rgba(3,53,87,.98) 0%, rgba(3,53,87,.89) 56%, rgba(3,53,87,.45) 100%), url("/assets/track-photos/extra-deer.jpg"); }
+    .kids-group-header h4 { margin: 0; color: #dcf4ac; font-family: Georgia, serif; font-size: 20px; }
+    .kids-group-header p { margin: 4px 0 0; color: #fff; font-size: 13px; line-height: 1.4; }
+    .kids-group-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+    .kids-activities button { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 9px; min-width: 0; min-height: 86px; padding: 10px; color: var(--forest); background: #f5faed; border: 2px solid #dceacb; border-radius: 16px 4px 16px 4px; text-align: left; }
+    .kids-activities button:hover { background: #e9f5da; border-color: #77a72c; }
+    .kids-activities button[aria-pressed="true"] { color: #fff; background: var(--forest); border-color: var(--forest); box-shadow: inset 0 -4px 0 #91c83e; }
+    .kids-icon { display: grid; place-items: center; width: 42px; height: 42px; background: #dcedc5; border-radius: 50%; font-size: 23px; }
+    .kids-activities strong, .kids-activities small { display: block; overflow-wrap: anywhere; }
+    .kids-activities small { margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.25; }
+    .kids-activity, .quiz { max-width: none; margin: 20px 0; padding: clamp(18px, 3vw, 28px); background: #fff; border: 1px solid #dfe9d2; border-top: 5px solid var(--leaf); border-radius: 20px 5px 20px 5px; box-shadow: 0 8px 24px rgba(6,72,117,.06); }
+    .kids-activity h3, .quiz h3 { margin-top: 0; color: var(--forest); font-family: Georgia, serif; font-size: clamp(23px, 3vw, 28px); }
+    .forest-game-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .forest-game-options button[aria-pressed="true"] { color: #fff; background: var(--forest); }
+    .forest-game-options .secondary:hover { background: #dceec7; }
+    .forest-game-options button[aria-pressed="true"]:hover { background: var(--deep); }
+    .forest-game-audio { width: min(100%, 420px); }
+    .forest-game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 480px; padding: 12px; background: #dcefc8; border-radius: 16px; }
+    .forest-game-grid button { min-width: 0; min-height: 65px; padding: 5px; color: var(--deep); background: #f9f7de; border: 2px solid #aacb83; font-size: clamp(22px, 5vw, 34px); }
+    .forest-game-grid button:hover { background: #fff; }
+    .forest-game-grid button:disabled { opacity: .6; cursor: default; }
+    .forest-search-scene { max-width: 580px; padding: 18px; background: radial-gradient(circle at 8% 14%, #7db768 0 12%, transparent 12.5%), radial-gradient(circle at 92% 18%, #75ae62 0 14%, transparent 14.5%), linear-gradient(to bottom, #d9eff6 0 42%, #b4d987 42% 100%); }
+    .forest-search-scene button { background: rgba(255, 255, 255, .68); border-color: rgba(84, 132, 70, .4); }
+    .quiz-progress { display: inline-block; padding: 8px 12px; color: #315d17; background: #edf7df; border-radius: 999px; font-weight: 750; }
+    #quizQuestion { color: var(--deep); font-size: 18px; font-weight: 750; }
+    .quiz-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .quiz-options button { display: grid; justify-items: center; align-content: start; gap: 8px; min-width: 0; padding: 14px 8px; color: var(--forest); background: #f5faed; border: 2px solid #d6e8bd; border-radius: 16px 4px 16px 4px; text-align: center; overflow-wrap: anywhere; }
+    .quiz-options svg { width: min(100%, 100px); height: auto; aspect-ratio: 1; background: #fffaf0; border-radius: 50%; }
+    .quiz-options button:hover:not(:disabled) { background: #dfefcc; }
+    .quiz-options button:disabled { cursor: default; }
+    .quiz-options button.quiz-correct:disabled { opacity: 1; background: #e3f4cf; border-color: #528b20; }
+    .quiz-options button.quiz-try-again:not(:disabled) { border-color: #d7832d; }
+    .quiz-feedback { min-height: 28px; color: var(--forest); font-weight: 700; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .quiz-actions .secondary:hover { background: #dfefcc; }
+    .quiz-part-picker { max-width: 260px; margin: 18px 0; }
+    .quiz-scene { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 12px; list-style: none; background: #f6f9ed; border-radius: 12px; }
+    .quiz-scene li { display: grid; justify-items: center; width: 70px; color: var(--deep); font-size: 11px; text-align: center; overflow-wrap: anywhere; }
+    .quiz-scene svg { width: 58px; height: 58px; background: #fffaf0; border-radius: 50%; }
+    .quiz-scene .quiz-missing { align-content: center; min-height: 78px; color: var(--forest); font-size: 36px; font-weight: 800; }
+    .quiz-options button.quiz-number-option { display: block; min-height: 64px; font-size: 24px; }
+    .quiz-options button.quiz-text-option { display: block; min-height: 64px; font-size: 15px; }
+    .quiz-results { margin-bottom: 20px; }
+    .quiz-result { margin: 10px 0; padding: 12px; background: #f5f9ec; border: 1px solid #d6e8bd; border-radius: 10px; }
+    .quiz-result summary { color: var(--forest); cursor: pointer; font-weight: 750; }
+    .quiz-result li { margin: 12px 0; overflow-wrap: anywhere; }
+    .quiz-result p { margin: 4px 0; }
+    .quiz-results .secondary:hover { background: #dfefcc; }
+    .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 540px; }
+    .memory-card { min-width: 0; min-height: 82px; padding: 6px; color: #fff; background: #086087; border: 2px solid #086087; font-size: 13px; overflow-wrap: anywhere; }
+    .memory-card.revealed, .memory-card.matched { color: var(--deep); background: #eff7e4; border-color: #77a72c; }
+    .memory-card.matched:disabled { opacity: 1; cursor: default; }
+    .memory-symbol { display: block; font-size: 27px; line-height: 1.2; }
+    .activity-status { min-height: 24px; color: #365d13; font-weight: 700; }
+    .track-picture { display: block; width: min(220px, 100%); height: auto; margin: 14px auto; border: 2px solid #d6e8bd; border-radius: 22px; background: radial-gradient(circle at 50% 35%, #fffdf5, #f3ead4); box-shadow: 0 7px 18px rgba(70, 91, 40, .1); }
+    .track-trace-photo { display: block; width: min(500px, 100%); height: auto; margin: 14px auto; border: 2px solid #d6e8bd; border-radius: 14px; }
+    .track-picture[hidden], .track-trace-photo[hidden] { display: none; }
+    .track-hint summary { color: var(--forest); cursor: pointer; font-weight: 700; }
+    #trackDrawing { transform-box: view-box; transform-origin: center; }
+    .track-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 520px; }
+    .track-options button { display: grid; align-content: start; gap: 8px; min-width: 0; min-height: 64px; padding: 8px; color: var(--forest); background: #f5faed; border: 2px solid #d6e8bd; border-radius: 14px 4px 14px 4px; overflow: hidden; overflow-wrap: anywhere; }
+    .track-options button:hover:not(:disabled) { background: #dfefcc; }
+    .track-options button:focus-visible { outline: 3px solid #527c26; outline-offset: 3px; }
+    .track-options button.track-wrong { border-color: #d7832d; }
+    .track-options button.track-correct:disabled { opacity: 1; background: #e3f4cf; border-color: #528b20; box-shadow: 0 0 0 3px #e3f4cf; }
+    .track-options img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px 3px 8px 3px; }
+    .track-options .track-photo-error { display: block; padding: 14px 4px; color: #704413; font-size: 12px; }
+    .track-reveal { margin: 18px 0; padding: 16px; background: #f5faed; border: 1px solid #d6e8bd; border-radius: 14px; }
+    .track-reveal[hidden], .track-reveal img[hidden], .track-reveal svg[hidden] { display: none; }
+    .track-reveal h4 { margin: 0 0 12px; color: var(--forest); }
+    .track-reveal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
+    .track-reveal figure { margin: 0; min-width: 0; }
+    .track-reveal img, .track-reveal svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 8px; }
+    .track-reveal figcaption { margin-top: 6px; color: var(--deep); font-size: 13px; }
+    .track-credits { margin-top: 20px; color: var(--muted); font-size: 13px; }
+    .track-credits summary { color: var(--forest); cursor: pointer; font-weight: 700; }
+    .track-credits li { margin: 8px 0; overflow-wrap: anywhere; }
+    @media (prefers-reduced-motion: no-preference) {
+      .track-options button { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+      .track-options img { transition: transform .3s ease; }
+      .track-options button:hover:not(:disabled) img, .track-options button:focus-visible:not(:disabled) img { transform: scale(1.04); }
+    }
+    .paint-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+    .paint-controls label { width: min(230px, 100%); }
+    .paint-board { display: block; width: 100%; max-width: 700px; height: auto; margin: 14px 0; background: #fff; border: 2px solid #9db987; border-radius: 10px; touch-action: none; }
+    .nature-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .nature-facts details { padding: 14px; background: #f0f7e8; border: 1px solid #d6e8bd; border-radius: 10px; }
+    .nature-facts summary { color: var(--forest); font-weight: 750; cursor: pointer; }
+    .nature-facts p { margin-bottom: 0; }
+    .discovery-list { display: grid; gap: 10px; padding: 0; border: 0; }
+    .discovery-list label { display: flex; align-items: center; gap: 10px; padding: 12px; background: #f0f7e8; border-radius: 10px; font-size: 15px; }
+    .discovery-list input { width: 21px; height: 21px; flex: 0 0 auto; margin: 0; accent-color: #578b14; }
+    .story-stage { overflow: hidden; max-width: 700px; background: #d7eff8; border: 2px solid #b9dbe5; border-radius: 20px 4px 20px 4px; }
+    .story-stage svg { display: block; width: 100%; height: auto; }
+    .story-stage.playing .story-squirrel { transition: transform 1s ease; }
+    .story-stage[data-scene="2"] .story-squirrel { transform: translateX(100px); }
+    .story-stage[data-scene="3"] .story-squirrel { transform: translateX(200px); }
+    .story-acorn { opacity: 0; }
+    .story-stage[data-scene="2"] .story-acorn { opacity: 1; }
+    .story-stage.playing .story-cloud { animation: cloud-drift 5s ease-in-out infinite alternate; }
+    @keyframes cloud-drift { from { transform: translateX(0); } to { transform: translateX(20px); } }
+    .story-text { min-height: 48px; color: var(--forest); font-weight: 700; }
+    .story-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+    .music-box { margin-top: 20px; padding: 16px; background: #fff3d4; border-radius: 12px; }
+    .music-box h4 { margin: 0; color: var(--forest); font-size: 17px; }
+    @media (prefers-reduced-motion: reduce) {
+      .story-stage.playing .story-cloud { animation: none; }
+      .story-stage.playing .story-squirrel { transition: none; }
+    }
+    .kids-parent { padding-top: 18px; border-top: 1px solid var(--line); }
+    .kids-parent form { max-width: 420px; margin-top: 14px; }
+    body.child-mode nav, body.child-mode .intro { display: none; }
+    .message-status { display: inline-block; margin-top: 8px; padding: 4px 8px; color: #70551e; background: #fff0c7; border-radius: 99px; font-size: 11px; font-weight: 750; }
+    .message-status.reviewed { color: #285d16; background: #e8f4dc; }
+    .message-status.closed { color: #42534a; background: #e9edf0; }
+    .booking-head { display: flex; justify-content: space-between; gap: 12px; }
+    .status { padding: 5px 9px; border-radius: 99px; font-size: 12px; font-weight: 750; }
+    .status.pending { color: #70551e; background: #fff0c7; }
+    .status.confirmed { color: #285d16; background: #e8f4dc; }
+    .status.rejected { color: #842d20; background: #fae9e6; }
+    .review { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .message { min-height: 20px; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .message.error { color: #842d20; }
+    .message.success { color: #285d16; }
+    footer { padding: 22px 18px; color: var(--muted); text-align: center; font-size: 12px; }
+    .developer-support { margin-top: 12px; line-height: 1.6; }
+    .developer-support a { color: var(--forest); }
+    .developer-support .support-link { display: inline-block; margin: 4px 0; padding: 5px 10px; border: 1px solid #9aadb8; border-radius: 6px; font-size: 12px; text-decoration: none; }
+    .developer-support .support-link:hover { background: #e8f1e0; }
+    body.child-mode .developer-support { display: none; }
+    @media (max-width: 600px) {
+      .header-inner, main { width: min(100% - 28px, 1050px); }
+      .header-inner { min-height: 62px; }
+      nav { gap: 12px; }
+      nav a { font-size: 12px; }
+      main { padding-top: 32px; }
+      .panel, .booking { padding: 17px; }
+      .portal-grid { grid-template-columns: 1fr; }
+      .assortment-items { grid-template-columns: 1fr; }
+      .review-grid { grid-template-columns: 1fr; }
+      .nature-facts { grid-template-columns: 1fr; }
+      .kids-hero { grid-template-columns: 1fr; }
+      .kids-hero-art { width: min(150px, 60%); justify-self: end; }
+      .kids-group-header { padding: 15px 16px; }
+      .kids-group-options { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; }
+      .kids-activities button { grid-template-columns: 1fr; align-content: start; min-height: 112px; }
+      .kids-activity, .quiz { padding: 17px; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .quiz-options button { grid-template-columns: 64px minmax(0, 1fr); align-items: center; justify-items: start; padding: 8px 14px; text-align: left; }
+      .quiz-options svg { width: 64px; }
+      .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .topline { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="/">ERLEBNISWALD · FAMILIENPORTAL</a>
+      <nav aria-label="Navigation">
+        <a href="/">Buchungsseite</a>
+        <a href="/team">Mitarbeiter</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Dein Familienkonto</div>
+      <h1>Erinnerungen teilen.<br>Erlebnis verbessern.</h1>
+      <p class="muted">Melde dich mit dem lokalen Testkonto an, sieh deine verknüpften Buchungen und gib nach deinem Besuch eine interne Rückmeldung ab.</p>
+    </section>
+    <div class="panel" id="legacyQuizNotice" hidden>
+      <p>In diesem Browser liegt noch eine alte lokale Rangliste. Sie wird nicht mehr angezeigt oder übertragen.</p>
+      <button id="legacyQuizRemove" class="secondary" type="button">Alte Rangliste in diesem Browser löschen</button>
+    </div>
+    <p class="message" id="legacyQuizStatus" role="status" aria-live="polite"></p>
+    <section class="panel login" id="loginPanel">
+      <h2>Anmelden</h2>
+      <p class="muted">Familienkonten werden im lokalen Prototyp vom Team angelegt. Passwort vergessen? Bitte das Team um ein temporäres Kennwort bitten. Es gibt keine Kinderkonten.</p>
+      <form id="loginForm">
+        <label>E-Mail-Adresse<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label>Passwort<input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <button type="submit">Zum Familienkonto</button>
+      </form>
+      <p class="message" id="loginMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel login" id="passwordChangePanel" hidden>
+      <h2>Temporäres Passwort ändern</h2>
+      <p class="muted">Das Team hat dein Passwort zurückgesetzt. Bitte verwende das temporäre Passwort und wähle ein neues mit mindestens 12 Zeichen.</p>
+      <form id="passwordChangeForm">
+        <label>Temporäres Passwort<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label>Neues Passwort<input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+        <label>Neues Passwort wiederholen<input name="confirmNewPassword" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+        <button type="submit">Passwort ändern</button>
+        <button class="secondary" id="changePasswordLogout" type="button">Abmelden</button>
+      </form>
+      <p class="message" id="passwordChangeMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section id="accountPanel" hidden>
+      <div class="topline">
+        <div><h2 id="welcome"></h2><p class="muted">Deine Buchungen und Rückmeldungen</p></div>
+        <button class="secondary" id="logoutButton" type="button">Abmelden</button>
+      </div>
+      <section class="panel assortment">
+        <h2>Neuen Termin anfragen</h2>
+        <p>Wähle einen Termin und auf Wunsch Essen und Getränke. Das Team prüft deine unverbindliche Anfrage.</p>
+        <a id="familyBookingLink" href="/familienbuchung" hidden>Termin und Verpflegung auswählen</a>
+        <p class="message" id="familyBookingStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel kids-entry" aria-labelledby="kidsEntryHeading">
+        <h2 id="kidsEntryHeading">Für kleine Waldentdecker</h2>
+        <p>Entdeckt gemeinsam Spiele und Waldwissen. Zurück zu Buchungen und Nachrichten geht es nur mit dem Passwort des Familienkontos.</p>
+        <p>Abgeschlossene Waldrätsel werden mit den ersten Antworten im Familienkonto gespeichert. Es wird kein Kindername erfasst.</p>
+        <p class="muted">Bitte andere offene Familienportal-Tabs schließen und Mitarbeiterkonten abmelden. Der Kinderbereich sperrt nicht das Gerät oder andere Websites; die öffentliche Buchungsseite bleibt ohne Konto erreichbar.</p>
+        <button id="enterKids" type="button">Kinderbereich starten</button>
+      </section>
+      <section class="panel" id="trackCredits" aria-labelledby="trackCreditsHeading">
+        <h2 id="trackCreditsHeading">Bildnachweise zum Tierspuren-Spiel</h2>
+        <details class="track-credits">
+          <summary>Bildnachweise der Spurenfotos</summary>
+          <p>Die Fotos werden in verkleinerter Größe angezeigt. Quellen- und Lizenzlinks öffnen sich in einem neuen Tab.</p>
+          <ul>
+            <li>Fuchs: <a href="https://commons.wikimedia.org/wiki/File:Footprint_of_Vulpes_vulpes.jpg" target="_blank" rel="noopener noreferrer">Footprint of Vulpes vulpes – K.Khedrup</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+            <li>Reh: <a href="https://commons.wikimedia.org/wiki/File:Capreolus.capreolus.tracks.jpg" target="_blank" rel="noopener noreferrer">Capreolus capreolus tracks – James Lindsey</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Wildschwein: <a href="https://commons.wikimedia.org/wiki/File:Sus_scrofa_track.jpg" target="_blank" rel="noopener noreferrer">Sus scrofa track – James Lindsey</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Ente: <a href="https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_track_01.jpg" target="_blank" rel="noopener noreferrer">Anas platyrhynchos track 01 – Stolbovsky</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Dachs: <a href="https://www.geograph.org.uk/photo/4355431" target="_blank" rel="noopener noreferrer">Badger paw prints – Jeff Buck</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>.</li>
+            <li>Eichhörnchen: <a href="https://commons.wikimedia.org/wiki/File:Red_squirrel_footprints_in_snow.jpg" target="_blank" rel="noopener noreferrer">Red squirrel footprints in snow – Ypsilon from Finland</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
+            <li>Hase: <a href="https://commons.wikimedia.org/wiki/File:Lepus.europaeus.tracks.on.snow.jpg" target="_blank" rel="noopener noreferrer">Lepus europaeus tracks on snow – James Lindsey</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Krähe: <a href="https://commons.wikimedia.org/wiki/File:20210210Corvus.jpg" target="_blank" rel="noopener noreferrer">20210210Corvus – AnRo0002</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
+            <li>Wolf: <a href="https://commons.wikimedia.org/wiki/File:Fresh_Wolf_tracks,_Bia%C5%82owie%C5%BCa_Forest,_Poland_(4664117735).jpg" target="_blank" rel="noopener noreferrer">Fresh Wolf tracks, Białowieża Forest – Frank Vassen</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li>
+            <li>Luchs: <a href="https://www.inaturalist.org/observations/203253833" target="_blank" rel="noopener noreferrer">Luchsspuren – Mikael Nyman</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Waschbär: <a href="https://www.inaturalist.org/observations/373320451" target="_blank" rel="noopener noreferrer">Waschbärspuren – William J. Deml</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Igel: <a href="https://www.inaturalist.org/observations/6587744" target="_blank" rel="noopener noreferrer">Igelspuren – Emily Roberts</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Rothirsch: <a href="https://www.inaturalist.org/observations/32518688" target="_blank" rel="noopener noreferrer">Rotwildspuren – Jacqui Geux</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Biber: <a href="https://www.inaturalist.org/observations/380111601" target="_blank" rel="noopener noreferrer">Biberspuren – Andrejus Gaidamavičius</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Specht: <a href="https://www.geograph.org.uk/photo/1193864" target="_blank" rel="noopener noreferrer">Woodpecker holes in an old tree – Chris Reynolds</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>.</li>
+            <li>Maulwurf: <a href="https://www.geograph.org.uk/photo/6163493" target="_blank" rel="noopener noreferrer">A mountain or a molehill? – David Howard</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>.</li>
+          </ul>
+        </details>
+        <details class="track-credits">
+          <summary>Bildnachweise der Tierfotos</summary>
+          <p>Die Fotos stammen von Wikimedia Commons. Sie wurden verkleinert und werden zum Teil als Ausschnitt angezeigt. Quellen- und Lizenzlinks öffnen sich in einem neuen Tab.</p>
+          <ul>
+            <li>Fuchs: <a href="https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_1_(Martin_Mecnarowski).jpg" target="_blank" rel="noopener noreferrer">Vulpes vulpes 1 – Martin Mecnarowski</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Reh: <a href="https://commons.wikimedia.org/wiki/File:Chevreuil(brocard)-HAYE_sylvain.jpg" target="_blank" rel="noopener noreferrer">Chevreuil (brocard) – Sylvain Haye (Sylvouille)</a>, <a href="https://creativecommons.org/licenses/by-sa/1.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 1.0</a>.</li>
+            <li>Wildschwein: <a href="https://commons.wikimedia.org/wiki/File:Wildsau_im_wilderlebnispark_daun.jpg" target="_blank" rel="noopener noreferrer">Wildsau im Wilderlebnispark Daun – Superbass</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Ente: <a href="https://commons.wikimedia.org/wiki/File:Mallard_male_female.jpg" target="_blank" rel="noopener noreferrer">Mallard male female – Andreas Trepte</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5</a>.</li>
+            <li>Dachs: <a href="https://commons.wikimedia.org/wiki/File:Badger-badger.jpg" target="_blank" rel="noopener noreferrer">Badger-badger – BadgerHero</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Eichhörnchen: <a href="https://commons.wikimedia.org/wiki/File:Eichh%C3%B6rnchen_D%C3%BCsseldorf_Hofgarten_edit.jpg" target="_blank" rel="noopener noreferrer">Eichhörnchen Düsseldorf Hofgarten edit – Ray eye</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0 DE</a>.</li>
+            <li>Hase: <a href="https://commons.wikimedia.org/wiki/File:Lepus_EM115247_(27783674376).jpg" target="_blank" rel="noopener noreferrer">Lepus EM115247 – Bengt Nyman</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li>
+            <li>Krähe: <a href="https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_01.jpg" target="_blank" rel="noopener noreferrer">Carrion crow 2022 04 05 05 01 – Alexis Lours</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Wolf: <a href="https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg" target="_blank" rel="noopener noreferrer">Eurasian wolf 2 – Mas3cf</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+            <li>Luchs: <a href="https://commons.wikimedia.org/wiki/File:Lynx_lynx_1_(Martin_Mecnarowski).jpg" target="_blank" rel="noopener noreferrer">Lynx lynx 1 – Martin Mecnarowski</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Waschbär: <a href="https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_(35264).jpg" target="_blank" rel="noopener noreferrer">Raccoon in Central Park – Rhododendrites</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+            <li>Igel: <a href="https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg" target="_blank" rel="noopener noreferrer">Erinaceus europaeus LC0119 – Jörg Hempel</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0 DE</a>.</li>
+            <li>Rothirsch: <a href="https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg" target="_blank" rel="noopener noreferrer">Cervus elaphus Luc Viatour 6 – Lviatour</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Biber: <a href="https://commons.wikimedia.org/wiki/File:Beaver_pho34.jpg" target="_blank" rel="noopener noreferrer">Beaver pho34 – Per Harald Olsen</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+            <li>Specht: <a href="https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F_%D0%BF%D1%91%D1%81%D1%82%D1%80%D0%B0%D1%8F_%D0%B4%D1%8F%D1%82%D0%BB%D0%B8%D1%85%D0%B0,_%D0%A3%D1%81%D1%8B%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%BE%D0%BB%D1%8F%D0%BD%D0%B0.jpg" target="_blank" rel="noopener noreferrer">Большая пёстрая дятлиха, Усынинская поляна – Dion Art</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+            <li>Maulwurf: <a href="https://commons.wikimedia.org/wiki/File:Mr_Mole.jpg" target="_blank" rel="noopener noreferrer">Mr Mole – Mick E. Talbot</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+          </ul>
+        </details>
+        <details class="track-credits">
+          <summary>Bildnachweise der zusätzlichen Tierfotos</summary>
+          <p>Die Fotos stammen von iNaturalist und werden verkleinert angezeigt; einige erscheinen auch als Ausschnitt bei den Kinderbereich-Kategorien. Alle folgenden Fotos stehen unter <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Die Links führen zu den jeweiligen Beobachtungen.</p>
+          <ul>
+            <li>Fuchs: <a href="https://www.inaturalist.org/observations/53947468" target="_blank" rel="noopener noreferrer">Alexis Tinker-Tsavalas</a>.</li>
+            <li>Reh: <a href="https://www.inaturalist.org/observations/398497505" target="_blank" rel="noopener noreferrer">tobijw</a>.</li>
+            <li>Wildschwein: <a href="https://www.inaturalist.org/observations/37479644" target="_blank" rel="noopener noreferrer">Alexis Tinker-Tsavalas</a>.</li>
+            <li>Ente: <a href="https://www.inaturalist.org/observations/254569465" target="_blank" rel="noopener noreferrer">Karsten Ste</a>.</li>
+            <li>Dachs: <a href="https://www.inaturalist.org/observations/5723" target="_blank" rel="noopener noreferrer">mark.wilkinson1</a>.</li>
+            <li>Eichhörnchen: <a href="https://www.inaturalist.org/observations/202286710" target="_blank" rel="noopener noreferrer">Stephan Mende</a>.</li>
+            <li>Hase: <a href="https://www.inaturalist.org/observations/66766370" target="_blank" rel="noopener noreferrer">koha1</a>.</li>
+            <li>Krähe: <a href="https://www.inaturalist.org/observations/18803996" target="_blank" rel="noopener noreferrer">Dr. Nasser Halaweh</a>.</li>
+            <li>Wolf: <a href="https://www.inaturalist.org/observations/168328453" target="_blank" rel="noopener noreferrer">James Telford</a>.</li>
+            <li>Luchs: <a href="https://www.inaturalist.org/observations/143728649" target="_blank" rel="noopener noreferrer">Julia Moning</a>.</li>
+            <li>Waschbär: <a href="https://www.inaturalist.org/observations/295367990" target="_blank" rel="noopener noreferrer">Anna Molnár</a>.</li>
+            <li>Igel: <a href="https://www.inaturalist.org/observations/37985862" target="_blank" rel="noopener noreferrer">Christoph Moning</a>.</li>
+            <li>Rothirsch: <a href="https://www.inaturalist.org/observations/124424613" target="_blank" rel="noopener noreferrer">Jonathan</a>.</li>
+            <li>Biber: <a href="https://www.inaturalist.org/observations/258953284" target="_blank" rel="noopener noreferrer">Thorsten Hackbarth</a>.</li>
+            <li>Specht: <a href="https://www.inaturalist.org/observations/153437997" target="_blank" rel="noopener noreferrer">Christoph Moning</a>.</li>
+            <li>Maulwurf: <a href="https://www.inaturalist.org/observations/416555782" target="_blank" rel="noopener noreferrer">Johannes S.</a>.</li>
+          </ul>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="soundCreditsHeading">
+        <h2 id="soundCreditsHeading">Quellen der Tierstimmen</h2>
+        <details>
+          <summary>Tonaufnahmen und Lizenzen anzeigen</summary>
+          <p>Die Aufnahmen stammen von iNaturalist und wurden für das Spiel in Mono-WAV umgewandelt. Die Links enthalten Tiernamen und können Lösungen verraten.</p>
+          <ul>
+            <li>Amsel: <a href="https://www.inaturalist.org/observations/420026124" target="_blank" rel="noopener noreferrer">Bee Together</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Waldkauz: <a href="https://www.inaturalist.org/observations/419285969" target="_blank" rel="noopener noreferrer">Ollie Davis</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+            <li>Rabenkrähe: <a href="https://www.inaturalist.org/observations/419492891" target="_blank" rel="noopener noreferrer">iNaturalist-Beobachtung</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
+            <li>Kuckuck: <a href="https://www.inaturalist.org/observations/380695954" target="_blank" rel="noopener noreferrer">florawhite</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+          </ul>
+        </details>
+      </section>
+      <section class="panel quiz-results" aria-labelledby="familyQuizHeading">
+        <h2 id="familyQuizHeading">Waldrätsel-Ergebnisse</h2>
+        <p>Hier sieht nur dieses Familienkonto die abgeschlossenen Teile und die ersten Antworten. Bei falschen Antworten wird auch die richtige Lösung angezeigt. Es werden keine Kindernamen gespeichert.</p>
+        <p class="muted">Personen mit Zugriff auf die Datenbank oder Sicherungen können die Ergebnisse technisch ebenfalls einsehen. Gelöschte Ergebnisse können in vorhandenen Sicherungen bleiben.</p>
+        <div id="familyQuizResults"><p>Ergebnisse werden geladen …</p></div>
+        <p class="message" id="familyQuizStatus" role="status" aria-live="polite"></p>
+        <button id="familyQuizDeleteAll" class="secondary" type="button" hidden>Alle Waldrätsel-Ergebnisse löschen</button>
+      </section>
+      <div class="portal-grid">
+        <section class="panel" aria-labelledby="newsHeading">
+          <h2 id="newsHeading">Neuigkeiten &amp; Termine</h2>
+          <p class="muted">Infos vom Team zu Veranstaltungen und neuen Artikeln.</p>
+          <div class="news-list" id="newsList"></div>
+        </section>
+        <section class="panel" aria-labelledby="guestMessageHeading">
+          <h2 id="guestMessageHeading">Idee oder Feedback senden</h2>
+          <p class="muted">Deine Nachricht ist nur für das Team sichtbar. Bitte keine sensiblen Daten oder Angaben zu Kindern eintragen.</p>
+          <form class="community-form" id="guestMessageForm">
+            <label>Worum geht es?
+              <select name="category" required>
+                <option value="idea">Idee / Sortimentswunsch</option>
+                <option value="event">Eventwunsch</option>
+                <option value="feedback">Allgemeines Feedback</option>
+              </select>
+            </label>
+            <label>Betreff<input name="subject" maxlength="120" minlength="3" required></label>
+            <label>Nachricht<textarea name="message" maxlength="2000" minlength="10" required></textarea></label>
+            <button type="submit">Nachricht ans Team senden</button>
+          </form>
+          <p class="message" id="guestMessageStatus" role="status" aria-live="polite"></p>
+          <h3>Deine gesendeten Nachrichten</h3>
+          <div class="message-list" id="guestMessageList"></div>
+        </section>
+      </div>
+      <section class="panel assortment" aria-labelledby="assortmentHeading">
+        <h2 id="assortmentHeading">Essen, Getränke &amp; weitere Angebote</h2>
+        <p class="muted">Hier siehst du die vom Team freigegebenen Artikel. Für eine bestehende Anfrage oder Buchung kannst du zusätzliche Verpflegung unverbindlich anfragen. Das Team prüft Preis und Verfügbarkeit; erst nach Bestätigung wird sie zur Buchung hinzugefügt.</p>
+        <p class="muted" id="cateringAvailability"></p>
+        <form id="cateringForm">
+          <fieldset class="catering-fields" id="cateringFields" disabled>
+            <label>Für welche Buchung?
+              <select id="cateringBooking" required><option value="">Bitte Buchung auswählen</option></select>
+            </label>
+            <div id="assortmentList"></div>
+            <label>Weitere Wünsche (optional)
+              <textarea id="cateringNotes" rows="2" maxlength="500"></textarea>
+            </label>
+            <button type="submit">Verpflegung unverbindlich anfragen</button>
+          </fieldset>
+        </form>
+        <p class="message" id="assortmentStatus" role="status" aria-live="polite">Angebote werden geladen …</p>
+        <p class="message" id="cateringStatus" role="status" aria-live="polite"></p>
+      </section>
+      <div class="booking-list" id="bookingList"></div>
+      <p class="message" id="accountMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel kids-panel" id="kidsPanel" aria-labelledby="kidsHeading" hidden>
+      <div class="kids-hero">
+        <div>
+          <div class="eyebrow">Dein kleines Waldabenteuer</div>
+          <h2 id="kidsHeading" tabindex="-1">Willkommen im Kinderbereich!</h2>
+          <p>Spiele und entdecke den Wald gemeinsam mit einer erwachsenen Person. Abgeschlossene Waldrätsel und deine ersten Antworten werden im Familienkonto gespeichert. Gemalte Bilder werden nicht gespeichert.</p>
+        </div>
+        <svg class="kids-hero-art" viewBox="0 0 220 180" aria-hidden="true" focusable="false">
+          <circle cx="110" cy="90" r="85" fill="#eaf7d7"/>
+          <circle cx="159" cy="49" r="17" fill="#f3cb59"/>
+          <path d="M29 122 Q74 91 118 119 T201 112 Q194 160 147 173 H69 Q36 158 29 122Z" fill="#92c85a"/>
+          <path d="M34 140 Q88 119 141 140 T190 135 Q170 173 110 175 Q57 172 34 140Z" fill="#61a04a"/>
+          <rect x="54" y="71" width="13" height="73" rx="4" fill="#856044"/>
+          <circle cx="61" cy="67" r="28" fill="#41884e"/><circle cx="43" cy="79" r="18" fill="#41884e"/><circle cx="78" cy="80" r="18" fill="#41884e"/>
+          <rect x="157" y="77" width="11" height="60" rx="4" fill="#856044"/>
+          <path d="M162 37 L137 76 H148 L132 98 H192 L176 76 H187Z" fill="#377b51"/>
+          <path d="M91 141 C66 145 70 111 86 110 C82 123 96 124 100 129Z" fill="#ad542b"/>
+          <ellipse cx="106" cy="139" rx="16" ry="13" fill="#cf7a39"/><circle cx="113" cy="123" r="11" fill="#cf7a39"/>
+          <path d="M104 116 L106 108 L112 114 M115 114 L121 108 L122 119" fill="#ad542b"/>
+          <circle cx="117" cy="122" r="1.8" fill="#263746"/><ellipse cx="117" cy="127" rx="5" ry="3" fill="#f3c492"/>
+          <g fill="#fff3bd"><circle cx="137" cy="149" r="4"/><circle cx="144" cy="151" r="4"/><circle cx="141" cy="144" r="4"/></g>
+        </svg>
+      </div>
+      <h3 class="kids-choose">Was möchtest du entdecken?</h3>
+      <div class="kids-activities" role="group" aria-label="Aktivität auswählen">
+        <section class="kids-activity-group kids-group-play" aria-labelledby="kidsPlayHeading">
+          <div class="kids-group-header"><h4 id="kidsPlayHeading">Spielen &amp; Rätseln</h4><p>Knobeln, suchen und spielend entdecken</p></div>
+          <div class="kids-group-options">
+            <button type="button" data-activity="quiz" aria-pressed="true"><span class="kids-icon" aria-hidden="true">🌳</span><span><strong>Waldrätsel</strong><small>Knobeln und Sterne sammeln</small></span></button>
+            <button type="button" data-activity="memory" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🦊</span><span><strong>Wald-Memory</strong><small>Finde die passenden Paare</small></span></button>
+            <button type="button" data-activity="seasons" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🍂</span><span><strong>Jahreszeiten</strong><small>Was gehört zu welcher Zeit?</small></span></button>
+            <button type="button" data-activity="search" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🔎</span><span><strong>Wald-Wimmelbild</strong><small>Suche versteckte Dinge</small></span></button>
+          </div>
+        </section>
+        <section class="kids-activity-group kids-group-nature" aria-labelledby="kidsNatureHeading">
+          <div class="kids-group-header"><h4 id="kidsNatureHeading">Tiere &amp; Natur</h4><p>Spuren, Stimmen und Waldwissen</p></div>
+          <div class="kids-group-options">
+            <button type="button" data-activity="tracks" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🐾</span><span><strong>Tierspuren</strong><small>Entdecke, wer hier unterwegs war</small></span></button>
+            <button type="button" data-activity="sounds" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🐦</span><span><strong>Tierstimmen</strong><small>Hören und Tiere erraten</small></span></button>
+            <button type="button" data-activity="homes" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🏠</span><span><strong>Wer wohnt wo?</strong><small>Finde passende Tierwohnungen</small></span></button>
+            <button type="button" data-activity="facts" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🦉</span><span><strong>Waldwissen</strong><small>Tiere und Pflanzen entdecken</small></span></button>
+          </div>
+        </section>
+        <section class="kids-activity-group kids-group-create" aria-labelledby="kidsCreateHeading">
+          <div class="kids-group-header"><h4 id="kidsCreateHeading">Kreativ &amp; Erleben</h4><p>Malen, gestalten und Abenteuer erleben</p></div>
+          <div class="kids-group-options">
+            <button type="button" data-activity="forest" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🌱</span><span><strong>Mein kleiner Wald</strong><small>Gestalte deinen eigenen Wald</small></span></button>
+            <button type="button" data-activity="paint" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🎨</span><span><strong>Malen</strong><small>Dein Wald wird bunt</small></span></button>
+            <button type="button" data-activity="story" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🎬</span><span><strong>Waldkino &amp; Musik</strong><small>Eine kleine Waldgeschichte</small></span></button>
+            <button type="button" data-activity="discovery" aria-pressed="false"><span class="kids-icon" aria-hidden="true">🍃</span><span><strong>Draußen entdecken</strong><small>Auf gemeinsame Waldtour</small></span></button>
+          </div>
+        </section>
+      </div>
+      <section class="quiz kids-activity" id="activity-quiz" aria-labelledby="quizHeading">
+        <h3 id="quizHeading" tabindex="-1">Das bunte Waldrätsel</h3>
+        <p>Schau dir die Bilder an und finde die Antwort. Eine erwachsene Person kann dir beim Lesen helfen.</p>
+        <label class="quiz-part-picker" for="quizDifficultySelect">Schwierigkeit
+          <select id="quizDifficultySelect">
+            <option value="easy">🌱 Leicht</option>
+            <option value="medium">🌿 Mittel</option>
+            <option value="hard">🌳 Knifflig</option>
+          </select>
+        </label>
+        <label class="quiz-part-picker" for="quizPartSelect">Rätselteil auswählen
+          <select id="quizPartSelect"></select>
+        </label>
+        <p>Leicht ist beim Start ausgewählt. Beim Wechsel beginnt der Teil von vorn. Für jede beim ersten Versuch richtige Antwort gibt es einen Stern.</p>
+        <p class="quiz-progress" id="quizProgress" aria-live="polite"></p>
+        <p id="quizQuestion"></p>
+        <svg class="quiz-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs>
+            <symbol id="quiz-squirrel" viewBox="0 0 100 100">
+              <path d="M37 78 C2 84 7 28 31 30 C24 50 42 51 46 58Z" fill="#ad542b"/>
+              <ellipse cx="54" cy="73" rx="22" ry="18" fill="#cf7a39"/><circle cx="65" cy="48" r="16" fill="#cf7a39"/>
+              <path d="M53 39 L55 27 L63 36 M66 36 L76 27 L77 44" fill="#ad542b"/>
+              <circle cx="70" cy="46" r="2.5" fill="#263746"/><ellipse cx="71" cy="53" rx="7" ry="4" fill="#f3c492"/>
+            </symbol>
+            <symbol id="quiz-worm" viewBox="0 0 100 100">
+              <path d="M17 70 C10 43 40 37 45 60 S82 81 83 48" fill="none" stroke="#cf8078" stroke-width="15" stroke-linecap="round"/>
+              <circle cx="81" cy="47" r="2" fill="#263746"/>
+            </symbol>
+            <symbol id="quiz-fish" viewBox="0 0 100 100">
+              <path d="M27 50 L10 33 V67Z" fill="#2689ad"/><ellipse cx="55" cy="50" rx="31" ry="21" fill="#4aafc9"/>
+              <path d="M45 31 L52 17 L64 32" fill="#2689ad"/><circle cx="71" cy="46" r="3" fill="#263746"/>
+              <path d="M77 55 Q82 59 86 55" fill="none" stroke="#263746" stroke-width="2"/>
+            </symbol>
+            <symbol id="quiz-butterfly" viewBox="0 0 100 100">
+              <ellipse cx="31" cy="36" rx="21" ry="23" fill="#efa047"/><ellipse cx="69" cy="36" rx="21" ry="23" fill="#efa047"/>
+              <ellipse cx="33" cy="67" rx="18" ry="16" fill="#e47759"/><ellipse cx="67" cy="67" rx="18" ry="16" fill="#e47759"/>
+              <ellipse cx="50" cy="51" rx="6" ry="26" fill="#604c42"/><path d="M47 26 L39 15 M53 26 L61 15" stroke="#604c42" stroke-width="3"/>
+            </symbol>
+            <symbol id="quiz-woodpecker" viewBox="0 0 100 100">
+              <rect x="15" y="12" width="20" height="80" rx="6" fill="#8a603e"/><ellipse cx="55" cy="56" rx="18" ry="25" fill="#353c41"/>
+              <circle cx="63" cy="33" r="14" fill="#353c41"/><path d="M54 23 L64 14 L73 23" fill="#c44230"/>
+              <path d="M76 31 L91 36 L76 39Z" fill="#d2a153"/><circle cx="67" cy="31" r="2.5" fill="#fff"/><path d="M46 68 L34 78" stroke="#b48b59" stroke-width="4"/>
+            </symbol>
+            <symbol id="quiz-sunwater" viewBox="0 0 100 100">
+              <circle cx="35" cy="35" r="18" fill="#f5c347"/><g stroke="#e9a629" stroke-width="3"><path d="M35 8 V14 M35 56 V62 M8 35 H14 M56 35 H62 M16 16 L20 20 M51 51 L55 55"/></g>
+              <path d="M69 34 C61 46 53 55 53 66 A16 16 0 0 0 85 66 C85 55 77 46 69 34Z" fill="#54b6d2"/>
+            </symbol>
+            <symbol id="quiz-toy" viewBox="0 0 100 100">
+              <rect x="20" y="45" width="60" height="30" rx="5" fill="#e48045"/><rect x="37" y="28" width="26" height="18" rx="3" fill="#edb65f"/>
+              <circle cx="33" cy="78" r="9" fill="#526477"/><circle cx="67" cy="78" r="9" fill="#526477"/>
+            </symbol>
+            <symbol id="quiz-chocolate" viewBox="0 0 100 100">
+              <rect x="25" y="15" width="50" height="70" rx="6" fill="#85553b"/><path d="M25 51 H75 V85 H25Z" fill="#d98c5d"/>
+              <path d="M50 17 V50 M26 33 H74" stroke="#b8835c" stroke-width="3"/>
+            </symbol>
+            <symbol id="quiz-owl" viewBox="0 0 100 100">
+              <path d="M24 28 L28 15 L42 23 Q50 20 58 23 L72 15 L76 28 L77 66 Q74 84 50 85 Q26 84 23 66Z" fill="#a8784f"/>
+              <circle cx="39" cy="45" r="12" fill="#fff5df"/><circle cx="61" cy="45" r="12" fill="#fff5df"/>
+              <circle cx="40" cy="45" r="4" fill="#263746"/><circle cx="60" cy="45" r="4" fill="#263746"/><path d="M46 55 L54 55 L50 62Z" fill="#e69f3c"/>
+            </symbol>
+            <symbol id="quiz-bee" viewBox="0 0 100 100">
+              <ellipse cx="39" cy="35" rx="15" ry="21" fill="#d5edf3"/><ellipse cx="62" cy="35" rx="15" ry="21" fill="#d5edf3"/>
+              <ellipse cx="50" cy="61" rx="31" ry="20" fill="#edc442"/><path d="M38 43 V79 M54 41 V81 M69 46 V76" stroke="#584534" stroke-width="6"/>
+              <circle cx="75" cy="57" r="2.5" fill="#263746"/>
+            </symbol>
+            <symbol id="quiz-leaf" viewBox="0 0 100 100">
+              <path d="M21 75 C19 35 46 18 82 20 C84 55 62 81 21 75Z" fill="#72ae49"/>
+              <path d="M15 83 L70 32 M39 61 L38 43 M54 48 L68 48" fill="none" stroke="#3b7b3d" stroke-width="4" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="quiz-frog" viewBox="0 0 100 100">
+              <ellipse cx="50" cy="62" rx="31" ry="24" fill="#72b75e"/><circle cx="32" cy="38" r="13" fill="#72b75e"/><circle cx="68" cy="38" r="13" fill="#72b75e"/>
+              <circle cx="32" cy="36" r="6" fill="#fff"/><circle cx="68" cy="36" r="6" fill="#fff"/>
+              <circle cx="33" cy="36" r="2.5" fill="#263746"/><circle cx="69" cy="36" r="2.5" fill="#263746"/>
+              <path d="M38 64 Q50 72 62 64" fill="none" stroke="#365d37" stroke-width="3" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="quiz-tree" viewBox="0 0 100 100">
+              <rect x="43" y="51" width="15" height="35" rx="4" fill="#8c613f"/>
+              <circle cx="50" cy="36" r="25" fill="#5c9d4b"/><circle cx="30" cy="46" r="16" fill="#5c9d4b"/><circle cx="70" cy="46" r="16" fill="#5c9d4b"/>
+            </symbol>
+            <symbol id="quiz-mushroom" viewBox="0 0 100 100">
+              <path d="M42 53 H58 L62 82 Q50 88 38 82Z" fill="#e5d7b6"/><path d="M14 53 Q20 13 50 13 Q80 13 86 53Z" fill="#bf5740"/>
+              <circle cx="35" cy="37" r="6" fill="#fff5df"/><circle cx="58" cy="26" r="6" fill="#fff5df"/><circle cx="70" cy="44" r="5" fill="#fff5df"/>
+            </symbol>
+            <symbol id="quiz-acorn" viewBox="0 0 100 100">
+              <path d="M28 42 Q25 75 50 86 Q75 75 72 42Z" fill="#b7814d"/><path d="M25 43 Q28 20 50 20 Q72 20 75 43Z" fill="#79563c"/>
+              <path d="M50 21 Q48 12 55 9" fill="none" stroke="#79563c" stroke-width="5" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="quiz-flower" viewBox="0 0 100 100">
+              <path d="M50 53 V86 M50 70 Q37 58 30 68 M50 74 Q65 62 71 70" fill="none" stroke="#5b9444" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#e88f9d"><circle cx="50" cy="23" r="12"/><circle cx="36" cy="35" r="12"/><circle cx="64" cy="35" r="12"/><circle cx="40" cy="49" r="12"/><circle cx="60" cy="49" r="12"/></g><circle cx="50" cy="37" r="10" fill="#efc950"/>
+            </symbol>
+            <symbol id="quiz-hedgehog" viewBox="0 0 100 100">
+              <path d="M14 66 L17 47 L10 40 L23 39 L21 27 L33 32 L39 19 L47 29 L57 21 L61 33 L73 30 L72 43 Q81 46 86 55 L94 59 Q94 68 83 69 H25Z" fill="#705440"/>
+              <path d="M56 46 Q74 39 85 53 L94 59 Q94 68 82 69 H57 Q48 59 56 46Z" fill="#d7ae7e"/>
+              <circle cx="79" cy="54" r="2.5" fill="#263746"/><circle cx="92" cy="59" r="3" fill="#263746"/><path d="M28 70 V76 M65 70 V76" stroke="#705440" stroke-width="5" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="quiz-caterpillar" viewBox="0 0 100 100">
+              <g fill="#86b95b"><circle cx="22" cy="64" r="11"/><circle cx="37" cy="59" r="12"/><circle cx="53" cy="57" r="12"/><circle cx="68" cy="59" r="12"/><circle cx="79" cy="49" r="13"/></g>
+              <path d="M75 38 L71 27 M83 38 L88 28" stroke="#527c42" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="83" cy="47" r="2.5" fill="#263746"/><path d="M14 76 H26 M31 72 V79 M49 70 V77 M66 72 V79" stroke="#527c42" stroke-width="3" stroke-linecap="round"/>
+            </symbol>
+            <symbol id="quiz-bat" viewBox="0 0 100 100">
+              <path d="M44 48 Q29 23 10 31 Q18 37 15 51 Q24 44 31 56 Q37 48 43 60 M56 48 Q71 23 90 31 Q82 37 85 51 Q76 44 69 56 Q63 48 57 60" fill="#69677f"/>
+              <ellipse cx="50" cy="54" rx="12" ry="17" fill="#69677f"/><path d="M40 43 L40 32 L47 40 M53 40 L60 32 L60 43" fill="#69677f"/>
+              <circle cx="46" cy="48" r="2" fill="#fff"/><circle cx="54" cy="48" r="2" fill="#fff"/>
+            </symbol>
+            <symbol id="quiz-snail" viewBox="0 0 100 100">
+              <path d="M17 76 Q16 65 29 62 H68 Q76 61 78 48 L80 35 M78 50 Q89 51 87 66 Q86 76 74 76Z" fill="#b9c978"/>
+              <circle cx="47" cy="53" r="23" fill="#c18d59"/><path d="M47 36 C30 36 29 64 47 66 C61 67 62 47 49 47 C41 47 41 57 48 57" fill="none" stroke="#8f603d" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="80" cy="34" r="3" fill="#263746"/>
+            </symbol>
+            <symbol id="quiz-ant" viewBox="0 0 100 100">
+              <g fill="#804d38"><ellipse cx="27" cy="55" rx="15" ry="11"/><circle cx="51" cy="55" r="9"/><circle cx="69" cy="53" r="11"/></g>
+              <g fill="none" stroke="#804d38" stroke-width="3" stroke-linecap="round"><path d="M44 51 L36 40 L29 37 M49 62 L42 74 L34 77 M56 48 L59 36 L65 32 M57 61 L65 73 L72 76 M69 43 L70 32 L77 28 M76 46 L83 36 L89 35"/></g>
+              <circle cx="73" cy="51" r="2" fill="#fff"/>
+            </symbol>
+            <symbol id="quiz-fir" viewBox="0 0 100 100">
+              <rect x="44" y="71" width="12" height="18" rx="2" fill="#8c613f"/>
+              <path d="M50 10 L28 40 H37 L20 61 H31 L14 78 H86 L69 61 H80 L63 40 H72Z" fill="#45895b"/>
+            </symbol>
+            <symbol id="quiz-spider" viewBox="0 0 100 100">
+              <g fill="none" stroke="#64534f" stroke-width="4" stroke-linecap="round"><path d="M37 48 L24 34 L14 37 M36 53 L19 49 L10 55 M37 59 L23 65 L18 74 M42 65 L32 78 M63 48 L76 34 L86 37 M64 53 L81 49 L90 55 M63 59 L77 65 L82 74 M58 65 L68 78"/></g>
+              <ellipse cx="50" cy="57" rx="16" ry="18" fill="#7d6962"/><circle cx="45" cy="51" r="3" fill="#fff"/><circle cx="55" cy="51" r="3" fill="#fff"/><circle cx="45" cy="51" r="1.5" fill="#263746"/><circle cx="55" cy="51" r="1.5" fill="#263746"/>
+            </symbol>
+          </defs>
+        </svg>
+        <ol class="quiz-scene" id="quizScene" aria-label="Bilder zum Rätsel" hidden></ol>
+        <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+        <p class="message" id="quizSaveStatus" role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="quiz-actions">
+          <button id="quizNext" type="button" hidden>Weiter zur nächsten Frage</button>
+          <button id="quizRestart" class="secondary" type="button" hidden>Teil 1 noch einmal spielen</button>
+          <button id="quizSaveRetry" type="button" hidden>Speichern erneut versuchen</button>
+          <button id="quizSaveSkip" class="secondary" type="button" hidden>Ohne Bestätigung fortfahren</button>
+        </div>
+      </section>
+      <section class="kids-activity" id="activity-memory" aria-labelledby="memoryHeading" hidden>
+        <h3 id="memoryHeading" tabindex="-1">Wald-Memory</h3>
+        <p>Finde die sechs passenden Paare. Decke immer zwei Karten auf.</p>
+        <div class="memory-grid" id="memoryGrid" aria-label="Memory-Karten"></div>
+        <p class="activity-status" id="memoryStatus" role="status" aria-live="polite"></p>
+        <button type="button" class="secondary" id="memoryReset">Neu mischen</button>
+      </section>
+      <section class="kids-activity" id="activity-tracks" aria-labelledby="trackHeading" hidden>
+        <h3 id="trackHeading" tabindex="-1">Wer hinterlässt diese Spur?</h3>
+        <p>Entdecke echte Fotos von 16 Fußabdrücken und anderen Spuren von Waldtieren. Die vereinfachten Zeichnungen als Tipp sind nicht maßstabsgetreu. Echte Spuren können ähnlich aussehen und sind nicht immer eindeutig zuzuordnen.</p>
+        <p>Für jede Spur, die du beim ersten Versuch erkennst, bekommst du einen Stern. Das Spiel wird nicht gespeichert.</p>
+        <p class="quiz-progress" id="trackProgress" aria-live="polite"></p>
+        <p id="trackQuestion" tabindex="-1">Zu welchem Tier gehört diese Spur?</p>
+        <p id="trackImageKind"></p>
+        <img class="track-trace-photo" id="trackTracePhoto" alt="" hidden>
+        <p class="activity-status" id="trackTraceError" role="status" hidden></p>
+        <details class="track-hint" id="trackHint">
+          <summary id="trackHintLabel">Vereinfachte Zeichnung als Tipp ansehen</summary>
+        <svg class="track-picture" id="trackPicture" viewBox="0 0 160 160" role="img" aria-labelledby="trackImageTitle">
+          <title id="trackImageTitle"></title>
+          <defs>
+            <symbol id="track-fox" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <ellipse cx="46" cy="56" rx="13" ry="17" transform="rotate(-25 46 56)"/>
+                <ellipse cx="69" cy="37" rx="13" ry="18" transform="rotate(-8 69 37)"/>
+                <ellipse cx="97" cy="37" rx="13" ry="18" transform="rotate(8 97 37)"/>
+                <ellipse cx="120" cy="56" rx="13" ry="17" transform="rotate(25 120 56)"/>
+                <path d="M48 113 C48 96 63 84 80 77 C97 84 112 96 112 113 C112 129 98 135 80 128 C62 135 48 129 48 113Z"/>
+              </g>
+            </symbol>
+            <symbol id="track-deer" viewBox="0 0 160 160">
+              <path d="M77 28 C53 33 36 58 38 90 C39 110 50 126 75 132 C70 102 73 64 77 28Z" fill="#76533b"/>
+              <path d="M83 28 C107 33 124 58 122 90 C121 110 110 126 85 132 C90 102 87 64 83 28Z" fill="#76533b"/>
+            </symbol>
+            <symbol id="track-boar" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <path d="M75 34 C51 27 33 47 33 77 C33 100 48 114 75 113Z"/>
+                <path d="M85 34 C109 27 127 47 127 77 C127 100 112 114 85 113Z"/>
+                <ellipse cx="38" cy="130" rx="10" ry="6" transform="rotate(-28 38 130)"/>
+                <ellipse cx="122" cy="130" rx="10" ry="6" transform="rotate(28 122 130)"/>
+              </g>
+            </symbol>
+            <symbol id="track-duck" viewBox="0 0 160 160">
+              <path d="M80 137 L65 113 L30 94 L15 66 Q11 58 18 55 Q24 52 29 59 L45 75 L54 78 L70 28 Q73 19 80 19 Q87 19 90 28 L106 78 L115 75 L131 59 Q136 52 142 55 Q149 58 145 66 L130 94 L95 113Z" fill="#76533b"/>
+            </symbol>
+            <symbol id="track-badger" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <path d="M28 34 L34 14 L40 34 M48 24 L54 4 L60 24 M71 21 L77 2 L83 21 M94 24 L100 4 L106 24 M115 34 L121 14 L127 34Z"/>
+                <ellipse cx="34" cy="47" rx="9" ry="12"/>
+                <ellipse cx="54" cy="37" rx="9" ry="12"/>
+                <ellipse cx="77" cy="34" rx="9" ry="12"/>
+                <ellipse cx="100" cy="37" rx="9" ry="12"/>
+                <ellipse cx="121" cy="47" rx="9" ry="12"/>
+                <path d="M31 101 C31 81 49 67 77 67 C105 67 127 81 127 101 C127 121 105 130 77 130 C49 130 31 121 31 101Z"/>
+              </g>
+            </symbol>
+            <symbol id="track-squirrel" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <ellipse cx="32" cy="68" rx="8" ry="19" transform="rotate(-42 32 68)"/>
+                <ellipse cx="48" cy="43" rx="8" ry="21" transform="rotate(-25 48 43)"/>
+                <ellipse cx="73" cy="33" rx="8" ry="22" transform="rotate(-8 73 33)"/>
+                <ellipse cx="99" cy="40" rx="8" ry="21" transform="rotate(18 99 40)"/>
+                <ellipse cx="122" cy="60" rx="8" ry="19" transform="rotate(38 122 60)"/>
+                <path d="M59 83 C65 72 88 72 96 83 C102 94 96 108 90 122 C85 133 84 143 77 143 C70 143 69 133 64 122 C58 108 53 94 59 83Z"/>
+              </g>
+            </symbol>
+            <symbol id="track-hare" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <ellipse cx="53" cy="40" rx="10" ry="13" transform="rotate(-18 53 40)"/>
+                <ellipse cx="71" cy="33" rx="10" ry="14" transform="rotate(-6 71 33)"/>
+                <ellipse cx="91" cy="33" rx="10" ry="14" transform="rotate(6 91 33)"/>
+                <ellipse cx="109" cy="40" rx="10" ry="13" transform="rotate(18 109 40)"/>
+                <ellipse cx="81" cy="99" rx="26" ry="46"/>
+              </g>
+            </symbol>
+            <symbol id="track-crow" viewBox="0 0 160 160">
+              <path d="M80 92 L80 23 M80 92 L30 50 M80 92 L130 50 M80 92 L80 141" fill="none" stroke="#76533b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <symbol id="track-wolf" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <path d="M31 38 L37 24 L43 39 M57 22 L63 8 L69 23 M91 22 L97 8 L103 23 M117 38 L123 24 L129 39Z"/>
+                <ellipse cx="37" cy="54" rx="13" ry="17" transform="rotate(-20 37 54)"/>
+                <ellipse cx="63" cy="40" rx="13" ry="18"/>
+                <ellipse cx="97" cy="40" rx="13" ry="18"/>
+                <ellipse cx="123" cy="54" rx="13" ry="17" transform="rotate(20 123 54)"/>
+                <path d="M42 110 C42 92 59 81 80 76 C101 81 118 92 118 110 C118 127 101 136 80 130 C59 136 42 127 42 110Z"/>
+              </g>
+            </symbol>
+            <symbol id="track-lynx" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <ellipse cx="39" cy="57" rx="14" ry="17" transform="rotate(-20 39 57)"/>
+                <ellipse cx="65" cy="39" rx="14" ry="18"/>
+                <ellipse cx="96" cy="39" rx="14" ry="18"/>
+                <ellipse cx="122" cy="57" rx="14" ry="17" transform="rotate(20 122 57)"/>
+                <path d="M38 105 C38 87 55 78 80 75 C105 78 122 87 122 105 C122 116 116 123 107 125 C101 137 90 137 80 130 C70 137 59 137 53 125 C44 123 38 116 38 105Z"/>
+              </g>
+            </symbol>
+            <symbol id="track-raccoon" viewBox="0 0 160 160">
+              <path d="M50 86 L27 61 M57 76 L42 35 M72 72 L69 23 M87 73 L94 25 M101 81 L120 44" fill="none" stroke="#76533b" stroke-width="10" stroke-linecap="round"/>
+              <path d="M48 91 C50 76 63 70 80 71 C97 72 109 79 110 93 C111 110 101 130 79 133 C58 130 47 110 48 91Z" fill="#76533b"/>
+            </symbol>
+            <symbol id="track-hedgehog" viewBox="0 0 160 160">
+              <g fill="#76533b">
+                <ellipse cx="40" cy="61" rx="8" ry="13" transform="rotate(-25 40 61)"/>
+                <ellipse cx="58" cy="46" rx="8" ry="14" transform="rotate(-12 58 46)"/>
+                <ellipse cx="79" cy="40" rx="8" ry="14"/>
+                <ellipse cx="100" cy="46" rx="8" ry="14" transform="rotate(12 100 46)"/>
+                <ellipse cx="118" cy="61" rx="8" ry="13" transform="rotate(25 118 61)"/>
+                <ellipse cx="79" cy="105" rx="33" ry="25"/>
+              </g>
+            </symbol>
+            <symbol id="track-red-deer" viewBox="0 0 160 160">
+              <path d="M75 26 C53 28 35 48 35 81 C35 108 50 129 75 134 C72 103 72 62 75 26Z" fill="#76533b"/>
+              <path d="M85 26 C107 28 125 48 125 81 C125 108 110 129 85 134 C88 103 88 62 85 26Z" fill="#76533b"/>
+            </symbol>
+            <symbol id="track-beaver" viewBox="0 0 160 160">
+              <path d="M46 8 H114 V48 L90 78 L114 110 V152 H46 V110 L70 78 L46 48Z" fill="#76533b"/>
+              <path d="M46 48 L70 78 L46 110 M114 48 L90 78 L114 110" fill="none" stroke="#d7a65b" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M54 57 L66 65 M106 57 L94 65 M54 100 L66 91 M106 100 L94 91" fill="none" stroke="#f7f2e4" stroke-width="3"/>
+            </symbol>
+            <symbol id="track-woodpecker" viewBox="0 0 160 160">
+              <path d="M41 8 H119 V152 H41Z" fill="#76533b"/>
+              <path d="M53 18 V62 M106 29 V89 M54 106 V141 M101 114 V145" fill="none" stroke="#ad805a" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="80" cy="79" rx="18" ry="24" fill="#35271f"/>
+            </symbol>
+            <symbol id="track-mole" viewBox="0 0 160 160">
+              <path d="M12 128 Q30 122 36 109 Q43 96 53 101 Q61 70 79 65 Q100 69 107 98 Q119 93 126 109 Q133 122 148 128Z" fill="#76533b"/>
+              <path d="M18 132 H142" fill="none" stroke="#76533b" stroke-width="9" stroke-linecap="round"/>
+            </symbol>
+          </defs>
+          <g fill="#b9cf91" opacity=".55" aria-hidden="true">
+            <path d="M12 32 C12 20 20 14 29 15 C29 25 23 32 12 32Z"/>
+            <path d="M148 32 C148 20 140 14 131 15 C131 25 137 32 148 32Z"/>
+            <path d="M13 128 C14 138 21 145 30 144 C29 134 23 128 13 128Z"/>
+            <path d="M147 128 C146 138 139 145 130 144 C131 134 137 128 147 128Z"/>
+          </g>
+          <use id="trackDrawing"></use>
+        </svg>
+        </details>
+        <div class="track-options" id="trackOptions" role="group" aria-labelledby="trackQuestion"></div>
+        <p class="activity-status" id="trackFeedback" role="status" aria-live="polite"></p>
+        <section class="track-reveal" id="trackReveal" aria-labelledby="trackRevealHeading" hidden>
+          <h4 id="trackRevealHeading" tabindex="-1"></h4>
+          <div class="track-reveal-grid">
+            <figure>
+              <img id="trackRevealAnimal" alt="" hidden>
+              <span id="trackRevealAnimalError" role="status" hidden>Das Tierfoto konnte nicht geladen werden.</span>
+              <figcaption>Tierfoto</figcaption>
+            </figure>
+            <figure>
+              <img id="trackRevealExtra" alt="" hidden>
+              <span id="trackRevealExtraError" role="status" hidden>Das weitere Tierfoto konnte nicht geladen werden.</span>
+              <figcaption>Ein weiteres Tierfoto</figcaption>
+            </figure>
+            <figure>
+              <img id="trackRevealTrace" alt="" hidden>
+              <div id="trackRevealDrawing" hidden>
+                <svg viewBox="0 0 160 160" role="img" aria-labelledby="trackRevealDrawingTitle">
+                  <title id="trackRevealDrawingTitle"></title>
+                  <use id="trackRevealDrawingUse"></use>
+                </svg>
+              </div>
+              <span id="trackRevealTraceError" role="status" hidden>Das Spurenfoto konnte nicht geladen werden. Stattdessen siehst du die Zeichnung.</span>
+              <figcaption id="trackRevealTraceLabel"></figcaption>
+            </figure>
+          </div>
+        </section>
+        <button type="button" id="trackNext" hidden>Nächste Spur</button>
+        <button type="button" class="secondary" id="trackRestart">Neu starten</button>
+        <details class="track-credits" id="trackHelp">
+          <summary>Hilfe: Bildnachweise ansehen (kann Lösungen verraten)</summary>
+          <p>Hier stehen die Tiernamen und Quellen der Fotos. Die Bildnachweise findest du auch im Familienkonto.</p>
+          <div id="trackHelpCredits"></div>
+        </details>
+      </section>
+      <section class="kids-activity" id="activity-sounds" aria-labelledby="soundsHeading" hidden>
+        <h3 id="soundsHeading" tabindex="-1">Tierstimmen erraten</h3>
+        <p>Höre die echte Aufnahme an und wähle den Vogel. Manche Aufnahmen enthalten auch andere Geräusche. Die Lautstärke kannst du am Gerät einstellen.</p>
+        <p class="quiz-progress" id="soundProgress"></p>
+        <audio class="forest-game-audio" id="soundAudio" controls preload="none" aria-label="Tierstimme abspielen"></audio>
+        <p id="soundError" role="status" hidden>Die Aufnahme konnte nicht geladen werden. Du kannst die Lösung über die Hilfe ansehen und weiterspielen.</p>
+        <div class="forest-game-options" id="soundOptions" role="group" aria-label="Welcher Vogel ist zu hören?"></div>
+        <p class="activity-status" id="soundFeedback" role="status" aria-live="polite"></p>
+        <details id="soundHint"><summary>Hilfe: Lösung ansehen</summary><p id="soundHintText"></p></details>
+        <p>Tonquellen stehen im Familienkonto. Die Lösungshilfe verrät den Tiernamen.</p>
+        <button type="button" id="soundNext" hidden>Nächste Stimme</button>
+        <button type="button" class="secondary" id="soundRestart">Neu starten</button>
+      </section>
+      <section class="kids-activity" id="activity-seasons" aria-labelledby="seasonsHeading" hidden>
+        <h3 id="seasonsHeading" tabindex="-1">Die vier Jahreszeiten</h3>
+        <p>Was passt besonders gut zu welcher Jahreszeit? Wähle eine Antwort.</p>
+        <p class="quiz-progress" id="seasonProgress"></p>
+        <p id="seasonQuestion"></p>
+        <div class="forest-game-options" id="seasonOptions" role="group" aria-label="Jahreszeit auswählen"></div>
+        <p class="activity-status" id="seasonFeedback" role="status" aria-live="polite"></p>
+        <button type="button" id="seasonNext" hidden>Weiter</button>
+        <button type="button" class="secondary" id="seasonRestart">Neu starten</button>
+      </section>
+      <section class="kids-activity" id="activity-homes" aria-labelledby="homesHeading" hidden>
+        <h3 id="homesHeading" tabindex="-1">Wer wohnt wo?</h3>
+        <p>Finde für jedes Tier ein passendes Zuhause. Manche Tiere nutzen auch andere Verstecke.</p>
+        <p class="quiz-progress" id="homeProgress"></p>
+        <p id="homeQuestion"></p>
+        <div class="forest-game-options" id="homeOptions" role="group" aria-label="Tierwohnung auswählen"></div>
+        <p class="activity-status" id="homeFeedback" role="status" aria-live="polite"></p>
+        <button type="button" id="homeNext" hidden>Weiter</button>
+        <button type="button" class="secondary" id="homeRestart">Neu starten</button>
+      </section>
+      <section class="kids-activity" id="activity-search" aria-labelledby="searchHeading" hidden>
+        <h3 id="searchHeading" tabindex="-1">Wald-Wimmelbild</h3>
+        <p>Entdecke die gesuchten Tiere und Dinge im Bild. Mit der Tastatur kannst du die Felder auswählen und mit Enter oder Leertaste öffnen.</p>
+        <p id="searchQuestion"></p>
+        <div class="forest-game-grid forest-search-scene" id="searchGrid" role="group" aria-label="Wald-Wimmelbild"></div>
+        <p class="activity-status" id="searchFeedback" role="status" aria-live="polite"></p>
+        <button type="button" class="secondary" id="searchRestart">Neu starten</button>
+      </section>
+      <section class="kids-activity" id="activity-forest" aria-labelledby="forestHeading" hidden>
+        <h3 id="forestHeading" tabindex="-1">Mein kleiner Wald</h3>
+        <p>Wähle ein Motiv und setze es mit Maus, Finger oder Tastatur auf ein Feld. Dein Wald bleibt bis zum Neuladen erhalten.</p>
+        <div class="forest-game-options" id="forestTools" role="group" aria-label="Motiv auswählen"></div>
+        <div class="forest-game-grid" id="forestGrid" role="group" aria-label="Dein Wald"></div>
+        <p class="activity-status" id="forestFeedback" role="status" aria-live="polite"></p>
+        <button type="button" class="secondary" id="forestClear">Wald leeren</button>
+      </section>
+      <section class="kids-activity" id="activity-paint" aria-labelledby="paintHeading" hidden>
+        <h3 id="paintHeading" tabindex="-1">Male deinen Wald</h3>
+        <p>Male mit Maus, Finger oder Stift. Mit der Tastatur: Malfläche auswählen und mit den Pfeiltasten ab der Bildmitte zeichnen. Beim Neuladen geht dein Bild verloren.</p>
+        <div class="paint-controls">
+          <label for="paintColor">Deine Farbe
+            <select id="paintColor">
+              <option value="#397a21">Waldgrün</option>
+              <option value="#064875">Himmelblau</option>
+              <option value="#b65321">Fuchsorange</option>
+              <option value="#854c2b">Baumbraun</option>
+              <option value="#7b3995">Beerenlila</option>
+            </select>
+          </label>
+          <button type="button" class="secondary" id="paintClear">Bild löschen</button>
+        </div>
+        <canvas class="paint-board" id="paintBoard" width="800" height="500" tabindex="0" aria-label="Malfläche; mit den Pfeiltasten zeichnen">Dein Browser unterstützt diese Malfläche nicht.</canvas>
+        <p class="message" id="paintStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section class="kids-activity" id="activity-facts" aria-labelledby="factsHeading" hidden>
+        <h3 id="factsHeading" tabindex="-1">Waldwissen entdecken</h3>
+        <p>Wähle ein Tier oder eine Pflanze aus und entdecke mehr.</p>
+        <div class="nature-facts">
+          <details><summary>🦊 Fuchs</summary><p>Füchse sind vor allem in der Dämmerung und nachts unterwegs. Ihr buschiger Schwanz hilft ihnen beim Gleichgewicht und hält sie warm.</p></details>
+          <details><summary>🐿️ Eichhörnchen</summary><p>Eichhörnchen klettern geschickt und verstecken im Herbst Nahrung. Manche vergessenen Samen können später zu Bäumen werden.</p></details>
+          <details><summary>🦉 Eule</summary><p>Viele Eulen jagen in der Dämmerung oder nachts. Ihr gutes Gehör hilft ihnen dabei, Beute zu finden.</p></details>
+          <details><summary>🌳 Baum</summary><p>Über seine Wurzeln nimmt ein Baum Wasser auf. In seinen Blättern oder Nadeln nutzt er Licht, um Nährstoffe herzustellen.</p></details>
+        </div>
+      </section>
+      <section class="kids-activity" id="activity-discovery" aria-labelledby="discoveryHeading" hidden>
+        <h3 id="discoveryHeading" tabindex="-1">Draußen entdecken</h3>
+        <p>Geht mit einer erwachsenen Person auf Entdeckungstour. Bleibt auf den Wegen, haltet Abstand zu Tieren und lasst Pflanzen und Pilze stehen. Nichts probieren!</p>
+        <fieldset class="discovery-list">
+          <legend>Was kannst du sehen oder hören?</legend>
+          <label><input type="checkbox">Einen Baum mit rauer Rinde</label>
+          <label><input type="checkbox">Vogelstimmen</label>
+          <label><input type="checkbox">Ein Blatt am Boden</label>
+          <label><input type="checkbox">Etwas Grünes am Waldboden</label>
+          <label><input type="checkbox">Einen Zapfen aus der Ferne</label>
+        </fieldset>
+        <p>Deine Häkchen bleiben nur bis zum Neuladen der Seite erhalten.</p>
+      </section>
+      <section class="kids-activity" id="activity-story" aria-labelledby="storyHeading" hidden>
+        <h3 id="storyHeading" tabindex="-1">Waldkino &amp; Musik</h3>
+        <p>Eine kleine selbst gestaltete Waldgeschichte. Drücke auf Abspielen, wenn du bereit bist.</p>
+        <div class="story-stage" id="storyStage" data-scene="1" aria-hidden="true">
+          <svg viewBox="0 0 600 270">
+            <rect width="600" height="270" fill="#d7eff8"/>
+            <circle cx="505" cy="50" r="27" fill="#ffd367"/>
+            <g class="story-cloud" fill="#fff">
+              <ellipse cx="92" cy="50" rx="35" ry="15"/><circle cx="77" cy="41" r="15"/><circle cx="101" cy="37" r="19"/>
+            </g>
+            <path d="M0 191 Q150 153 300 193 T600 187 V270 H0Z" fill="#9dcf70"/>
+            <path d="M0 220 Q150 187 300 219 T600 210 V270 H0Z" fill="#6ba846"/>
+            <g fill="#855d3c"><rect x="50" y="106" width="25" height="105" rx="8"/><rect x="445" y="96" width="28" height="108" rx="8"/></g>
+            <g fill="#4d963e">
+              <circle cx="63" cy="94" r="49"/><circle cx="32" cy="114" r="31"/><circle cx="95" cy="115" r="33"/>
+              <circle cx="459" cy="82" r="52"/><circle cx="421" cy="111" r="30"/><circle cx="494" cy="109" r="35"/>
+            </g>
+            <g class="story-acorn" transform="translate(330 214)">
+              <ellipse cx="0" cy="5" rx="10" ry="13" fill="#b27940"/><path d="M-11 0 Q0 -10 11 0Z" fill="#654431"/><path d="M0 -8 L2 -14" stroke="#654431" stroke-width="3"/>
+            </g>
+            <g class="story-squirrel" transform="translate(0 0)">
+              <path d="M132 218 C92 228 91 175 118 169 C111 191 133 193 140 199Z" fill="#b45c2f"/>
+              <ellipse cx="149" cy="216" rx="24" ry="20" fill="#d07a3a"/>
+              <circle cx="160" cy="190" r="17" fill="#d07a3a"/>
+              <path d="M149 179 L151 166 L160 176 M163 175 L173 166 L174 183" fill="#b45c2f"/>
+              <circle cx="165" cy="188" r="2.5" fill="#263746"/>
+              <ellipse cx="165" cy="196" rx="8" ry="5" fill="#f3c492"/>
+              <path d="M139 233 L129 238 M156 233 L165 238" stroke="#85512f" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g fill="#f8e696"><circle cx="217" cy="234" r="4"/><circle cx="225" cy="237" r="4"/><circle cx="221" cy="229" r="4"/></g>
+          </svg>
+        </div>
+        <p class="story-text" id="storyText" role="status" aria-live="polite"></p>
+        <div class="story-controls">
+          <button type="button" id="storyToggle">Geschichte abspielen</button>
+          <button type="button" class="secondary" id="storyReset">Von vorne</button>
+        </div>
+        <div class="music-box">
+          <h4>Eine kleine Waldmelodie</h4>
+          <p>Eine kurze, selbst erzeugte Melodie. Sie beginnt nur, wenn du auf den Knopf drückst.</p>
+          <button type="button" id="musicToggle">Melodie abspielen</button>
+          <p class="message" id="musicStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <div class="kids-parent">
+        <button class="secondary" id="showUnlock" type="button" aria-expanded="false" aria-controls="unlockForm">Für Erwachsene: zurück zum Familienkonto</button>
+        <form id="unlockForm" hidden>
+          <label>Passwort des Familienkontos<input name="password" type="password" autocomplete="current-password" maxlength="200" required></label>
+          <button type="submit">Familienkonto entsperren</button>
+          <button class="secondary" id="cancelUnlock" type="button">Zurück zum Rätsel</button>
+        </form>
+        <p class="message" id="unlockMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Lokaler Testbetrieb · Rückmeldungen sind nur für das Team sichtbar.
+    <div class="developer-support">
+      Entwickelt von <a href="https://github.com/Focus1111">Nickysgames (GitHub: Focus1111)</a><br>
+      Content Creator · Kleingewerbe „Nickysgames-Robert Zielinski“ · Content Creation und Programmierung<br>
+      <a class="support-link" href="https://streamelements.com/nickysgames9999/tip" target="_blank" rel="noopener noreferrer" aria-label="Entwicklung über StreamElements unterstützen (öffnet neuen Tab)">Entwicklung unterstützen</a><br>
+      Freiwillige Unterstützung über StreamElements für die Entwicklung, nicht für den ErlebnisWald.
+    </div>
+  </footer>
+  <script id="quizData">
+    "use strict";
+    const quizQuestions = [
+      { question: "Welches Tier kann besonders gut auf Bäume klettern?", answers: [["Eichhörnchen", "squirrel"], ["Regenwurm", "worm"], ["Fisch", "fish"]], correct: 0, fact: "Eichhörnchen bewegen sich geschickt in den Baumkronen." },
+      { question: "Wer lebt im Waldboden und lockert ihn beim Graben?", answers: [["Schmetterling", "butterfly"], ["Regenwurm", "worm"], ["Specht", "woodpecker"]], correct: 1, fact: "Regenwürmer graben Gänge und helfen dabei, den Boden zu lockern." },
+      { question: "Was brauchen Bäume zum Wachsen?", answers: [["Spielzeug", "toy"], ["Schokolade", "chocolate"], ["Wasser und Licht", "sunwater"]], correct: 2, fact: "Bäume benötigen unter anderem Wasser und Licht." },
+      { question: "Welche Frucht wächst an einer Eiche?", answers: [["Blume", "flower"], ["Eichel", "acorn"], ["Pilz", "mushroom"]], correct: 1, fact: "Eicheln sind die Früchte der Eiche." },
+      { question: "Welches Tier besucht Blüten und trägt dabei Pollen weiter?", answers: [["Fisch", "fish"], ["Frosch", "frog"], ["Biene", "bee"]], correct: 2, fact: "Bienen besuchen Blüten und helfen dabei, sie zu bestäuben." },
+      { question: "Wer kann als kleine Kaulquappe im Wasser leben?", answers: [["Frosch", "frog"], ["Eichhörnchen", "squirrel"], ["Schmetterling", "butterfly"]], correct: 0, fact: "Aus einer Kaulquappe entwickelt sich mit der Zeit ein Frosch." },
+      { question: "Welcher Vogel ist oft nachts unterwegs und hört besonders gut?", answers: [["Specht", "woodpecker"], ["Eule", "owl"], ["Biene", "bee"]], correct: 1, fact: "Viele Eulen jagen in der Dämmerung oder nachts." },
+      { question: "Welcher Teil eines Laubbaums fängt viel Sonnenlicht ein?", answers: [["Pilz", "mushroom"], ["Eichel", "acorn"], ["Blatt", "leaf"]], correct: 2, fact: "Blätter nutzen Sonnenlicht, damit der Baum Nährstoffe herstellen kann." },
+      { question: "Worin baut ein Specht häufig seine Bruthöhle?", answers: [["Baum", "tree"], ["Blume", "flower"], ["Pilz", "mushroom"]], correct: 0, fact: "Spechte zimmern ihre Höhlen in Baumstämme." },
+      { question: "Was hat oft einen Hut und einen Stiel, ist aber keine Pflanze?", answers: [["Baum", "tree"], ["Pilz", "mushroom"], ["Schmetterling", "butterfly"]], correct: 1, fact: "Pilze bilden eine eigene Gruppe von Lebewesen. Im Wald lassen wir sie stehen." },
+      { question: "Was kann aus einer Knospe aufgehen?", answers: [["Fisch", "fish"], ["Eichhörnchen", "squirrel"], ["Blüte", "flower"]], correct: 2, fact: "Aus manchen Knospen öffnen sich Blüten." },
+      { question: "Welches Tier hat als erwachsener Falter bunte Flügel?", answers: [["Schmetterling", "butterfly"], ["Regenwurm", "worm"], ["Fisch", "fish"]], correct: 0, fact: "Schmetterlinge entwickeln sich aus Raupen." }
+    ];
+    const quizParts = [
+      quizQuestions,
+      [
+        { question: "Welches Tier hält oft zusammengerollt Winterschlaf?", answers: [["Schmetterling", "butterfly"], ["Igel", "hedgehog"], ["Fisch", "fish"]], correct: 1, fact: "Igel suchen sich für den Winterschlaf ein geschütztes Versteck." },
+        { question: "Was kann aus einer Raupe werden?", answers: [["Fisch", "fish"], ["Regenwurm", "worm"], ["Schmetterling", "butterfly"]], correct: 2, fact: "Eine Raupe verpuppt sich, bevor sie zum Schmetterling wird." },
+        { question: "Welches Tier kann fliegen, ist aber kein Vogel?", answers: [["Fledermaus", "bat"], ["Specht", "woodpecker"], ["Frosch", "frog"]], correct: 0, fact: "Fledermäuse sind Säugetiere und fliegen mit ihren Flughäuten." },
+        { question: "Welches Tier trägt sein Schneckenhaus mit sich?", answers: [["Eule", "owl"], ["Schnecke", "snail"], ["Biene", "bee"]], correct: 1, fact: "Bei einer Gehäuseschnecke wächst das Schneckenhaus mit." },
+        { question: "Woraus kann ein junger Eichenbaum wachsen?", answers: [["Pilz", "mushroom"], ["Schokolade", "chocolate"], ["Eichel", "acorn"]], correct: 2, fact: "Aus einer Eichel kann unter passenden Bedingungen eine junge Eiche wachsen." },
+        { question: "Welches Tier baut mit seinen Artgenossen einen Ameisenhaufen?", answers: [["Ameise", "ant"], ["Fisch", "fish"], ["Eichhörnchen", "squirrel"]], correct: 0, fact: "Manche Ameisenarten bauen gemeinsam große Nester aus Pflanzenmaterial." },
+        { question: "Welcher Baum trägt Nadeln und oft auch Zapfen?", answers: [["Blume", "flower"], ["Nadelbaum", "fir"], ["Pilz", "mushroom"]], correct: 1, fact: "Viele Nadelbäume, zum Beispiel Fichten und Kiefern, tragen Zapfen." },
+        { question: "Welches dieser Tiere ist ein Vogel und hat Federn?", answers: [["Biene", "bee"], ["Fisch", "fish"], ["Eule", "owl"]], correct: 2, fact: "Federn halten Vögel warm und helfen vielen beim Fliegen." },
+        { question: "Wer klopft mit seinem Schnabel an Holz?", answers: [["Specht", "woodpecker"], ["Frosch", "frog"], ["Schnecke", "snail"]], correct: 0, fact: "Spechte klopfen unter anderem, um Nahrung zu suchen." },
+        { question: "Welches Tier hat acht Beine und ist kein Insekt?", answers: [["Biene", "bee"], ["Spinne", "spider"], ["Schmetterling", "butterfly"]], correct: 1, fact: "Spinnen gehören zu den Spinnentieren. Insekten haben sechs Beine." },
+        { question: "Welches Tier hat Stacheln und kann sich zum Schutz einrollen?", answers: [["Regenwurm", "worm"], ["Fisch", "fish"], ["Igel", "hedgehog"]], correct: 2, fact: "Bei Gefahr kann sich ein Igel zu einer stacheligen Kugel zusammenrollen." },
+        { question: "Was schlüpft aus dem Ei eines Schmetterlings?", answers: [["Raupe", "caterpillar"], ["Pilz", "mushroom"], ["Eichel", "acorn"]], correct: 0, fact: "Eine Raupe frisst und wächst, bevor sie sich später verpuppt." }
+      ]
+    ];
+    const quizPictures = [
+      ["Eichhörnchen", "Eichhörnchen", "squirrel"], ["Regenwurm", "Regenwürmer", "worm"],
+      ["Fisch", "Fische", "fish"], ["Schmetterling", "Schmetterlinge", "butterfly"],
+      ["Specht", "Spechte", "woodpecker"], ["Eule", "Eulen", "owl"],
+      ["Biene", "Bienen", "bee"], ["Blatt", "Blätter", "leaf"],
+      ["Frosch", "Frösche", "frog"], ["Baum", "Bäume", "tree"],
+      ["Pilz", "Pilze", "mushroom"], ["Eichel", "Eicheln", "acorn"],
+      ["Blüte", "Blüten", "flower"], ["Igel", "Igel", "hedgehog"],
+      ["Raupe", "Raupen", "caterpillar"], ["Fledermaus", "Fledermäuse", "bat"],
+      ["Schnecke", "Schnecken", "snail"], ["Ameise", "Ameisen", "ant"],
+      ["Nadelbaum", "Nadelbäume", "fir"], ["Spinne", "Spinnen", "spider"]
+    ];
+
+    const quizKnowledge = {
+      medium: [
+        ["Welches Tier versteckt Eicheln als Wintervorrat?", "squirrel", "Eichhörnchen", "Frosch", "Schmetterling", "Eichhörnchen verstecken Nüsse und Eicheln als Vorrat."],
+        ["Welches Tier lockert den Waldboden mit seinen Gängen?", "worm", "Regenwurm", "Eule", "Schmetterling", "Regenwürmer graben Gänge und lockern dabei den Boden."],
+        ["Welcher Teil nimmt Wasser aus dem Boden auf?", "tree", "Wurzeln", "Blüten", "Baumkrone", "Über die Wurzeln nimmt der Baum Wasser und Nährstoffe auf."],
+        ["Wie heißt die Frucht der Eiche?", "acorn", "Eichel", "Buchecker", "Zapfen", "Eicheln sind die Früchte der Eiche."],
+        ["Was sammeln Bienen an Blüten?", "bee", "Nektar und Pollen", "Eicheln und Nadeln", "Steine und Sand", "Bienen sammeln Nektar und Pollen und können dabei Blüten bestäuben."],
+        ["Wie heißt das Jungtier eines Frosches im Wasser?", "frog", "Kaulquappe", "Raupe", "Küken", "Frösche entwickeln sich aus Kaulquappen."],
+        ["Welcher Vogel jagt häufig nachts?", "owl", "Eule", "Schmetterling", "Regenwurm", "Viele Eulen jagen in der Dämmerung oder nachts."],
+        ["Welcher Baumteil fängt viel Sonnenlicht ein?", "leaf", "Blätter", "Wurzeln", "Rinde", "In den Blättern wird Licht für die Fotosynthese genutzt."],
+        ["Wo baut ein Specht häufig seine Bruthöhle?", "woodpecker", "In einem Baumstamm", "Unter Wasser", "In einer Blüte", "Spechte zimmern ihre Bruthöhlen in Baumstämme."],
+        ["Zu welcher Gruppe gehört ein Pilz?", "mushroom", "Zu den Pilzen", "Zu den Pflanzen", "Zu den Vögeln", "Pilze bilden eine eigene Gruppe von Lebewesen."],
+        ["Was kann sich aus einer Blütenknospe öffnen?", "flower", "Eine Blüte", "Eine Eichel", "Eine Feder", "Aus einer Blütenknospe öffnet sich eine Blüte."],
+        ["Was wird aus einer Raupe nach der Verpuppung?", "butterfly", "Ein Schmetterling", "Eine Spinne", "Ein Frosch", "Eine Raupe verpuppt sich und wird später zum Schmetterling."],
+        ["Welches Tier hält häufig Winterschlaf?", "hedgehog", "Igel", "Specht", "Eichhörnchen", "Igel suchen sich für den Winterschlaf ein geschütztes Versteck."],
+        ["Welches Tier entwickelt sich aus einem Schmetterlingsei?", "caterpillar", "Raupe", "Kaulquappe", "Küken", "Aus dem Ei eines Schmetterlings schlüpft eine Raupe."],
+        ["Welches fliegende Tier ist ein Säugetier?", "bat", "Fledermaus", "Eule", "Schmetterling", "Fledermäuse sind Säugetiere und können fliegen."],
+        ["Welches Tier kann ein Haus auf dem Rücken tragen?", "snail", "Gehäuseschnecke", "Regenwurm", "Ameise", "Das Haus einer Gehäuseschnecke wächst mit ihr mit."],
+        ["Woraus kann eine junge Eiche wachsen?", "acorn", "Aus einer Eichel", "Aus einer Feder", "Aus einem Stein", "Unter passenden Bedingungen keimt aus einer Eichel eine junge Eiche."],
+        ["Welche Tiere bauen manchmal gemeinsam große Nesthügel?", "ant", "Ameisen", "Frösche", "Schmetterlinge", "Manche Ameisenarten bauen gemeinsam große Nester aus Pflanzenmaterial."],
+        ["Welcher Baum trägt häufig Nadeln und Zapfen?", "fir", "Fichte", "Eiche", "Buche", "Fichten gehören zu den Nadelbäumen und bilden Zapfen."],
+        ["Welche Tiere haben Federn?", "owl", "Vögel", "Säugetiere", "Insekten", "Federn sind ein besonderes Merkmal der Vögel."],
+        ["Womit klopft ein Specht gegen Holz?", "woodpecker", "Mit dem Schnabel", "Mit den Flügeln", "Mit den Krallen", "Spechte klopfen unter anderem mit ihrem Schnabel, um Nahrung zu suchen."],
+        ["Wie viele Beine hat eine erwachsene Spinne?", "spider", "Acht", "Sechs", "Vier", "Spinnen gehören zu den Spinnentieren und haben acht Beine."],
+        ["Wie schützt sich ein Igel bei Gefahr?", "hedgehog", "Er rollt sich zusammen", "Er fliegt davon", "Er bildet ein Schneckenhaus", "Zusammengerollt schützen ihn seine Stacheln."],
+        ["Was macht eine Raupe, bevor sie ein Falter wird?", "caterpillar", "Sie verpuppt sich", "Sie legt Federn an", "Sie bildet eine Eichel", "In der Puppe entwickelt sich die Raupe zum Schmetterling."]
+      ],
+      hard: [
+        ["Wie nennt man den Vorgang, bei dem Blätter Licht nutzen, um Zucker herzustellen?", "leaf", "Fotosynthese", "Winterschlaf", "Bestäubung", "Bei der Fotosynthese nutzen Pflanzen Licht, Wasser und Kohlendioxid."],
+        ["In welche Richtung gelangt Wasser im Baum zu den Blättern?", "tree", "Von den Wurzeln nach oben", "Von den Blüten in die Erde", "Vom Stamm in die Luft", "Wasser gelangt über Leitungsbahnen von den Wurzeln zu den Blättern."],
+        ["Was übertragen Bienen beim Besuch von Blüten?", "bee", "Pollen", "Baumrinde", "Eicheln", "Beim Blütenbesuch können Bienen Pollen übertragen und Blüten bestäuben."],
+        ["Was kann sich nach der Befruchtung aus einer Eichenblüte entwickeln?", "acorn", "Eine Eichel", "Eine Feder", "Ein Pilz", "Aus einer befruchteten Eichenblüte kann sich eine Eichel entwickeln."],
+        ["Wie heißt das Geflecht vieler Pilzfäden im Boden?", "mushroom", "Myzel", "Baumkrone", "Blütenstaub", "Das Myzel besteht aus vielen feinen Pilzfäden."],
+        ["Zu welcher Tiergruppe gehören Fledermäuse?", "bat", "Säugetiere", "Vögel", "Insekten", "Fledermäuse sind Säugetiere und säugen ihre Jungen."],
+        ["Welche Nahrung suchen viele Spechte in Baumrinde?", "woodpecker", "Insekten und Larven", "Seetang und Muscheln", "Blütennektar", "Viele Spechte suchen Insekten und Larven an oder unter der Rinde."],
+        ["Welche Aufgabe haben die Stacheln eines Igels?", "hedgehog", "Sie schützen vor Feinden", "Sie helfen beim Fliegen", "Sie nehmen Wasser auf", "Bei Gefahr rollt sich der Igel ein und richtet seine Stacheln auf."],
+        ["Welche Entwicklung durchläuft ein Frosch nach dem Schlüpfen?", "frog", "Kaulquappe zum Frosch", "Raupe zum Schmetterling", "Küken zum Vogel", "Eine Kaulquappe verändert sich nach und nach zu einem Frosch."],
+        ["Wie helfen Regenwürmer dem Waldboden?", "worm", "Sie lockern ihn mit Gängen", "Sie verwandeln ihn in Stein", "Sie stellen Sonnenlicht her", "Regenwürmer lockern den Boden und zerkleinern abgestorbenes Pflanzenmaterial."],
+        ["Warum werfen viele Laubbäume im Herbst ihre Blätter ab?", "leaf", "Sie sparen unter anderem Wasser", "Damit ihre Wurzeln fliegen", "Damit sie zu Pilzen werden", "Der Blattabwurf hilft vielen Laubbäumen, im Winter Wasser zu sparen."],
+        ["Wie viele Beine haben erwachsene Insekten normalerweise?", "bee", "Sechs", "Acht", "Zehn", "Insekten haben normalerweise sechs Beine; Spinnen haben acht."],
+        ["Zu welcher Gruppe gehören Spinnen?", "spider", "Spinnentiere", "Insekten", "Vögel", "Spinnen sind Spinnentiere und keine Insekten."],
+        ["Was liegt im Inneren einer Eichel?", "acorn", "Ein Samen", "Eine Feder", "Ein Schneckenhaus", "In der Eichel liegt ein Samen, aus dem eine junge Eiche wachsen kann."],
+        ["Was braucht ein Blatt für die Fotosynthese neben Wasser?", "leaf", "Licht und Kohlendioxid", "Sand und Dunkelheit", "Federn und Nektar", "Bei der Fotosynthese werden mit Licht aus Wasser und Kohlendioxid Zucker und Sauerstoff gebildet."],
+        ["Wie können Eichhörnchen zur Verbreitung von Eichen beitragen?", "squirrel", "Vergessene Eicheln keimen", "Sie pflanzen Federn ein", "Sie tragen Blüten unter Wasser", "Nicht wiedergefundene Eicheln können unter passenden Bedingungen keimen."],
+        ["Welche Aufgabe haben Baumwurzeln?", "tree", "Wasser und Nährstoffe aufnehmen", "Pollen von Blüten tragen", "Federn bilden", "Wurzeln nehmen Wasser und Nährstoffe auf und verankern den Baum."],
+        ["Welche Reihenfolge passt zum Schmetterling?", "butterfly", "Ei, Raupe, Puppe, Falter", "Ei, Puppe, Raupe, Falter", "Raupe, Ei, Falter, Puppe", "Aus dem Ei schlüpft eine Raupe. Sie verpuppt sich und wird zum Falter."],
+        ["Was bedeutet Bestäubung bei Blüten?", "flower", "Pollen gelangen auf eine Narbe", "Blätter werden zu Wurzeln", "Samen werden zu Steinen", "Bei der Bestäubung gelangt Pollen auf die Narbe einer Blüte."],
+        ["Sind Pilze Pflanzen oder Tiere?", "mushroom", "Sie sind eine eigene Gruppe", "Sie sind Pflanzen", "Sie sind Tiere", "Pilze bilden neben Pflanzen und Tieren eine eigene Gruppe von Lebewesen."],
+        ["Was ist bei vielen Pilzen der sichtbare Teil mit Hut und Stiel?", "mushroom", "Der Fruchtkörper", "Die Baumkrone", "Das Schneckenhaus", "Der sichtbare Fruchtkörper bildet Sporen; das Pilzgeflecht liegt oft im Boden."],
+        ["Wozu dient eine Spechthöhle häufig?", "woodpecker", "Als Platz für die Brut", "Als Wurzel des Baums", "Als Blüte der Eiche", "Spechte nutzen selbst gezimmerte Höhlen häufig als Brutplatz."],
+        ["Was kann aus zersetztem Laub im Waldboden entstehen?", "leaf", "Humus", "Glas", "Metall", "Kleine Lebewesen und Pilze zersetzen Laub; dabei entsteht unter anderem Humus."],
+        ["Was ist bei einem unbekannten Pilz im Wald richtig?", "mushroom", "Nicht kosten, stehen lassen", "Sofort probieren", "Für andere zum Essen sammeln", "Unbekannte Pilze können giftig sein. Nicht anfassen oder kosten und stehen lassen."]
+      ]
+    };
+
+    function makeKnowledgePuzzle(entry, index) {
+      const [question, pictureId, right, wrongOne, wrongTwo, fact] = entry;
+      const picture = quizPictures.find((item) => item[2] === pictureId);
+      const options = [right, wrongOne, wrongTwo];
+      const rotation = index % options.length;
+      const answers = options.slice(rotation).concat(options.slice(0, rotation)).map((label) => [label, null]);
+      return { question, scene: [picture], answers, correct: answers.findIndex(([label]) => label === right), fact };
+    }
+
+    function makePicturePuzzle(index, difficulty = "easy") {
+      const kind = index % 4;
+      const variant = Math.floor(index / 4);
+      const firstIndex = variant % quizPictures.length;
+      const secondIndex = (firstIndex + 1 + Math.floor(variant / quizPictures.length)) % quizPictures.length;
+      const first = quizPictures[firstIndex];
+      const second = quizPictures[secondIndex];
+      const third = quizPictures.find((picture) => picture !== first && picture !== second);
+      let question;
+      let scene;
+      let choices;
+      let right;
+      let fact;
+      let missing = false;
+
+      if (difficulty !== "easy" && kind === 0) {
+        question = "Welches Bild setzt die Reihe fort?";
+        scene = difficulty === "medium"
+          ? [first, second, third, first, second]
+          : [first, first, second, first, first, second, first];
+        choices = [first, second, third].map((picture) => [picture[0], picture[2]]);
+        right = difficulty === "medium" ? third[0] : first[0];
+        fact = "Die Bilder wiederholen sich in einer festen Reihenfolge.";
+        missing = true;
+      } else if (difficulty !== "easy" && kind === 1) {
+        const count = 3 + variant % 4;
+        if (difficulty === "medium") {
+          question = `Wie viele ${first[1]} siehst du?`;
+          scene = [first, second, ...Array(count - 1).fill(first), third];
+          right = String(count);
+          fact = `Es sind ${count} ${first[1]}.`;
+        } else {
+          question = `Wie viele ${first[1]} und ${second[1]} zusammen siehst du?`;
+          scene = [first, second, ...Array(count - 1).fill(first), third];
+          right = String(count + 1);
+          fact = `Es sind ${count} ${first[1]} und ein Bild mit ${second[0]}.`;
+        }
+        const total = Number(right);
+        choices = [total, total - 1, total + 1].map((number) => [String(number), null]);
+      } else if (difficulty !== "easy" && kind === 2) {
+        const fourth = quizPictures.find((picture) => picture !== first && picture !== second && picture !== third);
+        question = "Welches Bild kommt genau einmal vor?";
+        scene = difficulty === "medium"
+          ? [first, second, first, third, second, first]
+          : [first, second, third, first, fourth, third, second, first];
+        choices = (difficulty === "medium" ? [first, second, third] : [first, second, third, fourth])
+          .map((picture) => [picture[0], picture[2]]);
+        right = difficulty === "medium" ? third[0] : fourth[0];
+        fact = `Nur ein Bild zeigt ${right}.`;
+      } else if (difficulty === "hard" && kind === 3) {
+        const firstCount = variant % 2 === 0 ? 5 : 4;
+        const secondCount = 2;
+        question = `Wie viele ${first[1]} mehr als ${second[1]} siehst du?`;
+        scene = [first, second, first, second, ...Array(firstCount - 2).fill(first)];
+        const difference = firstCount - secondCount;
+        choices = [difference, difference - 1, difference + 1].map((number) => [String(number), null]);
+        right = String(difference);
+        fact = `Es sind ${firstCount} ${first[1]} und ${secondCount} ${second[1]}, also ${difference} mehr.`;
+      } else if (kind === 0) {
+        question = "Welches Bild setzt die Reihe fort?";
+        scene = [first, second, first, second];
+        choices = [first, second, third].map((picture) => [picture[0], picture[2]]);
+        right = first[0];
+        fact = `${first[0]} und ${second[0]} wechseln sich ab.`;
+        missing = true;
+      } else if (kind === 1) {
+        const count = 2 + Math.floor(variant / quizPictures.length) % 5;
+        question = `Wie viele ${first[1]} siehst du?`;
+        scene = Array(count).fill(first);
+        scene.splice(1, 0, second);
+        choices = [count, count - 1, count + 1].map((number) => [String(number), null]);
+        right = String(count);
+        fact = `Es sind ${count} ${first[1]}.`;
+      } else if (kind === 2) {
+        question = "Welches Bild ist anders als alle anderen?";
+        scene = [first, first, first];
+        scene.splice(variant % 4, 0, second);
+        choices = [first, second, third].map((picture) => [picture[0], picture[2]]);
+        right = second[0];
+        fact = `Das andere Bild zeigt ${second[0]}.`;
+      } else {
+        question = "Von welchem Bild siehst du mehr?";
+        const firstCount = difficulty === "medium" ? (variant % 2 === 0 ? 4 : 3) : (variant % 2 === 0 ? 3 : 1);
+        const secondCount = difficulty === "medium" ? (variant % 2 === 0 ? 3 : 4) : (variant % 2 === 0 ? 1 : 3);
+        scene = [];
+        for (let i = 0; i < Math.max(firstCount, secondCount); i += 1) {
+          if (i < firstCount) scene.push(first);
+          if (i < secondCount) scene.push(second);
+        }
+        choices = [first, second, third].map((picture) => [picture[0], picture[2]]);
+        right = firstCount > secondCount ? first[0] : second[0];
+        fact = `Es sind ${firstCount} ${first[1]} und ${secondCount} ${second[1]}.`;
+      }
+
+      const rotation = (variant + kind) % choices.length;
+      choices = choices.slice(rotation).concat(choices.slice(0, rotation));
+      return { question, scene, missing, answers: choices, correct: choices.findIndex(([label]) => label === right), fact };
+    }
+
+    for (let part = 0; part < 100; part += 1) {
+      quizParts.push(Array.from({ length: 12 }, (_, index) => makePicturePuzzle(part * 12 + index)));
+    }
+    const quizPartsByDifficulty = { easy: quizParts };
+    for (const difficulty of ["medium", "hard"]) {
+      const knowledge = quizKnowledge[difficulty].map(makeKnowledgePuzzle);
+      const parts = [knowledge.slice(0, 12), knowledge.slice(12)];
+      for (let part = 0; part < 100; part += 1) {
+        parts.push(Array.from({ length: 12 }, (_, index) => makePicturePuzzle(part * 12 + index, difficulty)));
+      }
+      quizPartsByDifficulty[difficulty] = parts;
+    }
+  </script>
+  <script id="trackGame">
+    "use strict";
+    const trackAnimals = [
+      { id: "fox", group: "paw", name: "Fuchs", description: "Vier Zehen und ein größerer Ballen.", photoDescription: "Pfotenabdruck im Sand, daneben ein Maßband und eine Hand.", fact: "Ein Fuchs hinterlässt meist vier Zehen und einen Ballen." },
+      { id: "deer", group: "hoof", name: "Reh", description: "Zwei schmale, vorn spitze Hälften.", photoDescription: "Ein zweiteiliger Hufabdruck auf dunkler Erde.", fact: "Die Spur eines Rehs besteht aus zwei schmalen Schalen, die vorn spitz zulaufen." },
+      { id: "boar", group: "hoof", name: "Wildschwein", description: "Zwei breite Hälften und dahinter zwei kleine Abdrücke.", photoDescription: "Ein breiter, zweiteiliger Abdruck im feuchten Boden.", fact: "Beim Wildschwein können im weichen Boden hinter den breiten Schalen auch die Afterklauen sichtbar sein." },
+      { id: "duck", group: "bird", name: "Ente", description: "Drei Zehen, die durch eine Fläche miteinander verbunden sind.", photoDescription: "Mehrere vogelartige Abdrücke im Schnee.", fact: "Bei einer Ente können die Schwimmhäute zwischen den Zehen Abdrücke hinterlassen." },
+      { id: "badger", group: "paw", name: "Dachs", description: "Fünf Zehen in einer Reihe, lange Krallen und ein breiter Ballen.", photoDescription: "Mehrere Pfotenabdrücke mit langen Zehen im Schlamm.", fact: "Ein Dachs hat fünf Zehen und lange Krallen, die sich im Boden abzeichnen können." },
+      { id: "squirrel", group: "paw", name: "Eichhörnchen", description: "Fünf gespreizte Zehen und ein schmaler, länglicher Ballen.", photoDescription: "Vier kleine, unscharfe Abdrücke im Schnee.", fact: "Die Hinterfüße eines Eichhörnchens haben fünf Zehen, die Vorderfüße vier." },
+      { id: "hare", group: "paw", name: "Hase", description: "Vier Zehen vor einem langen, ovalen Fußabdruck.", photoDescription: "Eine Gruppe länglicher und runder Abdrücke im Schnee.", fact: "Die Hinterfüße eines Hasen sind lang. Wegen des Fells sind einzelne Zehen in echten Spuren nicht immer deutlich zu erkennen." },
+      { id: "crow", group: "bird", name: "Krähe", description: "Drei schmale Zehen zeigen nach vorn, eine nach hinten.", photoDescription: "Vogelabdrücke im Schnee, neben weiteren Spuren.", fact: "Krähen haben drei Zehen nach vorn und eine nach hinten. Sie haben keine Schwimmhäute wie Enten." },
+      { id: "wolf", group: "paw", name: "Wolf", description: "Vier Zehen mit Krallen und ein großer Ballen.", photoDescription: "Zwei große Pfotenabdrücke auf einem erdigen Weg.", fact: "Wolfsspuren haben vier Zehen und sichtbare Krallen. Sie können Hundespuren sehr ähneln." },
+      { id: "lynx", group: "paw", name: "Luchs", description: "Vier rundliche Zehen und ein breiter Ballen ohne sichtbare Krallen.", photoDescription: "Mehrere Pfotenabdrücke im Schnee zwischen Zweigen.", fact: "Luchse können ihre Krallen einziehen. Deshalb sind sie im Abdruck oft nicht zu sehen." },
+      { id: "raccoon", group: "paw", name: "Waschbär", description: "Ein handförmiger Abdruck mit fünf langen, gespreizten Zehen.", photoDescription: "Handförmige Pfotenabdrücke im feuchten Sand.", fact: "Die Vorderpfote eines Waschbären kann im Abdruck wie eine kleine Hand aussehen." },
+      { id: "hedgehog", group: "paw", name: "Igel", description: "Fünf kleine Zehen vor einem ovalen Ballen.", photoDescription: "Eine Reihe kleiner Pfotenabdrücke im Sand.", fact: "Ein Igel hinterlässt kleine Fußspuren. Je nach Untergrund sind nicht immer alle Zehen zu erkennen." },
+      { id: "red-deer", group: "hoof", name: "Rothirsch", description: "Zwei breite, längliche Hälften eines Hufabdrucks.", photoDescription: "Mehrere Hufabdrücke im feuchten Sand neben einem Lineal.", fact: "Auch Rotwild hinterlässt einen Abdruck aus zwei Schalen. Er ähnelt der Spur anderer Huftiere." },
+      { id: "beaver", group: "tree", name: "Biber", description: "Ein Baumstamm ist in der Mitte sanduhrförmig angenagt.", photoDescription: "Ein angenagter Ast zwischen Zweigen am Wasser.", fact: "Biber nagen Bäume oft in der Nähe von Gewässern an. Dabei können sanduhrförmige Fraßspuren entstehen." },
+      { id: "woodpecker", group: "tree", name: "Specht", description: "Ein Baumstamm mit einem ovalen Loch.", photoDescription: "Ein Baumstamm mit mehreren dunklen Löchern.", fact: "Spechte zimmern Höhlen in Bäume. Auch andere Tiere können solche Höhlen später nutzen." },
+      { id: "mole", group: "ground", name: "Maulwurf", description: "Ein aufgeworfener Hügel aus Erde.", photoDescription: "Ein Erdhügel auf einer Wiese.", fact: "Maulwürfe schieben beim Graben Erde an die Oberfläche. Auch andere Tiere können Erdhügel hinterlassen." }
+    ];
+    const trackOptions = document.getElementById("trackOptions");
+    const trackProgress = document.getElementById("trackProgress");
+    const trackQuestion = document.getElementById("trackQuestion");
+    const trackImageKind = document.getElementById("trackImageKind");
+    const trackTracePhoto = document.getElementById("trackTracePhoto");
+    const trackTraceError = document.getElementById("trackTraceError");
+    const trackHint = document.getElementById("trackHint");
+    const trackHintLabel = document.getElementById("trackHintLabel");
+    const trackPicture = document.getElementById("trackPicture");
+    const trackDrawing = document.getElementById("trackDrawing");
+    const trackImageTitle = document.getElementById("trackImageTitle");
+    const trackFeedback = document.getElementById("trackFeedback");
+    const trackNext = document.getElementById("trackNext");
+    const trackRestart = document.getElementById("trackRestart");
+    const trackReveal = document.getElementById("trackReveal");
+    const trackRevealHeading = document.getElementById("trackRevealHeading");
+    const trackRevealAnimal = document.getElementById("trackRevealAnimal");
+    const trackRevealAnimalError = document.getElementById("trackRevealAnimalError");
+    const trackRevealExtra = document.getElementById("trackRevealExtra");
+    const trackRevealExtraError = document.getElementById("trackRevealExtraError");
+    const trackRevealTrace = document.getElementById("trackRevealTrace");
+    const trackRevealTraceError = document.getElementById("trackRevealTraceError");
+    const trackRevealTraceLabel = document.getElementById("trackRevealTraceLabel");
+    const trackRevealDrawing = document.getElementById("trackRevealDrawing");
+    const trackRevealDrawingTitle = document.getElementById("trackRevealDrawingTitle");
+    const trackRevealDrawingUse = document.getElementById("trackRevealDrawingUse");
+    const trackHelp = document.getElementById("trackHelp");
+    const trackHelpCredits = document.getElementById("trackHelpCredits");
+    document.getElementById("trackCredits").querySelectorAll(".track-credits").forEach((credit) => {
+      const copy = credit.cloneNode(true);
+      copy.open = true;
+      trackHelpCredits.appendChild(copy);
+    });
+    let trackRound = [];
+    let trackIndex = 0;
+    let trackScore = 0;
+    let trackFirstAttempt = true;
+    let trackSolved = false;
+
+    function shuffleTracks(items) {
+      const shuffled = [...items];
+      for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    function animateTrack(element, keyframes) {
+      if (typeof window.matchMedia !== "function" ||
+          !window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
+          typeof element.animate !== "function") return;
+      element.animate(keyframes, { duration: 400, easing: "ease-out" });
+    }
+
+    function revealTrack() {
+      if (trackPicture.hidden) return;
+      animateTrack(trackTracePhoto.hidden ? trackDrawing : trackTracePhoto, [
+        { opacity: 0, transform: "translateY(-5px) scale(.92)" },
+        { opacity: 1, transform: "translateY(0) scale(1)" }
+      ]);
+    }
+
+    function renderTrack() {
+      trackOptions.replaceChildren();
+      trackFeedback.textContent = "";
+      trackNext.hidden = true;
+      trackHelp.open = false;
+      trackReveal.hidden = true;
+      if (trackIndex === trackRound.length) {
+        trackProgress.textContent = `${trackScore} von ${trackRound.length} Sternen gesammelt.`;
+        trackQuestion.textContent = "Geschafft! Du hast alle Spuren entdeckt.";
+        trackPicture.hidden = true;
+        trackTracePhoto.hidden = true;
+        trackTraceError.hidden = true;
+        trackHint.hidden = true;
+        trackImageKind.textContent = "";
+        return;
+      }
+      const animal = trackRound[trackIndex];
+      trackFirstAttempt = true;
+      trackSolved = false;
+      trackProgress.textContent = `Spur ${trackIndex + 1} von ${trackRound.length} · ${trackScore} Sterne`;
+      trackQuestion.textContent = "Zu welchem Tier gehört diese Spur?";
+      trackPicture.hidden = false;
+      trackHint.hidden = false;
+      trackHint.open = !animal.photoDescription;
+      trackHintLabel.textContent = animal.photoDescription ? "Vereinfachte Zeichnung als Tipp ansehen" : "Vereinfachte Zeichnung";
+      trackImageKind.textContent = animal.photoDescription ? "Echtes Spurenfoto" : "Vereinfachte Zeichnung";
+      trackTraceError.hidden = true;
+      trackTracePhoto.hidden = !animal.photoDescription;
+      if (animal.photoDescription) {
+        trackTracePhoto.alt = animal.photoDescription;
+        trackTracePhoto.src = `/assets/track-photos/trace-${animal.id}.jpg`;
+      } else {
+        trackTracePhoto.removeAttribute("src");
+        trackTracePhoto.alt = "";
+      }
+      trackImageTitle.textContent = `Vereinfachte Spur: ${animal.description}`;
+      trackDrawing.setAttribute("href", `#track-${animal.id}`);
+      revealTrack();
+      const distractors = shuffleTracks(trackAnimals.filter((choice) => choice.group !== animal.group)).slice(0, 3);
+      shuffleTracks([animal, ...distractors]).forEach((choice) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        const photo = document.createElement("img");
+        photo.src = `/assets/track-photos/${choice.id}.jpg`;
+        photo.alt = "";
+        photo.width = 250;
+        photo.height = 167;
+        photo.addEventListener("error", () => {
+          photo.hidden = true;
+          const warning = document.createElement("span");
+          warning.className = "track-photo-error";
+          warning.textContent = "Foto nicht verfügbar";
+          button.insertBefore(warning, photo);
+        }, { once: true });
+        button.appendChild(photo);
+        button.appendChild(document.createTextNode(choice.name));
+        button.addEventListener("click", () => {
+          if (trackSolved) return;
+          if (choice.id !== animal.id) {
+            trackFirstAttempt = false;
+            button.classList.add("track-wrong");
+            animateTrack(button, [
+              { transform: "translateX(0)" },
+              { transform: "translateX(-4px)", offset: .3 },
+              { transform: "translateX(4px)", offset: .65 },
+              { transform: "translateX(0)" }
+            ]);
+            trackFeedback.textContent = "Noch nicht ganz. Schau dir die Spur noch einmal an und versuche es erneut.";
+            return;
+          }
+          trackSolved = true;
+          if (trackFirstAttempt) trackScore += 1;
+          trackProgress.textContent = `Spur ${trackIndex + 1} von ${trackRound.length} · ${trackScore} Sterne`;
+          trackOptions.querySelectorAll("button").forEach((option) => { option.disabled = true; });
+          button.classList.add("track-correct");
+          animateTrack(button, [
+            { transform: "scale(1)" },
+            { transform: "scale(1.04)", offset: .5 },
+            { transform: "scale(1)" }
+          ]);
+          if (!photo.hidden) animateTrack(photo, [
+            { transform: "scale(1)" },
+            { transform: "scale(1.06)", offset: .5 },
+            { transform: "scale(1)" }
+          ]);
+          trackFeedback.textContent = `Richtig! ${animal.name} ist das gesuchte Tier. ${animal.fact}`;
+          trackRevealHeading.textContent = `${animal.name}: Tier und Spur`;
+          trackRevealAnimalError.hidden = true;
+          trackRevealExtraError.hidden = true;
+          trackRevealTraceError.hidden = true;
+          trackRevealAnimal.hidden = false;
+          trackRevealExtra.hidden = false;
+          trackRevealAnimal.alt = `Foto: ${animal.name}`;
+          trackRevealExtra.alt = `Weiteres Foto: ${animal.name}`;
+          trackRevealAnimal.src = `/assets/track-photos/${animal.id}.jpg`;
+          trackRevealExtra.src = `/assets/track-photos/extra-${animal.id}.jpg`;
+          trackRevealDrawingTitle.textContent = `Vereinfachte Spur: ${animal.description}`;
+          trackRevealDrawingUse.setAttribute("href", `#track-${animal.id}`);
+          trackRevealDrawing.hidden = Boolean(animal.photoDescription);
+          trackRevealTrace.hidden = !animal.photoDescription;
+          trackRevealTraceLabel.textContent = animal.photoDescription ? "Spurenfoto" : "Vereinfachte Zeichnung – ein Spurenfoto liegt noch nicht vor";
+          if (animal.photoDescription) {
+            trackRevealTrace.alt = animal.photoDescription;
+            trackRevealTrace.src = `/assets/track-photos/trace-${animal.id}.jpg`;
+          } else {
+            trackRevealTrace.removeAttribute("src");
+            trackRevealTrace.alt = "";
+          }
+          trackReveal.hidden = false;
+          trackNext.textContent = trackIndex === trackRound.length - 1 ? "Ergebnis ansehen" : "Nächste Spur";
+          trackNext.hidden = false;
+          trackRevealHeading.focus();
+        });
+        trackOptions.appendChild(button);
+      });
+    }
+
+    function startTrackGame() {
+      trackRound = shuffleTracks(trackAnimals);
+      trackIndex = 0;
+      trackScore = 0;
+      renderTrack();
+    }
+
+    trackRevealAnimal.addEventListener("error", () => {
+      if (trackReveal.hidden || trackRevealAnimal.hidden) return;
+      trackRevealAnimal.hidden = true;
+      trackRevealAnimalError.hidden = false;
+    });
+    trackRevealExtra.addEventListener("error", () => {
+      if (trackReveal.hidden || trackRevealExtra.hidden) return;
+      trackRevealExtra.hidden = true;
+      trackRevealExtraError.hidden = false;
+    });
+    trackRevealTrace.addEventListener("error", () => {
+      if (trackReveal.hidden || trackRevealTrace.hidden) return;
+      trackRevealTrace.hidden = true;
+      trackRevealTraceError.hidden = false;
+      trackRevealDrawing.hidden = false;
+      trackRevealTraceLabel.textContent = "Vereinfachte Zeichnung";
+    });
+    trackTracePhoto.addEventListener("error", () => {
+      if (trackTracePhoto.hidden) return;
+      trackTracePhoto.hidden = true;
+      trackImageKind.textContent = "Vereinfachte Zeichnung";
+      trackTraceError.textContent = "Das Spurenfoto konnte nicht geladen werden. Stattdessen siehst du die vereinfachte Zeichnung.";
+      trackTraceError.hidden = false;
+      trackHintLabel.textContent = "Vereinfachte Zeichnung";
+      trackHint.open = true;
+    });
+    trackNext.addEventListener("click", () => {
+      if (!trackSolved) return;
+      trackIndex += 1;
+      renderTrack();
+      if (trackIndex === trackRound.length) trackRestart.focus();
+      else trackQuestion.focus();
+    });
+    trackRestart.addEventListener("click", () => {
+      startTrackGame();
+      trackQuestion.focus();
+    });
+    startTrackGame();
+  </script>
+  <script id="forestGames">
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      const audio = byId("soundAudio");
+      const soundError = byId("soundError");
+      const soundHint = byId("soundHint");
+      const sounds = [
+        { name: "Amsel", file: "blackbird" },
+        { name: "Waldkauz", file: "owl" },
+        { name: "Rabenkrähe", file: "crow" },
+        { name: "Kuckuck", file: "cuckoo" }
+      ];
+
+      function choiceGame(prefix, rounds, choices, onRound) {
+        const progress = byId(`${prefix}Progress`);
+        const question = byId(`${prefix}Question`);
+        const options = byId(`${prefix}Options`);
+        const feedback = byId(`${prefix}Feedback`);
+        const next = byId(`${prefix}Next`);
+        let index = 0;
+        let solved = false;
+
+        function render() {
+          options.replaceChildren();
+          feedback.textContent = "";
+          next.hidden = true;
+          if (index === rounds.length) {
+            progress.textContent = `${rounds.length} von ${rounds.length} entdeckt.`;
+            if (question) question.textContent = "Geschafft! Du hast alle Aufgaben gelöst.";
+            else feedback.textContent = "Geschafft! Du hast alle Stimmen entdeckt.";
+            if (onRound) onRound(null);
+            return;
+          }
+          const round = rounds[index];
+          solved = false;
+          progress.textContent = `${index + 1} von ${rounds.length}`;
+          if (question) question.textContent = round.question;
+          if (onRound) onRound(round);
+          choices.forEach((choice) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "secondary";
+            button.textContent = choice;
+            button.addEventListener("click", () => {
+              if (solved) return;
+              if (choice !== round.answer) {
+                feedback.textContent = "Noch nicht ganz. Versuche es noch einmal.";
+                return;
+              }
+              solved = true;
+              feedback.textContent = `Richtig! ${round.explanation}`;
+              options.querySelectorAll("button").forEach((option) => { option.disabled = true; });
+              next.textContent = index === rounds.length - 1 ? "Ergebnis ansehen" : "Weiter";
+              next.hidden = false;
+            });
+            options.appendChild(button);
+          });
+        }
+
+        next.addEventListener("click", () => { if (solved) { index += 1; render(); } });
+        byId(`${prefix}Restart`).addEventListener("click", () => { index = 0; render(); });
+        render();
+      }
+
+      choiceGame("sound", sounds.map((sound) => ({
+        answer: sound.name, file: sound.file, explanation: `Das war ${sound.name}.`
+      })), sounds.map((sound) => sound.name), (round) => {
+        audio.pause();
+        soundError.hidden = true;
+        soundHint.open = false;
+        audio.hidden = !round;
+        soundHint.hidden = !round;
+        if (round) {
+          audio.src = `/assets/animal-sounds/${round.file}.wav`;
+          byId("soundHintText").textContent = `Gesucht ist: ${round.answer}.`;
+        } else {
+          audio.removeAttribute("src");
+          audio.load();
+        }
+      });
+      audio.addEventListener("error", () => {
+        if (!audio.hidden) soundError.hidden = false;
+      });
+      document.querySelectorAll(".kids-activities button").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.activity !== "sounds") audio.pause();
+        });
+      });
+      byId("showUnlock").addEventListener("click", () => audio.pause());
+      document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); });
+
+      choiceGame("season", [
+        { question: "🌷 Frühblüher wie Schneeglöckchen zeigen sich: Wann beginnt die Natur wieder zu wachsen?", answer: "Frühling", explanation: "Im Frühling treiben viele Pflanzen aus." },
+        { question: "☀️ In welcher Jahreszeit sind die Tage bei uns am längsten?", answer: "Sommer", explanation: "Im Sommer sind die Tage besonders lang." },
+        { question: "🍂 Wann verfärben sich viele Blätter und fallen von den Bäumen?", answer: "Herbst", explanation: "Im Herbst verlieren viele Laubbäume ihre Blätter." },
+        { question: "❄️ In welcher Jahreszeit kann es bei uns schneien und besonders kalt werden?", answer: "Winter", explanation: "Im Winter ist es bei uns oft besonders kalt." }
+      ], ["Frühling", "Sommer", "Herbst", "Winter"]);
+
+      choiceGame("home", [
+        { question: "🐿️ Wo kann ein Eichhörnchen schlafen?", answer: "Kobel im Baum", explanation: "Ein Eichhörnchennest heißt Kobel." },
+        { question: "🦡 Wo kann ein Dachs leben?", answer: "Bau unter der Erde", explanation: "Dachse graben unterirdische Baue." },
+        { question: "🪵 Wo kann ein Specht seine Jungen großziehen?", answer: "Höhle im Baum", explanation: "Spechte zimmern Höhlen in Bäume." },
+        { question: "🦫 Wo kann ein Biber leben?", answer: "Biberburg am Wasser", explanation: "Eine Biberburg besteht aus Ästen und anderem Pflanzenmaterial." }
+      ], ["Kobel im Baum", "Bau unter der Erde", "Höhle im Baum", "Biberburg am Wasser"]);
+
+      const searchItems = [
+        ["🦊", "Fuchs"], ["🐿️", "Eichhörnchen"], ["🦉", "Eule"], ["🦔", "Igel"],
+        ["🌳", "Baum"], ["🍄", "Pilz"], ["🍁", "Blatt"], ["🌼", "Blume"],
+        ["🐛", "Raupe"], ["🐞", "Marienkäfer"], ["🦋", "Schmetterling"], ["🐌", "Schnecke"],
+        ["🌰", "Nuss"], ["🐦", "Vogel"], ["🌲", "Tanne"], ["🪵", "Baumstamm"]
+      ];
+      const searchTargets = ["Eichhörnchen", "Pilz", "Eule", "Blatt", "Fuchs"];
+      const searchGrid = byId("searchGrid");
+      const searchQuestion = byId("searchQuestion");
+      const searchFeedback = byId("searchFeedback");
+      let searchIndex = 0;
+
+      function renderSearchQuestion() {
+        searchQuestion.textContent = searchIndex === searchTargets.length
+          ? "Geschafft! Du hast alles entdeckt."
+          : `Suche ${searchIndex + 1} von ${searchTargets.length}: ${searchTargets[searchIndex]}`;
+      }
+      function restartSearch() {
+        searchIndex = 0;
+        searchFeedback.textContent = "";
+        searchGrid.replaceChildren();
+        const shuffled = [...searchItems];
+        for (let i = shuffled.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        shuffled.forEach(([icon, name]) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = icon;
+          button.setAttribute("aria-label", name);
+          button.addEventListener("click", () => {
+            if (searchIndex === searchTargets.length) return;
+            if (name !== searchTargets[searchIndex]) {
+              searchFeedback.textContent = "Schau noch einmal genau hin.";
+              return;
+            }
+            button.disabled = true;
+            searchFeedback.textContent = `${name} gefunden!`;
+            searchIndex += 1;
+            renderSearchQuestion();
+          });
+          searchGrid.appendChild(button);
+        });
+        renderSearchQuestion();
+      }
+      byId("searchRestart").addEventListener("click", restartSearch);
+      restartSearch();
+
+      const tools = [["🌳", "Baum"], ["🌲", "Tanne"], ["🦊", "Fuchs"], ["🦔", "Igel"], ["🍄", "Pilz"], ["🌼", "Blume"], ["·", "Leeren"]];
+      const forestTools = byId("forestTools");
+      const forestGrid = byId("forestGrid");
+      const forestFeedback = byId("forestFeedback");
+      let selectedTool = tools[0];
+      tools.forEach((tool) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "secondary";
+        button.textContent = `${tool[0]} ${tool[1]}`;
+        button.setAttribute("aria-pressed", String(tool === selectedTool));
+        button.addEventListener("click", () => {
+          selectedTool = tool;
+          forestTools.querySelectorAll("button").forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+          forestFeedback.textContent = `${tool[1]} ausgewählt.`;
+        });
+        forestTools.appendChild(button);
+      });
+      function clearForest() {
+        forestGrid.replaceChildren();
+        for (let i = 1; i <= 16; i += 1) {
+          const field = document.createElement("button");
+          field.type = "button";
+          function setField(tool) {
+            field.textContent = tool[0];
+            field.setAttribute("aria-label", `Feld ${i}: ${tool[1] === "Leeren" ? "leer" : tool[1]}`);
+          }
+          setField(tools[6]);
+          field.addEventListener("click", () => {
+            setField(selectedTool);
+            forestFeedback.textContent = `Feld ${i}: ${selectedTool[1] === "Leeren" ? "geleert" : `${selectedTool[1]} gesetzt`}.`;
+          });
+          forestGrid.appendChild(field);
+        }
+        forestFeedback.textContent = "Dein Wald ist leer.";
+      }
+      byId("forestClear").addEventListener("click", clearForest);
+      clearForest();
+    })();
+  </script>
+  <script>
+    "use strict";
+    const loginPanel = document.getElementById("loginPanel");
+    const accountPanel = document.getElementById("accountPanel");
+    const loginMessage = document.getElementById("loginMessage");
+    const accountMessage = document.getElementById("accountMessage");
+    const kidsPanel = document.getElementById("kidsPanel");
+    const modeChannel = "BroadcastChannel" in window
+      ? new BroadcastChannel("erlebniswald-family-mode")
+      : null;
+    if (modeChannel) modeChannel.addEventListener("message", () => window.location.reload());
+
+    const quizDifficultySelect = document.getElementById("quizDifficultySelect");
+    const quizPartSelect = document.getElementById("quizPartSelect");
+    quizParts.forEach((_, index) => {
+      const option = addText(quizPartSelect, "option", `Teil ${index + 1}`);
+      option.value = String(index);
+    });
+    let quizPart = 0;
+    let quizDifficulty = "easy";
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswers = [];
+    let quizAttemptId = null;
+    let quizSaveState = "idle";
+    let quizHasActivity = false;
+
+    const legacyQuizKey = "erlebniswald.quiz.ranking.v1";
+    try {
+      document.getElementById("legacyQuizNotice").hidden = localStorage.getItem(legacyQuizKey) === null;
+    } catch (error) {
+      showMessage(document.getElementById("legacyQuizStatus"),
+        `Die alte Rangliste konnte in diesem Browser nicht geprüft werden: ${error.message}`, true);
+    }
+    document.getElementById("legacyQuizRemove").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(legacyQuizKey);
+        document.getElementById("legacyQuizNotice").hidden = true;
+        showMessage(document.getElementById("legacyQuizStatus"), "Die alte Rangliste wurde in diesem Browser gelöscht.", false);
+      } catch (error) {
+        showMessage(document.getElementById("legacyQuizStatus"),
+          `Die alte Rangliste konnte in diesem Browser nicht gelöscht werden: ${error.message}`, true);
+      }
+    });
+
+    function quizImage(picture) {
+      const image = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      image.setAttribute("viewBox", "0 0 100 100");
+      image.setAttribute("aria-hidden", "true");
+      const drawing = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      drawing.setAttribute("href", `#quiz-${picture}`);
+      image.appendChild(drawing);
+      return image;
+    }
+
+    function startQuizPart(part) {
+      quizPart = part;
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswers = [];
+      quizAttemptId = null;
+      quizSaveState = "idle";
+      quizHasActivity = false;
+      showMessage(document.getElementById("quizSaveStatus"), "", false);
+      renderQuiz();
+    }
+
+    function updateQuizSaveControls() {
+      const blocked = quizSaveState === "saving" || quizSaveState === "error";
+      quizPartSelect.disabled = blocked;
+      quizDifficultySelect.disabled = blocked;
+      document.getElementById("quizNext").disabled = blocked;
+      document.getElementById("quizSaveRetry").hidden = quizSaveState !== "error";
+      document.getElementById("quizSaveSkip").hidden = quizSaveState !== "error";
+    }
+
+    async function saveQuizResult() {
+      if (quizSaveState === "saving" || quizAnswers.length !== 12) return;
+      quizSaveState = "saving";
+      updateQuizSaveControls();
+      const status = document.getElementById("quizSaveStatus");
+      showMessage(status, "Dein Ergebnis wird im Familienkonto gespeichert …", false);
+      if (!document.getElementById("activity-quiz").hidden) status.focus();
+      try {
+        if (!quizAttemptId) {
+          if (!window.crypto || typeof window.crypto.randomUUID !== "function") {
+            throw new Error("Dieser Browser unterstützt das sichere Speichern nicht.");
+          }
+          quizAttemptId = window.crypto.randomUUID();
+        }
+        const result = await api("/api/guest/quiz-results", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: quizAttemptId, part: quizPart + 1, answers: quizAnswers })
+        });
+        if (result.score !== quizScore) throw new Error("Die Sternzahl konnte nicht bestätigt werden.");
+        quizSaveState = "saved";
+        showMessage(status, "Dein Ergebnis wurde im Familienkonto gespeichert.", false);
+      } catch (error) {
+        quizSaveState = "error";
+        showMessage(status, `Die Speicherung wurde nicht bestätigt: ${error.message} Bitte versuche es erneut oder fahre ohne Bestätigung fort.`, true);
+      }
+      updateQuizSaveControls();
+      if (document.activeElement === status) {
+        document.getElementById(quizSaveState === "error" ? "quizSaveRetry" : "quizNext").focus();
+      }
+    }
+
+    function renderQuiz() {
+      const progress = document.getElementById("quizProgress");
+      const question = document.getElementById("quizQuestion");
+      const choices = document.getElementById("quizOptions");
+      const feedback = document.getElementById("quizFeedback");
+      const next = document.getElementById("quizNext");
+      const restart = document.getElementById("quizRestart");
+      const questions = quizPartsByDifficulty[quizDifficulty][quizPart];
+      const scene = document.getElementById("quizScene");
+      quizPartSelect.value = String(quizPart);
+      choices.replaceChildren();
+      scene.replaceChildren();
+      scene.hidden = true;
+      feedback.textContent = "";
+      restart.hidden = true;
+      updateQuizSaveControls();
+      if (quizIndex === questions.length) {
+        progress.textContent = `Geschafft – Teil ${quizPart + 1}!`;
+        question.textContent = `Du hast alle ${questions.length} Rätsel geschafft und ${quizScore} von ${questions.length} Sternen gesammelt.`;
+        next.textContent = `Weiter zu Teil ${quizPart + 2}`;
+        restart.textContent = `Teil ${quizPart + 1} noch einmal spielen`;
+        next.hidden = quizPart === quizParts.length - 1;
+        restart.hidden = false;
+        return;
+      }
+      const current = questions[quizIndex];
+      progress.textContent = `Teil ${quizPart + 1} von ${quizParts.length} · Frage ${quizIndex + 1} von ${questions.length} · Sterne: ${quizScore}`;
+      question.textContent = current.question;
+      next.hidden = true;
+      next.textContent = quizIndex === questions.length - 1
+        ? "Teil abschließen"
+        : "Weiter zur nächsten Frage";
+      if (current.scene) {
+        scene.hidden = false;
+        for (const [label, , picture] of current.scene) {
+          const item = document.createElement("li");
+          item.appendChild(quizImage(picture));
+          addText(item, "span", label);
+          scene.appendChild(item);
+        }
+        if (current.missing) {
+          const item = addText(scene, "li", "?");
+          item.className = "quiz-missing";
+          item.setAttribute("aria-label", "Welches Bild kommt als Nächstes?");
+        }
+      }
+      let firstAnswerIndex = null;
+      current.answers.forEach(([answer, picture], index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        if (picture) button.appendChild(quizImage(picture));
+        else button.className = /^\d+$/.test(answer) ? "quiz-number-option" : "quiz-text-option";
+        addText(button, "span", answer);
+        button.addEventListener("click", () => {
+          quizHasActivity = true;
+          if (firstAnswerIndex === null) firstAnswerIndex = index;
+          if (index !== current.correct) {
+            button.classList.add("quiz-try-again");
+            feedback.textContent = "Noch nicht ganz – versuche es noch einmal!";
+            return;
+          }
+          if (firstAnswerIndex === current.correct) quizScore += 1;
+          const sceneLabels = current.scene ? current.scene.map(([label]) => label) : [];
+          if (current.missing) sceneLabels.push("?");
+          quizAnswers.push({
+            question: current.question,
+            scene: sceneLabels,
+            firstAnswer: current.answers[firstAnswerIndex][0],
+            correctAnswer: current.answers[current.correct][0]
+          });
+          progress.textContent = `Teil ${quizPart + 1} von ${quizParts.length} · Frage ${quizIndex + 1} von ${questions.length} · Sterne: ${quizScore}`;
+          feedback.textContent = `Richtig! ${current.fact}`;
+          button.classList.add("quiz-correct");
+          choices.querySelectorAll("button").forEach((choice) => { choice.disabled = true; });
+          next.hidden = false;
+          if (quizIndex === questions.length - 1) {
+            saveQuizResult();
+          } else {
+            next.focus();
+          }
+        });
+        choices.appendChild(button);
+      });
+    }
+
+    document.getElementById("quizNext").addEventListener("click", () => {
+      if (quizIndex === quizPartsByDifficulty[quizDifficulty][quizPart].length) {
+        startQuizPart(quizPart + 1);
+      } else {
+        quizIndex += 1;
+        renderQuiz();
+      }
+      document.getElementById("quizHeading").focus();
+    });
+
+    document.getElementById("quizRestart").addEventListener("click", () => {
+      startQuizPart(quizPart);
+      document.getElementById("quizHeading").focus();
+    });
+
+    function confirmQuizChange() {
+      return !quizHasActivity || quizSaveState === "saved" || quizSaveState === "discarded"
+        || window.confirm("Der aktuelle Teil beginnt von vorn. Dein bisheriger Fortschritt in diesem Teil geht verloren. Möchtest du wechseln?");
+    }
+
+    quizPartSelect.addEventListener("change", () => {
+      if (!confirmQuizChange()) {
+        quizPartSelect.value = String(quizPart);
+        return;
+      }
+      startQuizPart(Number(quizPartSelect.value));
+    });
+
+    quizDifficultySelect.addEventListener("change", () => {
+      if (!confirmQuizChange()) {
+        quizDifficultySelect.value = quizDifficulty;
+        return;
+      }
+      quizDifficulty = quizDifficultySelect.value;
+      startQuizPart(quizPart);
+    });
+
+    document.getElementById("quizSaveRetry").addEventListener("click", saveQuizResult);
+    document.getElementById("quizSaveSkip").addEventListener("click", () => {
+      quizSaveState = "discarded";
+      showMessage(document.getElementById("quizSaveStatus"), "Die Speicherung wurde nicht bestätigt. Bitte im Familienkonto nachsehen.", true);
+      updateQuizSaveControls();
+      document.getElementById("quizNext").focus();
+    });
+    window.addEventListener("beforeunload", (event) => {
+      if (quizSaveState === "saving" || quizSaveState === "error") {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
+
+    const storyScenes = [
+      "Ein neuer Tag im Wald: Ein Eichhörnchen macht sich auf den Weg.",
+      "Zwischen den Bäumen entdeckt es eine Eichel.",
+      "Das Eichhörnchen bringt seinen Fund zu einem Versteck."
+    ];
+    const storyStage = document.getElementById("storyStage");
+    const storyText = document.getElementById("storyText");
+    const storyToggle = document.getElementById("storyToggle");
+    let storyElapsed = 0;
+    let storyLastTick = 0;
+    let storyTimer = null;
+    const storyDuration = 15000;
+
+    function renderStory() {
+      const scene = Math.min(Math.floor(storyElapsed / 5000), storyScenes.length - 1);
+      storyStage.dataset.scene = String(scene + 1);
+      if (storyText.textContent !== storyScenes[scene]) storyText.textContent = storyScenes[scene];
+      storyStage.classList.toggle("playing", storyTimer !== null);
+      storyToggle.textContent = storyTimer !== null ? "Geschichte anhalten"
+        : storyElapsed >= storyDuration ? "Noch einmal ansehen"
+          : storyElapsed > 0 ? "Geschichte fortsetzen" : "Geschichte abspielen";
+    }
+
+    function pauseStory() {
+      if (storyTimer !== null) {
+        storyElapsed = Math.min(storyDuration, storyElapsed + performance.now() - storyLastTick);
+        clearInterval(storyTimer);
+        storyTimer = null;
+      }
+      renderStory();
+    }
+
+    storyToggle.addEventListener("click", () => {
+      if (storyTimer !== null) {
+        pauseStory();
+        return;
+      }
+      if (storyElapsed >= storyDuration) storyElapsed = 0;
+      storyLastTick = performance.now();
+      storyTimer = setInterval(() => {
+        const now = performance.now();
+        storyElapsed = Math.min(storyDuration, storyElapsed + now - storyLastTick);
+        storyLastTick = now;
+        if (storyElapsed >= storyDuration) {
+          clearInterval(storyTimer);
+          storyTimer = null;
+        }
+        renderStory();
+      }, 200);
+      renderStory();
+    });
+    document.getElementById("storyReset").addEventListener("click", () => {
+      pauseStory();
+      storyElapsed = 0;
+      renderStory();
+    });
+    renderStory();
+
+    const musicToggle = document.getElementById("musicToggle");
+    const musicStatus = document.getElementById("musicStatus");
+    let musicPlayer = null;
+    let musicGeneration = 0;
+
+    function closeMusicContext(context) {
+      if (context.state !== "closed") {
+        context.close().catch((error) => {
+          showMessage(musicStatus, `Audio konnte nicht geschlossen werden: ${error.message}`, true);
+        });
+      }
+    }
+
+    function stopMusic() {
+      musicGeneration += 1;
+      if (!musicPlayer) return;
+      const player = musicPlayer;
+      musicPlayer = null;
+      const now = player.context.currentTime;
+      player.gain.gain.cancelScheduledValues(now);
+      player.gain.gain.setTargetAtTime(0, now, .02);
+      player.oscillator.stop(now + .1);
+      musicToggle.textContent = "Melodie abspielen";
+      showMessage(musicStatus, "Melodie angehalten.", false);
+    }
+
+    musicToggle.addEventListener("click", async () => {
+      if (musicPlayer) {
+        stopMusic();
+        return;
+      }
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {
+        showMessage(musicStatus, "Dieser Browser unterstützt die Waldmelodie nicht.", true);
+        return;
+      }
+      const generation = ++musicGeneration;
+      let context;
+      musicToggle.disabled = true;
+      try {
+        context = new AudioContext();
+        if (context.state === "suspended") await context.resume();
+        if (generation !== musicGeneration) {
+          closeMusicContext(context);
+          return;
+        }
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "sine";
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        const notes = [392, 440, 523.25, 440, 392, 329.63, 349.23, 392, 440, 392, 329.63, 261.63];
+        const start = context.currentTime + .03;
+        const duration = .4;
+        notes.forEach((frequency, index) => {
+          const time = start + index * duration;
+          oscillator.frequency.setValueAtTime(frequency, time);
+          gain.gain.setValueAtTime(0, time);
+          gain.gain.linearRampToValueAtTime(.035, time + .04);
+          gain.gain.setValueAtTime(.035, time + .26);
+          gain.gain.linearRampToValueAtTime(0, time + .36);
+        });
+        const player = { context, oscillator, gain };
+        musicPlayer = player;
+        oscillator.onended = () => {
+          oscillator.disconnect();
+          gain.disconnect();
+          closeMusicContext(context);
+          if (musicPlayer === player) {
+            musicPlayer = null;
+            musicToggle.textContent = "Melodie abspielen";
+            showMessage(musicStatus, "Die Melodie ist zu Ende.", false);
+          }
+        };
+        oscillator.start(start);
+        oscillator.stop(start + notes.length * duration);
+        musicToggle.textContent = "Melodie anhalten";
+        showMessage(musicStatus, "Die Waldmelodie spielt.", false);
+      } catch (error) {
+        if (context) closeMusicContext(context);
+        musicPlayer = null;
+        showMessage(musicStatus, `Die Melodie konnte nicht gestartet werden: ${error.message}`, true);
+      } finally {
+        musicToggle.disabled = false;
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        pauseStory();
+        stopMusic();
+      }
+    });
+
+    const activityButtons = document.querySelectorAll(".kids-activities button");
+    activityButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.dataset.activity !== "story") {
+          pauseStory();
+          stopMusic();
+        }
+        activityButtons.forEach((option) => {
+          const selected = option === button;
+          option.setAttribute("aria-pressed", String(selected));
+          document.getElementById(`activity-${option.dataset.activity}`).hidden = !selected;
+        });
+        if (button.dataset.activity === "tracks") revealTrack();
+        document.querySelector(`#activity-${button.dataset.activity} h3`).focus();
+      });
+    });
+
+    const memoryPictures = [
+      { symbol: "🦊", name: "Fuchs" },
+      { symbol: "🦉", name: "Eule" },
+      { symbol: "🦌", name: "Reh" },
+      { symbol: "🐿️", name: "Eichhörnchen" },
+      { symbol: "🌳", name: "Baum" },
+      { symbol: "🍄", name: "Pilz" }
+    ];
+    const memoryGrid = document.getElementById("memoryGrid");
+    const memoryStatus = document.getElementById("memoryStatus");
+    let memoryOpen = [];
+    let memoryPairs = 0;
+    let memoryLocked = false;
+    let memoryTimer = null;
+
+    function startMemory() {
+      if (memoryTimer !== null) clearTimeout(memoryTimer);
+      memoryTimer = null;
+      memoryOpen = [];
+      memoryPairs = 0;
+      memoryLocked = false;
+      memoryGrid.replaceChildren();
+      memoryStatus.textContent = "0 von 6 Paaren gefunden.";
+      const cards = [...memoryPictures, ...memoryPictures];
+      for (let index = cards.length - 1; index > 0; index -= 1) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [cards[index], cards[other]] = [cards[other], cards[index]];
+      }
+      cards.forEach((picture, index) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "memory-card";
+        const hide = () => {
+          card.textContent = "?";
+          card.classList.remove("revealed");
+          card.setAttribute("aria-label", `Karte ${index + 1}, verdeckt`);
+        };
+        hide();
+        card.addEventListener("click", () => {
+          if (memoryLocked || memoryOpen.some((open) => open.card === card)) return;
+          card.classList.add("revealed");
+          card.textContent = "";
+          const symbol = addText(card, "span", picture.symbol);
+          symbol.className = "memory-symbol";
+          symbol.setAttribute("aria-hidden", "true");
+          card.appendChild(document.createTextNode(picture.name));
+          card.setAttribute("aria-label", `Karte ${index + 1}, ${picture.name}`);
+          memoryOpen.push({ card, picture, hide });
+          if (memoryOpen.length < 2) return;
+          if (memoryOpen[0].picture.name === memoryOpen[1].picture.name) {
+            memoryOpen.forEach((open) => {
+              open.card.classList.add("matched");
+              open.card.disabled = true;
+            });
+            memoryPairs += 1;
+            memoryStatus.textContent = memoryPairs === memoryPictures.length
+              ? "Geschafft! Du hast alle sechs Paare gefunden."
+              : `Ein Paar gefunden! ${memoryPairs} von 6 Paaren.`;
+            memoryOpen = [];
+            return;
+          }
+          memoryLocked = true;
+          memoryStatus.textContent = `${memoryOpen[0].picture.name} und ${memoryOpen[1].picture.name} passen nicht zusammen.`;
+          memoryTimer = setTimeout(() => {
+            memoryOpen.forEach((open) => open.hide());
+            memoryOpen = [];
+            memoryLocked = false;
+            memoryTimer = null;
+            memoryStatus.textContent = `${memoryPairs} von 6 Paaren gefunden. Versuche es noch einmal.`;
+          }, 1200);
+        });
+        memoryGrid.appendChild(card);
+      });
+    }
+
+    document.getElementById("memoryReset").addEventListener("click", startMemory);
+    startMemory();
+
+    const paintBoard = document.getElementById("paintBoard");
+    const paintContext = paintBoard.getContext("2d");
+    const paintStatus = document.getElementById("paintStatus");
+    let paintX = paintBoard.width / 2;
+    let paintY = paintBoard.height / 2;
+    let painting = false;
+    if (!paintContext) {
+      showMessage(paintStatus, "Die Malfläche ist in diesem Browser nicht verfügbar.", true);
+      document.getElementById("paintClear").disabled = true;
+    } else {
+      function drawTo(x, y) {
+        paintContext.strokeStyle = document.getElementById("paintColor").value;
+        paintContext.lineWidth = 7;
+        paintContext.lineCap = "round";
+        paintContext.beginPath();
+        paintContext.moveTo(paintX, paintY);
+        paintContext.lineTo(x, y);
+        paintContext.stroke();
+        paintX = x;
+        paintY = y;
+      }
+      function paintPoint(event) {
+        const bounds = paintBoard.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(paintBoard.width, (event.clientX - bounds.left) * paintBoard.width / bounds.width)),
+          y: Math.max(0, Math.min(paintBoard.height, (event.clientY - bounds.top) * paintBoard.height / bounds.height))
+        };
+      }
+      paintBoard.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        const point = paintPoint(event);
+        paintX = point.x;
+        paintY = point.y;
+        painting = true;
+        paintBoard.setPointerCapture(event.pointerId);
+        drawTo(paintX + .01, paintY + .01);
+      });
+      paintBoard.addEventListener("pointermove", (event) => {
+        if (!painting) return;
+        const point = paintPoint(event);
+        drawTo(point.x, point.y);
+      });
+      paintBoard.addEventListener("pointerup", () => { painting = false; });
+      paintBoard.addEventListener("pointercancel", () => { painting = false; });
+      paintBoard.addEventListener("lostpointercapture", () => { painting = false; });
+      paintBoard.addEventListener("keydown", (event) => {
+        const directions = {
+          ArrowUp: [0, -12], ArrowDown: [0, 12], ArrowLeft: [-12, 0], ArrowRight: [12, 0]
+        };
+        const direction = directions[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        drawTo(
+          Math.max(0, Math.min(paintBoard.width, paintX + direction[0])),
+          Math.max(0, Math.min(paintBoard.height, paintY + direction[1]))
+        );
+      });
+      document.getElementById("paintClear").addEventListener("click", () => {
+        if (!window.confirm("Möchtest du dein Bild wirklich löschen?")) return;
+        paintContext.clearRect(0, 0, paintBoard.width, paintBoard.height);
+        paintX = paintBoard.width / 2;
+        paintY = paintBoard.height / 2;
+        showMessage(paintStatus, "Dein Bild wurde gelöscht.", false);
+      });
+    }
+
+    document.getElementById("enterKids").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await api("/api/guest/child-mode", { method: "POST" });
+        if (modeChannel) modeChannel.postMessage("changed");
+        window.location.reload();
+      } catch (error) {
+        showMessage(accountMessage, error.message, true);
+        button.disabled = false;
+      }
+    });
+
+    const unlockForm = document.getElementById("unlockForm");
+    const showUnlock = document.getElementById("showUnlock");
+    showUnlock.addEventListener("click", () => {
+      if (quizSaveState === "saving" || quizSaveState === "error") {
+        showMessage(document.getElementById("unlockMessage"),
+          "Bitte warte auf die Speicherung oder entscheide im Waldrätsel, wie es weitergehen soll.", true);
+        return;
+      }
+      showMessage(document.getElementById("unlockMessage"), "", false);
+      unlockForm.hidden = false;
+      showUnlock.setAttribute("aria-expanded", "true");
+      unlockForm.elements.password.focus();
+    });
+    document.getElementById("cancelUnlock").addEventListener("click", () => {
+      unlockForm.reset();
+      unlockForm.hidden = true;
+      showUnlock.setAttribute("aria-expanded", "false");
+      showMessage(document.getElementById("unlockMessage"), "", false);
+      showUnlock.focus();
+    });
+    unlockForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (quizSaveState === "saving" || quizSaveState === "error") {
+        showMessage(document.getElementById("unlockMessage"),
+          "Bitte warte auf die Speicherung oder entscheide im Waldrätsel, wie es weitergehen soll.", true);
+        return;
+      }
+      const submit = unlockForm.querySelector("button[type='submit']");
+      submit.disabled = true;
+      try {
+        await api("/api/guest/child-mode/unlock", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: unlockForm.elements.password.value })
+        });
+        unlockForm.reset();
+        if (modeChannel) modeChannel.postMessage("changed");
+        window.location.reload();
+      } catch (error) {
+        unlockForm.reset();
+        showMessage(document.getElementById("unlockMessage"), error.message, true);
+        unlockForm.elements.password.focus();
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    async function api(url, options) {
+      const response = await fetch(url, options);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Die Anfrage ist fehlgeschlagen.");
+      return result;
+    }
+
+    function showMessage(element, message, isError) {
+      element.textContent = message || "";
+      element.classList.toggle("error", Boolean(isError));
+      element.classList.toggle("success", Boolean(message) && !isError);
+    }
+
+    function addText(parent, tag, value) {
+      const element = document.createElement(tag);
+      element.textContent = value;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function formatDate(value) {
+      return new Intl.DateTimeFormat("de-DE", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+      }).format(new Date(`${value}T12:00:00Z`));
+    }
+
+    function formatTimestamp(value) {
+      return new Date(value).toLocaleString("de-DE");
+    }
+
+    function formatPrice(cents) {
+      return new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(cents / 100);
+    }
+
+    function renderNews(news) {
+      const list = document.getElementById("newsList");
+      list.replaceChildren();
+      if (!news.length) {
+        addText(list, "p", "Aktuell gibt es keine Neuigkeiten.").className = "muted";
+        return;
+      }
+      const categoryLabels = {
+        event: "Veranstaltung",
+        assortment: "Neues im Sortiment",
+        news: "Neuigkeit"
+      };
+      for (const item of news) {
+        const card = document.createElement("article");
+        card.className = "news-card";
+        const meta = addText(card, "div",
+          `${categoryLabels[item.category] || "Neuigkeit"}` +
+          (item.eventDate ? ` · ${formatDate(item.eventDate)}` : ""));
+        meta.className = "news-meta";
+        addText(card, "h3", item.title);
+        addText(card, "p", item.body);
+        list.appendChild(card);
+      }
+    }
+
+    function renderGuestMessages(messages) {
+      const list = document.getElementById("guestMessageList");
+      list.replaceChildren();
+      if (!messages.length) {
+        addText(list, "p", "Du hast noch keine Nachricht gesendet.").className = "muted";
+        return;
+      }
+      const categoryLabels = { idea: "Idee / Sortimentswunsch", event: "Eventwunsch", feedback: "Allgemeines Feedback" };
+      const statusLabels = { open: "Eingegangen", reviewed: "Gesehen", closed: "Abgeschlossen" };
+      for (const item of messages) {
+        const card = document.createElement("article");
+        card.className = "message-card";
+        const meta = addText(card, "div",
+          `${categoryLabels[item.category] || item.category} · ${formatTimestamp(item.createdAt)}`);
+        meta.className = "news-meta";
+        addText(card, "h3", item.subject);
+        addText(card, "p", item.message);
+        addText(card, "span", statusLabels[item.status] || item.status)
+          .className = `message-status ${item.status}`;
+        list.appendChild(card);
+      }
+    }
+
+    async function loadPortalContent() {
+      const [news, messages] = await Promise.all([
+        api("/api/guest/news"),
+        api("/api/guest/messages")
+      ]);
+      renderNews(news.news);
+      renderGuestMessages(messages.messages);
+    }
+
+    let cateringMenuLoaded = false;
+    let cateringHasBookings = false;
+    let cateringAttemptId = null;
+    let cateringSubmitting = false;
+    let cateringSupport = null;
+
+    function updateCateringControls() {
+      document.getElementById("cateringFields").disabled = !cateringSupport || !cateringMenuLoaded || !cateringHasBookings || cateringSubmitting;
+      document.getElementById("cateringAvailability").textContent = cateringSupport === null
+        ? "Buchungen werden geladen …"
+        : !cateringSupport
+          ? "Neue Verpflegungsanfragen benötigen einen Neustart des Servers."
+          : cateringHasBookings
+            ? "Wähle die Buchung und für gewünschte Artikel jeweils Format und Menge."
+            : "Für zusätzliche Verpflegung benötigst du eine offene oder bestätigte Buchung ab heute.";
+    }
+
+    async function loadAssortment() {
+      const generation = accountViewGeneration;
+      const list = document.getElementById("assortmentList");
+      const status = document.getElementById("assortmentStatus");
+      cateringMenuLoaded = false;
+      updateCateringControls();
+      list.replaceChildren();
+      status.classList.remove("error");
+      status.textContent = "Angebote werden geladen …";
+      try {
+        const { items } = await api("/api/menu");
+        if (generation !== accountViewGeneration || accountPanel.hidden) return;
+        if (!items.length) {
+          status.textContent = "Das Team hat noch keine Angebote mit freigegebenen Preisen veröffentlicht.";
+          return;
+        }
+        const categories = new Map();
+        for (const item of items) {
+          if (!categories.has(item.category)) categories.set(item.category, new Map());
+          const subcategories = categories.get(item.category);
+          const subcategory = item.subcategory || "Noch nicht einsortiert";
+          if (!subcategories.has(subcategory)) subcategories.set(subcategory, []);
+          subcategories.get(subcategory).push(item);
+        }
+        for (const [category, subcategories] of categories) {
+          const section = document.createElement("section");
+          addText(section, "h3", category);
+          for (const [subcategory, products] of subcategories) {
+            addText(section, "h4", subcategory);
+            const grid = document.createElement("div");
+            grid.className = "assortment-items";
+            for (const item of products) {
+              const card = document.createElement("article");
+              card.className = "assortment-item";
+              addText(card, "h5", item.name);
+              if (item.size) addText(card, "p", item.size);
+              const variants = document.createElement("ul");
+              for (const variant of item.variants) {
+                const packageDescription = variant.package_units > 1
+                  ? ` · ${variant.package_units} × ${item.size || "Einheiten"}`
+                  : "";
+                const deposit = variant.deposit_cents > 0
+                  ? ` · zuzüglich ${formatPrice(variant.deposit_cents)} Pfand`
+                  : "";
+                const discount = variant.discount_min_quantity > 0
+                  ? ` · ab ${variant.discount_min_quantity}: ${variant.discount_percent}% Rabatt`
+                  : "";
+                addText(variants, "li",
+                  `${variant.label}${packageDescription} · ${formatPrice(variant.price_cents)}${deposit}${discount}`);
+              }
+              card.appendChild(variants);
+              const variantLabel = document.createElement("label");
+              variantLabel.textContent = `Verkaufsformat für ${item.name}`;
+              const variantSelect = document.createElement("select");
+              variantSelect.dataset.menuVariant = String(item.id);
+              for (const variant of item.variants) {
+                const option = addText(variantSelect, "option", `${variant.label} · ${formatPrice(variant.price_cents)}`);
+                option.value = variant.id;
+              }
+              variantLabel.appendChild(variantSelect);
+              const quantityLabel = document.createElement("label");
+              quantityLabel.textContent = `Menge für ${item.name}`;
+              const quantity = document.createElement("input");
+              quantity.type = "number";
+              quantity.min = "0";
+              quantity.max = "100";
+              quantity.step = "1";
+              quantity.defaultValue = "0";
+              quantity.dataset.menuQuantity = String(item.id);
+              quantityLabel.appendChild(quantity);
+              card.append(variantLabel, quantityLabel);
+              for (const [label, value] of [
+                ["Zutaten", item.ingredients],
+                ["Allergene / Warnhinweise", item.allergens],
+                ["Zusatzstoffe", item.additives],
+                ["Nährwerte", item.nutrition]
+              ]) {
+                if (value) addText(card, "p", `${label}: ${value}`);
+              }
+              grid.appendChild(card);
+            }
+            section.appendChild(grid);
+          }
+          list.appendChild(section);
+        }
+        cateringMenuLoaded = true;
+        updateCateringControls();
+        status.textContent = "";
+      } catch (error) {
+        if (generation !== accountViewGeneration || accountPanel.hidden) return;
+        list.replaceChildren();
+        showMessage(status, `Die Angebote konnten nicht geladen werden: ${error.message}`, true);
+      }
+    }
+
+    function ratingField(label, name, optional) {
+      const wrapper = document.createElement("label");
+      wrapper.textContent = label;
+      const select = document.createElement("select");
+      select.name = name;
+      select.required = !optional;
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = optional ? "Nicht bewertet" : "Sterne auswählen";
+      select.appendChild(placeholder);
+      for (let rating = 1; rating <= 5; rating += 1) {
+        const option = document.createElement("option");
+        option.value = String(rating);
+        option.textContent = `${"★".repeat(rating)}${"☆".repeat(5 - rating)} · ${rating}`;
+        select.appendChild(option);
+      }
+      wrapper.appendChild(select);
+      return wrapper;
+    }
+
+    function renderFeedback(target, booking) {
+      if (booking.feedback) {
+        const ratings = booking.feedback;
+        const summary = addText(target, "p",
+          `Deine Bewertung: Platz ${ratings.placeRating}/5 · ` +
+          `${booking.hasCatering ? `Verpflegung ${ratings.foodRating}/5 · ` : ""}` +
+          `Team & Support ${ratings.serviceRating}/5 · Gesamt ${ratings.overallRating}/5`);
+        summary.className = "muted";
+        if (ratings.comment) addText(target, "p", `Dein Kommentar: ${ratings.comment}`);
+        return;
+      }
+      if (!booking.canReview) return;
+
+      const section = document.createElement("section");
+      section.className = "review";
+      addText(section, "h3", "Wie war euer Besuch?");
+      const form = document.createElement("form");
+      const grid = document.createElement("div");
+      grid.className = "review-grid";
+      grid.appendChild(ratingField("Platz & Sauberkeit", "placeRating", false));
+      if (booking.hasCatering) {
+        grid.appendChild(ratingField("Essen, Getränke & Snacks", "foodRating", false));
+      }
+      grid.append(
+        ratingField("Support & Mitarbeitende", "serviceRating", false),
+        ratingField("Gesamteindruck", "overallRating", false)
+      );
+      form.appendChild(grid);
+      const commentLabel = document.createElement("label");
+      commentLabel.textContent = "Kommentar (optional, nur intern)";
+      const comment = document.createElement("textarea");
+      comment.name = "comment";
+      comment.maxLength = 1000;
+      commentLabel.appendChild(comment);
+      form.appendChild(commentLabel);
+      const submit = addText(form, "button", "Rückmeldung senden");
+      submit.type = "submit";
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        submit.disabled = true;
+        const data = new FormData(form);
+        const payload = {
+          placeRating: Number(data.get("placeRating")),
+          serviceRating: Number(data.get("serviceRating")),
+          overallRating: Number(data.get("overallRating")),
+          comment: String(data.get("comment") || "")
+        };
+        if (booking.hasCatering) payload.foodRating = Number(data.get("foodRating"));
+        try {
+          await api(`/api/guest/bookings/${booking.id}/feedback`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          showMessage(accountMessage, "Danke! Deine Rückmeldung wurde intern gespeichert.", false);
+          await loadBookings();
+        } catch (error) {
+          showMessage(accountMessage, error.message, true);
+          submit.disabled = false;
+        }
+      });
+      section.appendChild(form);
+      target.appendChild(section);
+    }
+
+    async function loadBookings() {
+      const generation = accountViewGeneration;
+      const { bookings, cateringRequestsSupported } = await api("/api/guest/bookings");
+      if (generation !== accountViewGeneration || accountPanel.hidden) return;
+      cateringSupport = cateringRequestsSupported === true;
+      document.getElementById("familyBookingLink").hidden = !cateringSupport;
+      showMessage(document.getElementById("familyBookingStatus"),
+        cateringSupport ? "" : "Neue Familienanfragen benötigen einen Neustart des Servers.", !cateringSupport);
+      const list = document.getElementById("bookingList");
+      const bookingSelect = document.getElementById("cateringBooking");
+      const previouslySelected = bookingSelect.value;
+      bookingSelect.replaceChildren();
+      const placeholder = addText(bookingSelect, "option", "Bitte Buchung auswählen");
+      placeholder.value = "";
+      for (const booking of bookings.filter((item) => item.canRequestCatering)) {
+        const option = addText(bookingSelect, "option",
+          `${formatDate(booking.requestedDate)} · ${booking.offer}${booking.facilityName ? ` · ${booking.facilityName}` : ""}`);
+        option.value = booking.id;
+      }
+      if ([...bookingSelect.options].some((option) => option.value === previouslySelected)) {
+        bookingSelect.value = previouslySelected;
+      }
+      cateringHasBookings = bookingSelect.options.length > 1;
+      updateCateringControls();
+      list.replaceChildren();
+      if (!bookings.length) {
+        addText(list, "p", "Es sind noch keine Buchungen mit diesem Familienkonto verknüpft.").className = "panel muted";
+        return;
+      }
+      for (const booking of bookings) {
+        const card = document.createElement("article");
+        card.className = "booking";
+        const header = document.createElement("div");
+        header.className = "booking-head";
+        addText(header, "h3", `${booking.offer}${booking.facilityName ? ` · ${booking.facilityName}` : ""}${booking.offerDetail ? ` · ${booking.offerDetail}` : ""}`);
+        addText(header, "span", { pending: "Anfrage offen", confirmed: "Bestätigt", rejected: "Abgelehnt" }[booking.status] || booking.status)
+          .className = `status ${booking.status}`;
+        card.appendChild(header);
+        addText(card, "p", `${formatDate(booking.requestedDate)} · ${booking.guests} Personen`);
+        const catering = booking.hasCatering
+          ? [...booking.foodItems, ...booking.menuItems.map((item) =>
+            `${item.quantity} × ${item.variant_label ? `${item.variant_label} ` : ""}${item.name}`
+          )].join(", ")
+          : "Keine Verpflegung hinterlegt";
+        addText(card, "p", `Verpflegung: ${catering}`);
+        for (const request of cateringSupport ? booking.cateringRequests : []) {
+          const section = document.createElement("div");
+          section.className = "catering-request";
+          const label = { pending: "Offen – Team prüft", confirmed: "Bestätigt", rejected: "Abgelehnt" }[request.status];
+          addText(section, "strong", `Zusätzliche Verpflegung: ${label}`);
+          addText(section, "p", request.items.map((item) =>
+            `${item.quantity} × ${item.variant_label} ${item.name}${item.size ? ` (${item.size})` : ""}` +
+            ` · ${formatPrice(item.total_cents)}${item.deposit_total_cents ? " inkl. Pfand" : ""}`
+          ).join(", "));
+          if (request.status === "pending") addText(section, "p", "Preisstand zum Anfragezeitpunkt; das Team prüft Preis und Verfügbarkeit.");
+          if (request.notes) addText(section, "p", `Wunsch: ${request.notes}`);
+          card.appendChild(section);
+        }
+        renderFeedback(card, booking);
+        list.appendChild(card);
+      }
+    }
+
+    let accountViewGeneration = 0;
+
+    async function loadQuizResults(generation = accountViewGeneration) {
+      const { results } = await api("/api/guest/quiz-results");
+      if (generation !== accountViewGeneration || accountPanel.hidden) return;
+      const list = document.getElementById("familyQuizResults");
+      const deleteAll = document.getElementById("familyQuizDeleteAll");
+      list.replaceChildren();
+      deleteAll.hidden = results.length === 0;
+      if (!results.length) {
+        addText(list, "p", "Es wurden noch keine Waldrätsel-Ergebnisse gespeichert.");
+        return;
+      }
+      for (const result of results) {
+        const card = document.createElement("details");
+        card.className = "quiz-result";
+        const date = new Date(result.completedAt).toLocaleString("de-DE", {
+          dateStyle: "medium", timeStyle: "short"
+        });
+        addText(card, "summary", `Teil ${result.part} · ${result.score} von 12 Sternen · ${date}`);
+        const answers = document.createElement("ol");
+        for (const answer of result.answers) {
+          const item = document.createElement("li");
+          addText(item, "strong", answer.question);
+          if (answer.scene.length) addText(item, "p", `Bilder: ${answer.scene.join(" · ")}`);
+          const correct = answer.firstAnswer === answer.correctAnswer;
+          addText(item, "p", `Erste Antwort: ${answer.firstAnswer} – ${correct ? "richtig" : "noch nicht richtig"}`);
+          if (!correct) addText(item, "p", `Richtige Antwort: ${answer.correctAnswer}`);
+          answers.appendChild(item);
+        }
+        card.appendChild(answers);
+        const remove = addText(card, "button", "Dieses Ergebnis löschen");
+        remove.type = "button";
+        remove.className = "secondary";
+        remove.addEventListener("click", () => deleteQuizResults(
+          `/api/guest/quiz-results/${encodeURIComponent(result.id)}`, remove,
+          "Dieses Waldrätsel-Ergebnis wirklich löschen?"
+        ));
+        list.appendChild(card);
+      }
+    }
+
+    async function deleteQuizResults(url, button, confirmation) {
+      if (!window.confirm(confirmation)) return;
+      const generation = accountViewGeneration;
+      const status = document.getElementById("familyQuizStatus");
+      button.disabled = true;
+      try {
+        await api(url, { method: "DELETE" });
+        await loadQuizResults(generation);
+        if (generation === accountViewGeneration && !accountPanel.hidden) {
+          showMessage(status, "Die ausgewählten Ergebnisse wurden gelöscht. Vorhandene Sicherungen können sie noch enthalten.", false);
+        }
+      } catch (error) {
+        if (generation === accountViewGeneration && !accountPanel.hidden) {
+          showMessage(status, `Die Ergebnisse konnten nicht gelöscht oder neu geladen werden: ${error.message}`, true);
+        }
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.getElementById("familyQuizDeleteAll").addEventListener("click", (event) => {
+      deleteQuizResults("/api/guest/quiz-results", event.currentTarget,
+        "Alle Waldrätsel-Ergebnisse dieses Familienkontos wirklich löschen?");
+    });
+
+    async function setAccount(user) {
+      const generation = ++accountViewGeneration;
+      document.getElementById("bookingList").replaceChildren();
+      document.getElementById("assortmentList").replaceChildren();
+      document.getElementById("cateringBooking").replaceChildren();
+      document.getElementById("cateringNotes").value = "";
+      showMessage(document.getElementById("cateringStatus"), "", false);
+      cateringMenuLoaded = false;
+      cateringHasBookings = false;
+      cateringSubmitting = false;
+      cateringAttemptId = null;
+      cateringSupport = null;
+      document.getElementById("familyBookingLink").hidden = true;
+      showMessage(document.getElementById("familyBookingStatus"), "", false);
+      updateCateringControls();
+      document.getElementById("familyQuizResults").replaceChildren();
+      document.getElementById("familyQuizDeleteAll").hidden = true;
+      showMessage(document.getElementById("familyQuizStatus"), "", false);
+      const mustChangePassword = Boolean(user && user.mustChangePassword);
+      const childMode = Boolean(user && user.childMode);
+      loginPanel.hidden = Boolean(user);
+      document.getElementById("passwordChangePanel").hidden = !mustChangePassword;
+      accountPanel.hidden = !user || mustChangePassword || childMode;
+      kidsPanel.hidden = !childMode;
+      document.body.classList.toggle("child-mode", childMode);
+      if (!user) return;
+      if (mustChangePassword) return;
+      if (childMode) {
+        quizDifficulty = "easy";
+        quizDifficultySelect.value = quizDifficulty;
+        startQuizPart(0);
+        startTrackGame();
+        document.getElementById("kidsHeading").focus();
+        return;
+      }
+      document.getElementById("welcome").textContent = `Moin, ${user.displayName}`;
+      try {
+        await Promise.all([
+          loadBookings(), loadPortalContent(), loadAssortment(),
+          loadQuizResults(generation).catch((error) => {
+            if (generation === accountViewGeneration && !accountPanel.hidden) {
+              showMessage(document.getElementById("familyQuizStatus"),
+                `Die Waldrätsel-Ergebnisse konnten nicht geladen werden: ${error.message}`, true);
+            }
+          })
+        ]);
+        if (generation === accountViewGeneration) showMessage(accountMessage, "", false);
+      } catch (error) {
+        if (generation === accountViewGeneration) showMessage(accountMessage, error.message, true);
+      }
+    }
+
+    async function logoutGuest() {
+      await api("/api/guest/logout", { method: "POST" });
+      await setAccount(null);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = form.querySelector("button");
+      submit.disabled = true;
+      const data = new FormData(form);
+      try {
+        const user = await api("/api/guest/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: data.get("email"), password: data.get("password") })
+        });
+        showMessage(loginMessage, "", false);
+        await setAccount(user);
+      } catch (error) {
+        showMessage(loginMessage, error.message, true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      try {
+        await logoutGuest();
+      } catch (error) {
+        showMessage(accountMessage, error.message, true);
+      }
+    });
+
+    document.getElementById("changePasswordLogout").addEventListener("click", async () => {
+      try {
+        await logoutGuest();
+      } catch (error) {
+        showMessage(document.getElementById("passwordChangeMessage"), error.message, true);
+      }
+    });
+
+    document.getElementById("passwordChangeForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = form.querySelector("button[type='submit']");
+      const data = new FormData(form);
+      const newPassword = String(data.get("newPassword") || "");
+      if (newPassword !== data.get("confirmNewPassword")) {
+        showMessage(document.getElementById("passwordChangeMessage"), "Die neuen Passwörter stimmen nicht überein.", true);
+        return;
+      }
+      submit.disabled = true;
+      try {
+        await api("/api/guest/change-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            currentPassword: data.get("currentPassword"),
+            newPassword
+          })
+        });
+        form.reset();
+        await setAccount(await api("/api/guest/session"));
+        showMessage(accountMessage, "Dein Passwort wurde geändert.", false);
+      } catch (error) {
+        showMessage(document.getElementById("passwordChangeMessage"), error.message, true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    document.getElementById("guestMessageForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submit = form.querySelector("button[type='submit']");
+      submit.disabled = true;
+      const data = new FormData(form);
+      try {
+        await api("/api/guest/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: data.get("category"),
+            subject: data.get("subject"),
+            message: data.get("message")
+          })
+        });
+
+        form.reset();
+        showMessage(document.getElementById("guestMessageStatus"), "Danke! Deine Nachricht wurde ans Team gesendet.", false);
+        const { messages } = await api("/api/guest/messages");
+        renderGuestMessages(messages);
+      } catch (error) {
+        showMessage(document.getElementById("guestMessageStatus"), error.message, true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    const cateringForm = document.getElementById("cateringForm");
+    cateringForm.addEventListener("input", () => { cateringAttemptId = null; });
+    cateringForm.addEventListener("change", () => { cateringAttemptId = null; });
+    cateringForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const generation = accountViewGeneration;
+      const status = document.getElementById("cateringStatus");
+      const bookingId = document.getElementById("cateringBooking").value;
+      const menuItems = [...cateringForm.querySelectorAll("[data-menu-quantity]")]
+        .filter((input) => Number(input.value) > 0)
+        .map((input) => ({
+          id: Number(input.dataset.menuQuantity),
+          variantId: cateringForm.querySelector(`[data-menu-variant="${input.dataset.menuQuantity}"]`).value,
+          quantity: Number(input.value)
+        }));
+      if (!bookingId || !menuItems.length) {
+        showMessage(status, "Bitte wähle eine Buchung und mindestens einen Artikel mit Menge aus.", true);
+        return;
+      }
+      if (!window.crypto || typeof window.crypto.randomUUID !== "function") {
+        showMessage(status, "Dieser Browser unterstützt das sichere Speichern nicht.", true);
+        return;
+      }
+      if (!cateringAttemptId) cateringAttemptId = window.crypto.randomUUID();
+      cateringSubmitting = true;
+      updateCateringControls();
+      try {
+        await api(`/api/guest/bookings/${encodeURIComponent(bookingId)}/catering-requests`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id: cateringAttemptId,
+            menuItems,
+            notes: document.getElementById("cateringNotes").value.trim()
+          })
+        });
+        if (generation !== accountViewGeneration || accountPanel.hidden) return;
+        cateringForm.reset();
+        cateringAttemptId = null;
+        showMessage(status, "Deine Anfrage wurde gespeichert. Das Team prüft Preis und Verfügbarkeit.", false);
+        try {
+          await loadBookings();
+        } catch (error) {
+          showMessage(status, `Die Anfrage wurde gespeichert, aber die Übersicht konnte nicht aktualisiert werden: ${error.message}`, true);
+        }
+      } catch (error) {
+        if (generation === accountViewGeneration && !accountPanel.hidden) {
+          showMessage(status, `Die Übermittlung wurde nicht bestätigt: ${error.message} Bitte sende unverändert erneut oder prüfe zuerst die Buchungsübersicht, bevor du die Angaben änderst.`, true);
+        }
+      } finally {
+        if (generation === accountViewGeneration) {
+          cateringSubmitting = false;
+          updateCateringControls();
+        }
+      }
+    });
+
+    api("/api/guest/session")
+      .then((session) => session.authenticated ? setAccount(session) : setAccount(null))
+      .catch((error) => showMessage(loginMessage, error.message, true));
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "erlebniswald-booking-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lokaler Test des ErlebnisWald-Terminbuchungssystems",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
