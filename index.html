@@ -1,0 +1,3368 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064875">
+  <title>Termin buchen | ErlebnisWald Trappenkamp</title>
+  <script>if (location.pathname === "/familienbuchung") document.documentElement.classList.add("family-booking");</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #064875;
+      --forest-deep: #033557;
+      --leaf: #80ba20;
+      --leaf-light: #eef6dd;
+      --paper: #edf4df;
+      --cream: #fff;
+      --ink: #263746;
+      --muted: #647583;
+      --line: #dce4e9;
+      --sun: #ed6b16;
+      --unavailable: #e9edf0;
+      --shadow: 0 6px 24px rgba(6, 72, 117, .06);
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        url("https://www.erlebniswald-trappenkamp.de/typo3conf/ext/erlebniswald2023/Resources/Public/Images/01_ErlebnisWald_Trappenkamp_Hauptelemente_BG_Oben.jpg") center 76px / min(1240px, 100%) auto no-repeat,
+        var(--paper);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(119, 184, 42, .45);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      color: white;
+      background: var(--forest);
+    }
+
+    .header-inner {
+      width: 100%;
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-right: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      align-self: stretch;
+      padding: 14px 20px;
+      color: var(--forest);
+      background: #fff;
+      border-bottom: 3px dashed var(--forest);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--leaf);
+      border-radius: 50%;
+    }
+
+    .brand-mark svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .brand-name {
+      display: grid;
+      gap: 2px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      line-height: 1.1;
+    }
+
+    .brand-name span:last-child {
+      color: var(--forest);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: stretch;
+      gap: clamp(12px, 1.7vw, 24px);
+      align-self: stretch;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      color: #fff;
+      border-bottom: 3px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      color: #fff;
+      border-bottom-color: var(--leaf);
+    }
+
+    .page-shell {
+      position: relative;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .quick-nav {
+      position: absolute;
+      top: 165px;
+      left: max(8px, calc((100% - 1020px) / 2 - 50px));
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-nav a {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      color: #fff;
+      background: var(--leaf);
+      border: 5px solid var(--forest);
+      border-radius: 50%;
+      text-decoration: none;
+    }
+
+    .quick-nav a:hover,
+    .quick-nav a:focus-visible {
+      background: var(--forest);
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .quick-nav svg,
+    .heading-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    main {
+      width: min(1020px, calc(100% - 150px));
+      margin: 0 auto;
+      padding: 55px clamp(28px, 6vw, 75px) 65px;
+      background: #fff;
+      border-radius: 190px 0 0 0;
+    }
+
+    .intro {
+      margin: 0 0 32px;
+      padding: 32px;
+      background: var(--leaf);
+      border-radius: 40px 0 0 0;
+    }
+
+    .intro-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .heading-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      place-items: center;
+      color: #fff;
+      background: var(--forest);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--forest-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      content: "";
+      background: var(--sun);
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 4.5vw, 48px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.16;
+    }
+
+    .intro p {
+      max-width: 620px;
+      margin: 4px 0 0 68px;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .photo-highlights {
+      position: relative;
+      width: calc(100% - 100px);
+      height: clamp(450px, 52vw, 620px);
+      overflow: hidden;
+      margin: 0 auto 30px;
+      background: var(--forest);
+      border-left: 12px solid var(--forest);
+      border-radius: 240px 0 0 240px;
+    }
+
+    .photo-card {
+      position: absolute;
+      inset: 0 0 66px;
+      overflow: hidden;
+      margin: 0;
+      background: var(--forest);
+    }
+
+    .photo-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-card figcaption {
+      position: absolute;
+      z-index: 1;
+      right: 0;
+      bottom: 0;
+      width: min(390px, 50%);
+      padding: 22px 24px;
+      color: #fff;
+      background: rgba(3, 60, 101, .93);
+      border-radius: 40px 0 0 0;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .photo-card figcaption strong {
+      display: block;
+      color: #b4e56b;
+      font-size: 24px;
+    }
+
+    .photo-card figcaption p {
+      margin: 10px 0;
+    }
+
+    .photo-card figcaption a {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .photo-controls {
+      position: absolute;
+      z-index: 2;
+      right: 30px;
+      bottom: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .photo-controls button {
+      width: 48px;
+      height: 48px;
+      color: #fff;
+      background: var(--leaf);
+      border: 4px solid #fff;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+
+    .photo-controls button[aria-pressed="true"] {
+      color: var(--forest);
+      background: #fff;
+      border-color: var(--leaf);
+    }
+
+    .photo-controls .photo-toggle {
+      width: auto;
+      padding: 0 12px;
+      color: var(--forest);
+      background: #fff;
+      border: 0;
+      border-radius: 24px;
+      font-size: 12px;
+    }
+
+    .hero-notice {
+      position: absolute;
+      z-index: 2;
+      top: 20px;
+      right: 0;
+      padding: 9px 14px;
+      color: #fff;
+      background: #a63d04;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .photo-credit {
+      display: block;
+      margin-top: 3px;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 400;
+    }
+
+    .demo-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin: 26px 0 22px;
+      padding: 13px 16px;
+      color: #5e4c2b;
+      background: #fff4d9;
+      border: 1px solid #f0dfb8;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .events-section {
+      margin: 0 0 22px;
+      padding: 22px 0;
+      background: #fff;
+      border-top: 1px dashed #aecb7e;
+      border-bottom: 1px dashed #aecb7e;
+    }
+
+    .events-section h2 {
+      margin-bottom: 6px;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .events-intro,
+    .events-status {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .events-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 14px;
+    }
+
+    .event-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .event-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .event-image-error {
+      display: block;
+      padding: 14px;
+      color: var(--muted);
+      background: #f3f6f7;
+      font-size: 12px;
+    }
+
+    .event-card-content {
+      padding: 15px;
+    }
+
+    .event-card h3 {
+      margin: 5px 0 8px;
+      color: var(--forest);
+      font-size: 17px;
+    }
+
+    .event-card time {
+      color: #527d21;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .event-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .notice-icon {
+      flex: 0 0 auto;
+      display: grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      color: #70551e;
+      background: #f5dfaa;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, .8fr);
+      align-items: start;
+      gap: 22px;
+    }
+
+    .panel {
+      background: var(--cream);
+      border: 1px solid #dfe9d2;
+      border-radius: 4px;
+    }
+
+    .calendar-panel {
+      padding: clamp(20px, 4vw, 34px);
+      background: #fbfdf6;
+      border: 2px solid #d5e7b6;
+      border-top: 7px solid var(--leaf);
+      border-radius: 24px 4px 24px 4px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .panel-heading h2,
+    .helper-panel h2 {
+      margin-bottom: 6px;
+      color: var(--forest);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 750;
+    }
+
+    .calendar-heading-icon {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      margin-right: 8px;
+      place-items: center;
+      color: #fff;
+      background: #b94a08;
+      border-radius: 50%;
+      font-size: 17px;
+      vertical-align: middle;
+    }
+
+    .panel-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .step {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      color: #355a0c;
+      background: #e2f1c5;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--leaf);
+      border-radius: 50%;
+    }
+
+    .offer-choice {
+      min-width: 0;
+      margin: 0 0 18px;
+      padding: 0;
+      border: 0;
+    }
+
+    .offer-choice legend {
+      margin-bottom: 14px;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .offer-card {
+      --offer-accent: #78ae23;
+      position: relative;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .offer-card:nth-child(2) { --offer-accent: #d18825; }
+    .offer-card:nth-child(3) { --offer-accent: #238aa1; }
+    .offer-card:nth-child(4) { --offer-accent: #cc6c38; }
+    .offer-card:nth-child(5) { --offer-accent: #78ae23; }
+
+    .offer-card input {
+      position: absolute;
+      z-index: 1;
+      top: 12px;
+      left: 12px;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: var(--forest);
+    }
+
+    .offer-card-body {
+      display: block;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+      border: 2px solid #dce8ce;
+      border-radius: 20px 4px 20px 4px;
+      box-shadow: 0 4px 12px rgba(6, 72, 117, .08);
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .offer-card:hover .offer-card-body {
+      border-color: var(--offer-accent);
+      box-shadow: 0 6px 16px rgba(6, 72, 117, .15);
+    }
+
+    .offer-card input:checked + .offer-card-body {
+      background: #edf7df;
+      border-color: #5c9812;
+      box-shadow: 0 0 0 3px #d4e9bb;
+    }
+
+    .offer-card input:focus-visible + .offer-card-body {
+      outline: 3px solid var(--forest);
+      outline-offset: 3px;
+    }
+
+    .offer-card img,
+    .offer-card-art {
+      display: block;
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-bottom: 4px solid var(--offer-accent);
+    }
+
+    .offer-card-art {
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: radial-gradient(circle at 75% 25%, #7cb247 0 12%, transparent 13%),
+        linear-gradient(135deg, #064875, #1d7b78);
+    }
+
+    .offer-card-art svg {
+      width: 46px;
+      height: 46px;
+    }
+
+    .offer-card-copy {
+      display: grid;
+      gap: 6px;
+      padding: 13px 13px 14px;
+    }
+
+    .offer-card-copy strong {
+      color: var(--forest);
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .offer-card-copy small,
+    .offer-photo-credit {
+      color: #526457;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .offer-card-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      color: #355a0c;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .offer-card-action::before {
+      display: inline-grid;
+      width: 21px;
+      height: 21px;
+      flex: 0 0 auto;
+      place-items: center;
+      color: #fff;
+      background: #578b14;
+      border-radius: 50%;
+      content: "+";
+      font-size: 16px;
+    }
+
+    .offer-card-action::after {
+      content: "Angebot wählen";
+    }
+
+    .offer-card input:checked + .offer-card-body .offer-card-action::before {
+      content: "✓";
+      font-size: 13px;
+    }
+
+    .offer-card input:checked + .offer-card-body .offer-card-action::after {
+      content: "Ausgewählt";
+    }
+
+    .offer-photo-credit {
+      margin: 9px 0 0;
+    }
+
+    .guest-field {
+      max-width: 180px;
+      margin-bottom: 26px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #42534a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .calendar-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      background: #e9f4d7;
+      border-radius: 12px;
+    }
+
+    .month-title {
+      margin: 0;
+      color: var(--forest);
+      font-size: 17px;
+      font-weight: 750;
+      text-transform: capitalize;
+    }
+
+    .month-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .month-button {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--forest);
+      border: 1px solid var(--forest);
+      border-radius: 50%;
+      font-size: 18px;
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .month-button:hover:not(:disabled) {
+      color: var(--forest);
+      background: #fff;
+      border-color: var(--forest);
+    }
+
+    .month-button:disabled {
+      cursor: not-allowed;
+      opacity: .4;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .weekday {
+      padding: 7px 0;
+      color: #fff;
+      background: var(--forest);
+      border-radius: 8px 8px 2px 2px;
+      font-size: 11px;
+      font-weight: 750;
+      text-align: center;
+    }
+
+    .weekday:nth-child(6),
+    .weekday:nth-child(7) {
+      background: #a63d04;
+    }
+
+    .day {
+      position: relative;
+      min-height: 51px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 650;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+
+    .day:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 13px rgba(24, 63, 50, .12);
+    }
+
+    .day.available:not(:disabled):not(.selected) {
+      color: #254806;
+      background: #f0f8e2;
+      border-color: #b9d995;
+    }
+
+    .day.available::after,
+    .day.limited::after,
+    .day.full::after {
+      position: absolute;
+      right: 7px;
+      bottom: 6px;
+      width: 6px;
+      height: 6px;
+      content: "";
+      border-radius: 50%;
+    }
+
+    .day.available::after {
+      background: #71934d;
+    }
+
+    .day.limited::after {
+      background: var(--sun);
+    }
+
+    .day.full {
+      color: #8d938d;
+      background: var(--unavailable);
+      border-color: transparent;
+      cursor: not-allowed;
+    }
+
+    .day.full::after {
+      background: #a7ada7;
+    }
+
+    .day.past {
+      color: #a8ada8;
+      background: #f7f7f3;
+      cursor: not-allowed;
+    }
+
+    .day.selected {
+      color: white;
+      background: var(--forest);
+      border-color: var(--forest);
+      box-shadow: 0 5px 14px rgba(24, 63, 50, .2);
+    }
+
+    .day.selected::after {
+      background: #e6c276;
+    }
+
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 17px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.available {
+      background: #71934d;
+    }
+
+    .legend-dot.limited {
+      background: var(--sun);
+    }
+
+    .legend-dot.full {
+      background: #a7ada7;
+    }
+
+    .selected-date {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 12px 14px;
+      background: #fff3d4;
+      border: 1px solid #f1d89c;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .selected-date-label {
+      color: var(--muted);
+    }
+
+    .selected-date-value {
+      color: var(--forest);
+      font-weight: 750;
+      text-align: right;
+    }
+
+    .food-section {
+      margin-top: 20px;
+      padding: 18px;
+      background: #f8f7ef;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .food-section h3 {
+      margin: 0 0 5px;
+      color: var(--forest);
+      font-size: 15px;
+    }
+
+    .food-section-intro,
+    .food-footnote {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .facility-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin: 14px 0;
+    }
+
+    .facility-options[hidden] {
+      display: none;
+    }
+
+    .facility-option {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(190px, 34%) minmax(0, 1fr);
+      align-items: start;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: border-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+
+    .facility-option.selected {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(6, 72, 117, .12);
+    }
+
+    .facility-option.unavailable {
+      opacity: .68;
+      cursor: not-allowed;
+    }
+
+    .facility-option.needs-date {
+      cursor: default;
+    }
+
+    .facility-option input {
+      position: absolute;
+      z-index: 1;
+      top: 15px;
+      left: 15px;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: var(--leaf);
+    }
+
+    .facility-option img,
+    .facility-photo-placeholder {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      background: #e8eee8;
+    }
+
+    .facility-photo-placeholder {
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .facility-option-copy {
+      display: grid;
+      align-content: start;
+      gap: 9px;
+      min-width: 0;
+      padding: 17px 19px;
+    }
+
+    .facility-option-copy strong {
+      color: var(--forest);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .facility-option-description {
+      display: block;
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .facility-option-meta,
+    .facility-option-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .facility-option-meta small,
+    .facility-option-amenities span {
+      padding: 5px 8px;
+      color: var(--forest);
+      background: #edf5df;
+      border-radius: 5px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .facility-option-status {
+      display: block;
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .facility-option.unavailable .facility-option-status {
+      color: var(--muted);
+    }
+
+    .facility-option-source {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .facility-option:focus-within {
+      outline: 3px solid rgba(119, 184, 42, .35);
+      outline-offset: 2px;
+    }
+
+    .facility-information-list {
+      margin-top: 15px;
+    }
+
+    .facility-information {
+      cursor: default;
+      background: #f8fafb;
+    }
+
+    .facility-information .facility-option-status {
+      color: #755c2b;
+    }
+
+    #facilityChoice {
+      background: #fff;
+      border: 1px solid #dce8ce;
+      border-top: 5px solid var(--leaf);
+      border-radius: 22px 4px 12px 4px;
+    }
+
+    #facilityChoice h3 {
+      margin-bottom: 10px;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    #facilityChoice .food-section-intro {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    #facilityChoice .food-section-intro a {
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    #facilityChoice .facility-option {
+      border: 1px solid #d8e1e4;
+      border-top: 2px dashed #bdc9cd;
+      border-radius: 4px 4px 12px 4px;
+    }
+
+    #facilityChoice .facility-option:not(.unavailable):not(.needs-date):hover {
+      border-color: #79b82a;
+    }
+
+    #facilityChoice .facility-option.selected {
+      background: #f3fae9;
+      border: 2px solid #619d17;
+      box-shadow: 0 0 0 3px #dcefc5;
+    }
+
+    #facilityChoice .facility-option.unavailable {
+      opacity: 1;
+      background: #f5f6f2;
+      border-color: #c5cdc0;
+    }
+
+    #facilityChoice .facility-option.unavailable img {
+      opacity: .7;
+    }
+
+    #facilityChoice .facility-option-copy strong {
+      font-size: 17px;
+    }
+
+    .facility-selection {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #526457;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .facility-selection::before {
+      display: inline-grid;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 auto;
+      place-items: center;
+      content: "";
+      border: 2px solid #9aaba0;
+      border-radius: 50%;
+    }
+
+    #facilityChoice .selected .facility-selection {
+      color: #355a0c;
+    }
+
+    #facilityChoice .selected .facility-selection::before {
+      color: #fff;
+      background: #578b14;
+      border-color: #578b14;
+      content: "✓";
+      font-size: 14px;
+    }
+
+    .program-options {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    #programChoice {
+      background: #fff;
+      border: 1px solid #dce8ce;
+      border-top: 5px solid var(--leaf);
+      border-radius: 22px 4px 12px 4px;
+    }
+
+    #programChoice h3 {
+      margin-bottom: 10px;
+      color: var(--forest);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    #programChoice .food-section-intro {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    #programChoice .food-section-intro a {
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .program-options .facility-option {
+      grid-template-columns: minmax(120px, 38%) minmax(0, 1fr);
+      background: #fff;
+      border: 1px solid #dce8ce;
+      border-top: 2px dashed #a9cb79;
+      border-radius: 4px 4px 12px 4px;
+    }
+
+    .program-options .facility-option:hover {
+      border-color: #79b82a;
+    }
+
+    .program-options .facility-option.selected {
+      background: #f3fae9;
+      border: 2px solid #619d17;
+      box-shadow: 0 0 0 3px #dcefc5;
+    }
+
+    .program-options .facility-option-copy {
+      gap: 8px;
+      padding: 14px;
+    }
+
+    .program-options .facility-option-copy strong {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 17px;
+    }
+
+    .program-options .facility-option-copy strong::before {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      content: "";
+      background: radial-gradient(circle, #fff 0 3px, transparent 4px), var(--leaf);
+      border-radius: 50%;
+    }
+
+    .program-options .facility-option-description {
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .program-options .facility-option-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #355a0c;
+    }
+
+    .program-options .facility-option-status::before {
+      display: inline-grid;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 auto;
+      place-items: center;
+      color: #fff;
+      background: #578b14;
+      border-radius: 50%;
+      content: "+";
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .program-options .facility-option.selected .facility-option-status::before {
+      content: "✓";
+      font-size: 14px;
+    }
+
+    .program-custom {
+      display: grid;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .program-custom input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .program-custom[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .facility-option {
+        grid-template-columns: 1fr;
+      }
+
+      .program-options .facility-option {
+        grid-template-columns: 1fr;
+      }
+
+      .facility-option img,
+      .facility-photo-placeholder {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    .field .facility-select-state {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .facility-details p {
+      margin: 0;
+    }
+
+    .facility-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .facility-amenities li {
+      padding: 4px 8px;
+      color: var(--forest);
+      background: #edf2e8;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .food-choice {
+      display: grid;
+      gap: 9px;
+      margin: 15px 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .food-choice legend {
+      margin-bottom: 9px;
+      color: #42534a;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .food-choice label,
+    .food-checkboxes label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .food-choice input,
+    .food-checkboxes input {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      margin: 1px 0 0;
+      accent-color: var(--leaf);
+    }
+
+    .food-request-options {
+      margin-top: 14px;
+      padding: 14px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .menu-catalog {
+      display: grid;
+      gap: 9px;
+    }
+
+    .menu-category-group,
+    .menu-subcategory-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .menu-category-group > h4,
+    .menu-subcategory-group > h5 {
+      margin: 8px 0 0;
+      color: var(--forest);
+    }
+
+    .menu-subcategory-group > h5 {
+      margin-left: 8px;
+      font-size: 12px;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(145px, 190px);
+      align-items: center;
+      gap: 12px;
+      padding: 10px 11px;
+      background: #f8fafb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .menu-item-name {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .menu-item-meta {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .menu-product-image {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      height: 74px;
+      margin: 0 0 8px;
+      object-fit: contain;
+      object-position: left center;
+      border-radius: 6px;
+    }
+
+    .menu-product-facts {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .menu-product-facts p { margin: 3px 0; }
+    .menu-product-facts strong { color: var(--ink); }
+    .menu-product-facts a { color: var(--forest); }
+
+    .menu-item-quantity {
+      min-height: 38px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .menu-item-controls {
+      display: grid;
+      gap: 7px;
+    }
+
+    .menu-item-controls label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .menu-item-variant {
+      width: 100%;
+      min-height: 36px;
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font: inherit;
+      font-size: 11px;
+    }
+
+    .menu-price-summary {
+      margin: 12px 0 0;
+      padding: 10px 11px;
+      color: var(--forest);
+      background: var(--leaf-light);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .menu-empty {
+      margin: 0;
+      padding: 11px;
+      color: #755c2b;
+      background: #fff8e9;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .food-checkboxes {
+      display: grid;
+      gap: 9px;
+    }
+
+    .food-notes-label {
+      display: block;
+      margin: 14px 0 6px;
+      color: #42534a;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .food-notes {
+      width: 100%;
+      min-height: 66px;
+      padding: 9px 10px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 12px;
+      resize: vertical;
+    }
+
+    .food-footnote {
+      margin-top: 12px;
+      color: #755c2b;
+    }
+
+    .request-button {
+      width: 100%;
+      min-height: 49px;
+      margin-top: 14px;
+      padding: 12px 18px;
+      color: white;
+      background: var(--forest);
+      border: 0;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 750;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .request-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: var(--forest-deep);
+    }
+
+    .request-button:disabled {
+      cursor: not-allowed;
+      opacity: .48;
+    }
+
+    .helper-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      color: #eef4e8;
+      background: var(--forest);
+      border-top: 5px solid var(--leaf);
+    }
+
+    .helper-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .helper-avatar {
+      width: 62px;
+      height: 62px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: #dce8c9;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .helper-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .helper-name {
+      margin: 0 0 4px;
+      color: white;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .helper-status {
+      margin: 0;
+      color: #c8d8bc;
+      font-size: 11px;
+    }
+
+    .helper-panel h2 {
+      color: white;
+      font-size: 23px;
+    }
+
+    .helper-panel > p {
+      margin-bottom: 18px;
+      color: #d8e4d1;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .helper-tips {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .helper-tips li {
+      display: flex;
+      gap: 9px;
+      color: #f1f4ec;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .helper-tips li::before {
+      flex: 0 0 auto;
+      content: "✓";
+      color: #d6e5bc;
+      font-weight: 800;
+    }
+
+    .helper-footnote {
+      margin: 21px 0 0;
+      padding-top: 15px;
+      color: #c8d8bc;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    footer {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: 18px 20px;
+      color: #d5e0d1;
+      background: var(--forest-deep);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .developer-support { margin-top: 12px; line-height: 1.6; }
+    .developer-support a { color: inherit; }
+    .developer-support .support-link { display: inline-block; margin: 4px 0; padding: 5px 10px; border: 1px solid #aebfb2; border-radius: 6px; font-size: 11px; text-decoration: none; }
+    .developer-support .support-link:hover { background: rgba(255, 255, 255, .1); }
+    .family-booking-banner { display: none; }
+    html.family-booking body { background: var(--paper); }
+    html.family-booking .site-header, html.family-booking .quick-nav,
+    html.family-booking .photo-highlights, html.family-booking .intro,
+    html.family-booking .events-section, html.family-booking .helper-panel,
+    html.family-booking footer { display: none; }
+    html.family-booking main { width: min(1020px, calc(100% - 28px)); padding: 28px; border-radius: 0; }
+    html.family-booking .booking-layout { grid-template-columns: minmax(0, 1fr); }
+    html.family-booking .family-booking-banner { display: block; margin-bottom: 20px; }
+
+    dialog {
+      width: min(460px, calc(100% - 32px));
+      padding: 0;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid rgba(24, 63, 50, .12);
+      border-radius: 16px;
+      box-shadow: 0 25px 80px rgba(10, 30, 21, .3);
+    }
+
+    dialog::backdrop {
+      background: rgba(14, 33, 25, .58);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-content {
+      padding: 25px;
+    }
+
+    .dialog-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .dialog-heading h2 {
+      margin: 0 0 6px;
+      color: var(--forest);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 750;
+    }
+
+    .dialog-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .close-button {
+      width: 32px;
+      height: 32px;
+      color: var(--muted);
+      background: #f1f2eb;
+      border: 0;
+      border-radius: 50%;
+      font-size: 19px;
+    }
+
+    .dialog-fields {
+      display: grid;
+      gap: 13px;
+    }
+
+    .demo-form-notice {
+      margin: 16px 0 0;
+      color: #755c2b;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      color: var(--forest);
+      background: var(--leaf-light);
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .success-message.visible {
+      display: block;
+    }
+
+    .success-message.error {
+      color: #842d20;
+      background: #fae9e6;
+    }
+
+    @media (max-width: 900px) {
+      .booking-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 0 16px;
+        padding: 0;
+      }
+
+      .brand {
+        min-height: 64px;
+      }
+
+      .site-nav {
+        order: 2;
+        width: 100%;
+        min-height: 44px;
+        overflow-x: auto;
+        gap: 20px;
+        padding: 0 20px;
+      }
+
+      .site-nav a {
+        padding: 12px 0 10px;
+      }
+
+      main {
+        width: calc(100% - 36px);
+        padding: 42px 25px 48px;
+        border-radius: 75px 0 0 0;
+      }
+
+      .quick-nav {
+        display: none;
+      }
+
+      .intro {
+        padding: 24px;
+      }
+
+      .photo-highlights {
+        width: calc(100% - 36px);
+        height: 460px;
+        border-radius: 110px 0 0 110px;
+      }
+
+      .photo-card figcaption {
+        width: min(360px, 75%);
+      }
+
+      .helper-panel {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        width: calc(100% - 24px);
+        padding: 36px 16px 40px;
+        border-radius: 48px 0 0 0;
+      }
+
+      .header-inner {
+        min-height: 0;
+      }
+
+      .brand-name {
+        font-size: 11px;
+      }
+
+      .brand-name span:last-child {
+        font-size: 9px;
+      }
+
+      .intro {
+        margin-bottom: 30px;
+        padding: 20px 16px;
+      }
+
+      .intro-heading {
+        gap: 10px;
+      }
+
+      .intro-heading h1 {
+        font-size: clamp(25px, 8vw, 34px);
+      }
+
+      .heading-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .intro p {
+        margin-left: 50px;
+      }
+
+      .photo-highlights {
+        width: calc(100% - 24px);
+        height: 470px;
+        border-left-width: 8px;
+        border-radius: 75px 0 0 75px;
+      }
+
+      .photo-card figcaption {
+        width: 100%;
+        padding: 15px 18px;
+        border-radius: 25px 0 0 0;
+        font-size: 14px;
+      }
+
+      .photo-card figcaption strong {
+        font-size: 20px;
+      }
+
+      .photo-controls {
+        right: 8px;
+        gap: 4px;
+      }
+
+      .photo-controls button {
+        width: 34px;
+        height: 34px;
+        border-width: 3px;
+        font-size: 11px;
+      }
+
+      .photo-controls .photo-toggle {
+        padding: 0 8px;
+        font-size: 11px;
+      }
+
+      .calendar-panel {
+        padding: 19px 15px;
+      }
+
+      .offer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .offer-card img,
+      .offer-card-art {
+        height: 125px;
+      }
+
+      .panel-heading {
+        gap: 8px;
+      }
+
+      .panel-heading h2 {
+        font-size: 21px;
+      }
+
+      .step {
+        padding: 6px 8px;
+        font-size: 10px;
+      }
+
+      .calendar-grid {
+        gap: 5px;
+      }
+
+      .day {
+        min-height: 43px;
+        font-size: 12px;
+      }
+
+      .day.available::after,
+      .day.limited::after,
+      .day.full::after {
+        right: 5px;
+        bottom: 5px;
+        width: 5px;
+        height: 5px;
+      }
+
+      .calendar-legend {
+        gap: 9px 12px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://www.erlebniswald-trappenkamp.de/" aria-label="ErlebnisWald Trappenkamp">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.8c-3.1 3.2-6.7 6.4-6.7 10.1a6.7 6.7 0 0 0 13.4 0C18.7 9.2 15.1 6 12 2.8Z" fill="currentColor"/>
+            <path d="M12 10.2v10.2M12 15.4l-3.1-2.7M12 17.2l3.1-2.8" stroke="#fff" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">
+          <span>ERLEBNISWALD</span>
+          <span>TRAPPENKAMP</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="https://www.erlebniswald-trappenkamp.de/erlebniswelten">Erlebniswelten</a>
+        <a href="https://www.erlebniswald-trappenkamp.de/angebote">Angebote</a>
+        <a href="#veranstaltungen">Veranstaltungen</a>
+        <a href="https://www.erlebniswald-trappenkamp.de/downloads">Downloads</a>
+        <a href="#page-title" aria-current="page">Termine</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <nav class="quick-nav" aria-label="Schnellnavigation">
+      <a href="#calendar-heading" aria-label="Termin auswählen" title="Termin auswählen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 18h3"/>
+        </svg>
+      </a>
+      <a href="https://www.erlebniswald-trappenkamp.de/grillen/" aria-label="Grillplätze auf der ErlebnisWald-Seite ansehen" title="Grillplätze auf der ErlebnisWald-Seite ansehen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 10h16a8 8 0 0 1-16 0ZM8 17l-2 4M16 17l2 4M9 7c-2-2 2-2 0-5M15 7c-2-2 2-2 0-5"/>
+        </svg>
+      </a>
+      <a href="#veranstaltungen" aria-label="Veranstaltungen ansehen" title="Veranstaltungen ansehen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m12 3 2.5 5.5 6 .7-4.4 4.2 1.2 6-5.3-3-5.3 3 1.2-6L3.5 9.2l6-.7L12 3Z"/>
+        </svg>
+      </a>
+    </nav>
+    <section class="photo-highlights" aria-label="Erlebnisse im ErlebnisWald">
+      <span class="hero-notice">Lokaler Testbetrieb</span>
+      <figure class="photo-card" id="highlight-grill">
+        <img
+          src="https://www.erlebniswald-trappenkamp.de/fileadmin/Images/Startseite/190828_o_ForstSH_Grillpilz-EWT_2008_001_StefanPolte.jpg"
+          alt="Überdachter Grillplatz zwischen den Bäumen">
+        <figcaption>
+          <strong>Grillplätze im Wald</strong>
+          <p>Gemeinsam draußen genießen: Entdecke die Grillplätze und frage deinen Wunschtermin an.</p>
+          <a href="#calendar-heading">→ Termin auswählen</a>
+          <span class="photo-credit">Foto: Stefan Polte / ErlebnisWald Trappenkamp</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card" id="highlight-geburtstag" hidden>
+        <img
+          src="https://www.erlebniswald-trappenkamp.de/fileadmin/Images/Angebote/Kindergeburtstag/190128_o_ForstSH_Kastanien-basteln_1_2015_StefanPolte.jpg"
+          alt="Kinder basteln mit Naturmaterialien"
+          loading="lazy">
+        <figcaption>
+          <strong>Kindergeburtstage</strong>
+          <p>Gemeinsam feiern und die Natur entdecken. Wähle ein Programm für eure Anfrage.</p>
+          <a href="#calendar-heading">→ Angebot auswählen</a>
+          <span class="photo-credit">Foto: Stefan Polte / ErlebnisWald Trappenkamp</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card" id="highlight-tiere" hidden>
+        <img
+          src="https://www.erlebniswald-trappenkamp.de/fileadmin/Images/Startseite/211103_o_ForstSH_Familie_Rittler_EWT_Wildschweingatter_21_002_Stefan_Polte.jpg"
+          alt="Familie beobachtet Wildschweine im Gehege"
+          loading="lazy">
+        <figcaption>
+          <strong>Tiere im ErlebnisWald</strong>
+          <p>Erkunde die Angebote und plane euren gemeinsamen Besuch im Wald.</p>
+          <a href="https://www.erlebniswald-trappenkamp.de/erlebniswelten">→ Erlebniswelten ansehen</a>
+          <span class="photo-credit">Foto: Stefan Polte / ErlebnisWald Trappenkamp</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card" id="highlight-wald" hidden>
+        <img
+          src="https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/7/c/csm_181212_o_ForstSH_Spaziergang_2_2015_StefanPolte_26336b8f22.jpg"
+          alt="Unterwegs bei einem Waldspaziergang"
+          loading="lazy">
+        <figcaption>
+          <strong>Führungen im Wald</strong>
+          <p>Gemeinsam den Wald entdecken und eine Führung für euren Besuch anfragen.</p>
+          <a href="#calendar-heading">→ Führung anfragen</a>
+          <span class="photo-credit">Foto: Stefan Polte / ErlebnisWald Trappenkamp</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card" id="highlight-gruppe" hidden>
+        <img
+          src="https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/7/d/csm_190128_b_ForstSH_EWT_Jugendwaldspiele_2010_-0079__StefanPolte_91f859f8dd.jpg"
+          alt="Kinder bei einem Waldangebot"
+          loading="lazy">
+        <figcaption>
+          <strong>Gemeinsam im Wald</strong>
+          <p>Für Gruppen und Schulklassen gibt es viel zu entdecken. Das Team berät euch zu den Möglichkeiten.</p>
+          <a href="#calendar-heading">→ Gruppenangebot anfragen</a>
+          <span class="photo-credit">Foto: Stefan Polte / ErlebnisWald Trappenkamp</span>
+        </figcaption>
+      </figure>
+      <div class="photo-controls" role="group" aria-label="Erlebnisbild auswählen">
+        <button type="button" aria-label="Grillplätze anzeigen" aria-controls="highlight-grill" aria-pressed="true">1</button>
+        <button type="button" aria-label="Kindergeburtstage anzeigen" aria-controls="highlight-geburtstag" aria-pressed="false">2</button>
+        <button type="button" aria-label="Tiere anzeigen" aria-controls="highlight-tiere" aria-pressed="false">3</button>
+        <button type="button" aria-label="Führungen anzeigen" aria-controls="highlight-wald" aria-pressed="false">4</button>
+        <button type="button" aria-label="Gruppenangebote anzeigen" aria-controls="highlight-gruppe" aria-pressed="false">5</button>
+        <button class="photo-toggle" id="photoToggle" type="button" hidden>Pause</button>
+      </div>
+    </section>
+  <main>
+    <div class="family-booking-banner">
+      <a href="/gast">← Zurück zum Familienkonto</a>
+      <h1>Neuen Termin anfragen</h1>
+      <p>Wähle ein Angebot, einen Wunschtermin und auf Wunsch Essen und Getränke. Das Team prüft deine unverbindliche Anfrage.</p>
+    </div>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Zeit im Grünen planen</div>
+      <div class="intro-heading">
+        <span class="heading-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 18h3"/>
+          </svg>
+        </span>
+        <h1 id="page-title">Dein Wunschtermin<br>im ErlebnisWald.</h1>
+      </div>
+      <p>Wähle ein Angebot und einen Wunschtermin. Das Team prüft die Verfügbarkeit und meldet sich bei dir.</p>
+    </section>
+
+    <div class="demo-notice" role="note">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <span><strong>Lokaler Testbetrieb:</strong> Anfragen werden nur auf diesem Computer gespeichert. Bitte verwende Testdaten. Es werden keine E-Mails versendet und keine verbindlichen Buchungen vorgenommen.</span>
+    </div>
+    <div id="previewServerNotice" hidden>
+      <div class="demo-notice" role="status">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <span><strong>Statische Vorschau:</strong> Buchungen und Portale benötigen den Anwendungsserver. Öffne die <a href="http://127.0.0.1:4177/">Buchungsseite auf Port 4177</a>. Falls sie nicht erreichbar ist, starte zuerst die Anwendung mit <code>start.bat</code> oder <code>npm start</code>. Bei einem anderen eingestellten Port verwende die Adresse aus dem Serverfenster.</span>
+      </div>
+    </div>
+
+    <section class="events-section" id="veranstaltungen" aria-labelledby="eventsHeading">
+      <h2 id="eventsHeading">Veranstaltungen</h2>
+      <p class="events-intro">Vom Team veröffentlichte Termine im lokalen Testbetrieb. Details und Durchführung bitte beim ErlebnisWald bestätigen lassen.</p>
+      <div class="events-list" id="eventsList"></div>
+      <p class="events-status" id="eventsStatus" role="status" aria-live="polite">Veranstaltungen werden geladen …</p>
+    </section>
+
+    <div class="booking-layout">
+      <section class="panel calendar-panel" aria-labelledby="calendar-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="calendar-heading"><span class="calendar-heading-icon" aria-hidden="true">✦</span>Termin auswählen</h2>
+            <p>Wähle euer Angebot und einen Wunschtermin. Die endgültige Bestätigung erfolgt durch das Team.</p>
+          </div>
+          <span class="step"><span class="step-dot"></span> Schritt 1 von 2</span>
+        </div>
+
+        <fieldset class="offer-choice" id="offer">
+          <legend>Was möchtet ihr buchen?</legend>
+          <div class="offer-grid">
+            <label class="offer-card">
+              <input type="radio" name="offer" value="Grillplatz" checked>
+              <span class="offer-card-body">
+                <img src="https://www.erlebniswald-trappenkamp.de/fileadmin/Images/Startseite/190828_o_ForstSH_Grillpilz-EWT_2008_001_StefanPolte.jpg" alt="" loading="lazy">
+                <span class="offer-card-copy"><strong>Grillplatz</strong><small>Gemeinsam draußen genießen</small><span class="offer-card-action" aria-hidden="true"></span></span>
+              </span>
+            </label>
+            <label class="offer-card">
+              <input type="radio" name="offer" value="Gruppenangebot">
+              <span class="offer-card-body">
+                <img src="https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/7/d/csm_190128_b_ForstSH_EWT_Jugendwaldspiele_2010_-0079__StefanPolte_91f859f8dd.jpg" alt="" loading="lazy">
+                <span class="offer-card-copy"><strong>Gruppenangebot</strong><small>Zusammen den Wald erleben</small><span class="offer-card-action" aria-hidden="true"></span></span>
+              </span>
+            </label>
+            <label class="offer-card">
+              <input type="radio" name="offer" value="Führung">
+              <span class="offer-card-body">
+                <img src="https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/7/c/csm_181212_o_ForstSH_Spaziergang_2_2015_StefanPolte_26336b8f22.jpg" alt="" loading="lazy">
+                <span class="offer-card-copy"><strong>Führung</strong><small>Den Wald begleitet entdecken</small><span class="offer-card-action" aria-hidden="true"></span></span>
+              </span>
+            </label>
+            <label class="offer-card">
+              <input type="radio" name="offer" value="Kindergeburtstag">
+              <span class="offer-card-body">
+                <img src="https://www.erlebniswald-trappenkamp.de/fileadmin/Images/Angebote/Kindergeburtstag/190128_o_ForstSH_Kastanien-basteln_1_2015_StefanPolte.jpg" alt="" loading="lazy">
+                <span class="offer-card-copy"><strong>Kindergeburtstag</strong><small>Feiern und Abenteuer erleben</small><span class="offer-card-action" aria-hidden="true"></span></span>
+              </span>
+            </label>
+            <label class="offer-card">
+              <input type="radio" name="offer" value="Sonstiges Angebot">
+              <span class="offer-card-body">
+                <span class="offer-card-art" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>
+                  </svg>
+                </span>
+                <span class="offer-card-copy"><strong>Sonstiges Angebot</strong><small>Deinen eigenen Wunsch anfragen</small><span class="offer-card-action" aria-hidden="true"></span></span>
+              </span>
+            </label>
+          </div>
+          <p class="offer-photo-credit">Fotos: Stefan Polte / ErlebnisWald Trappenkamp</p>
+        </fieldset>
+        <div class="field guest-field">
+          <label for="guests">Personen</label>
+          <input id="guests" name="guests" type="number" min="1" max="100" value="12">
+        </div>
+
+        <div class="calendar-toolbar">
+          <h3 class="month-title" id="monthTitle" aria-live="polite"></h3>
+          <div class="month-controls">
+            <button class="month-button" id="previousMonth" type="button" aria-label="Vorheriger Monat">‹</button>
+            <button class="month-button" id="nextMonth" type="button" aria-label="Nächster Monat">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-grid" id="calendar" role="grid" aria-label="Terminkalender">
+          <div class="weekday" role="columnheader">Mo</div>
+          <div class="weekday" role="columnheader">Di</div>
+          <div class="weekday" role="columnheader">Mi</div>
+          <div class="weekday" role="columnheader">Do</div>
+          <div class="weekday" role="columnheader">Fr</div>
+          <div class="weekday" role="columnheader">Sa</div>
+          <div class="weekday" role="columnheader">So</div>
+        </div>
+
+        <div class="calendar-legend" aria-label="Bedeutung der Kalenderfarben">
+          <span class="legend-item"><span class="legend-dot available"></span>Wunschtermin kann angefragt werden</span>
+        </div>
+
+        <div class="selected-date" aria-live="polite">
+          <span class="selected-date-label">Euer Wunschtermin</span>
+          <span class="selected-date-value" id="selectedDate">Noch kein Tag ausgewählt</span>
+        </div>
+        <section class="food-section" id="facilityChoice" aria-labelledby="facilityChoiceHeading" hidden>
+          <h3 id="facilityChoiceHeading">Grillplatz auswählen</h3>
+          <p class="food-section-intro">
+            Wähle einen verfügbaren Grillplatz anhand der Fotos und Ausstattungsinfos.
+            <a href="https://www.erlebniswald-trappenkamp.de/grillen/" target="_blank" rel="noopener noreferrer">Fotos und aktuelle Angaben auf der offiziellen Seite ansehen</a>.
+          </p>
+          <div class="field">
+            <select id="facilityId" class="facility-select-state" tabindex="-1" aria-hidden="true" disabled>
+              <option value="">Wähle zuerst einen Termin</option>
+            </select>
+          </div>
+          <div class="facility-options" id="facilityOptions" role="radiogroup"
+            aria-label="Verfügbare Grillplätze mit Fotos und Ausstattungsinfos" aria-describedby="facilityAvailability"></div>
+          <div class="facility-options facility-information-list" id="facilityInformation" aria-label="Weitere Grillangebote"></div>
+          <p class="food-footnote" id="facilityAvailability" role="status" aria-live="polite">
+            Die Anzeige zählt nur im Buchungstool für Gäste freigegebene Grillplatz-Einheiten und berücksichtigt nur hier erfasste Anfragen und Sperrungen. Telefonische Reservierungen muss das Team zusätzlich eintragen. Eine Anfrage ist noch keine Bestätigung.
+          </p>
+        </section>
+        <section class="food-section" id="programChoice" aria-labelledby="programChoiceHeading" hidden>
+          <h3 id="programChoiceHeading">Programm auswählen</h3>
+          <p class="food-section-intro" id="programIntro"></p>
+          <div class="program-options" id="programOptions" role="radiogroup"
+            aria-label="Gewünschtes Programm"></div>
+          <label class="program-custom" id="programCustomLabel" hidden>
+            Dein Angebotswunsch
+            <input id="programCustom" maxlength="160" placeholder="Welches Angebot möchtest du anfragen?">
+          </label>
+          <p class="food-footnote">Die Bilder stammen von der ErlebnisWald-Website. Die Anfrage ist unverbindlich; das Team prüft Termin, Preis und Durchführung. Dieses Tool ist nicht mit der offiziellen Buchung verbunden.</p>
+        </section>
+        <section class="food-section" aria-labelledby="foodHeading">
+          <h3 id="foodHeading">Essen &amp; Getränke (optional)</h3>
+          <p class="food-section-intro">Für Grillplatz oder Kindergeburtstag kannst du einen Verpflegungswunsch angeben.</p>
+          <fieldset class="food-choice">
+            <legend>Wie möchtet ihr euch verpflegen?</legend>
+            <label>
+              <input type="radio" name="foodMode" value="bring" checked>
+              Wir bringen Essen und Getränke selbst mit
+            </label>
+            <label>
+              <input type="radio" name="foodMode" value="request">
+              Bitte Verpflegung unverbindlich anfragen
+            </label>
+          </fieldset>
+          <div class="food-request-options" id="foodRequestOptions" hidden>
+            <div class="menu-catalog" id="menuCatalog" aria-live="polite">
+              <p class="menu-empty">Freigegebene Angebote werden geladen …</p>
+            </div>
+            <p class="menu-price-summary" id="menuPriceSummary" hidden></p>
+            <label class="food-notes-label" for="foodNotes">Mengen oder weitere Wünsche</label>
+            <textarea class="food-notes" id="foodNotes" rows="2" placeholder="Zum Beispiel: ungefähr 10 Portionen"></textarea>
+          </div>
+          <p class="food-footnote">Angezeigte Preise wurden vom Team eingetragen und freigegeben. Preis und Verfügbarkeit werden vom Team mit der Anfrage bestätigt. Grillkohle und Grillutensilien bitte selbst mitbringen.</p>
+        </section>
+        <section class="food-section" aria-labelledby="accessibilityHeading">
+          <h3 id="accessibilityHeading">WC &amp; Barrierefreiheit</h3>
+          <p class="food-section-intro">Die Angaben zu rollstuhlgerechten Toiletten und barrierefreien Wegen müssen vorab vom ErlebnisWald bestätigt werden.</p>
+          <div class="food-checkboxes">
+            <label>
+              <input type="checkbox" name="accessibilityItems" value="Bitte rollstuhlgerechtes WC bestätigen">
+              Bitte bestätigt, ob ein rollstuhlgerechtes WC verfügbar ist
+            </label>
+            <label>
+              <input type="checkbox" name="accessibilityItems" value="Bitte barrierefreie Wege/Zugänge klären">
+              Bitte gebt Hinweise zu barrierefreien Wegen und Zugängen
+            </label>
+          </div>
+          <label class="food-notes-label" for="accessibilityNotes">Praktische Hinweise (optional)</label>
+          <textarea class="food-notes" id="accessibilityNotes" rows="2" placeholder="Was sollten wir für euren Besuch vorab klären?"></textarea>
+          <p class="food-footnote">Für die Planung reichen praktische Hinweise; eine Diagnose ist nicht nötig.</p>
+        </section>
+        <button class="request-button" id="requestButton" type="button" disabled>Weiter zur Anfrage</button>
+      </section>
+
+      <aside class="panel helper-panel" aria-labelledby="helper-heading">
+        <div class="helper-top">
+          <span class="helper-avatar">
+            <img
+              src="https://www.erlebniswald-trappenkamp.de/fileadmin/Images/Erlebniswelten/Frag_Trappi/07_ErlebnisWald_Trappenkamp_FragTrappi_01.png"
+              alt="Trappi, das Maskottchen des ErlebnisWalds Trappenkamp"
+              loading="lazy">
+          </span>
+          <div>
+            <p class="helper-name">Trappi hilft dir</p>
+            <p class="helper-status">Dein digitaler Wald-Begleiter</p>
+          </div>
+        </div>
+        <h2 id="helper-heading">Noch unsicher?</h2>
+        <p>Wähle einfach das Angebot aus, das am besten zu eurem Besuch passt. Bei besonderen Wünschen könnt ihr eine Nachricht zur Anfrage ergänzen.</p>
+        <ul class="helper-tips">
+          <li>Grillplätze für Familien und Gruppen</li>
+          <li>Führungen und gemeinsame Erlebnisse</li>
+          <li>Individuelle Wünsche im Anfragefeld schildern</li>
+        </ul>
+        <p class="helper-footnote">Trappi ist hier ein Gestaltungselement. Einen KI-Chat gibt es noch nicht.</p>
+      </aside>
+    </div>
+  </main>
+  </div>
+
+  <footer>
+    ErlebnisWald Trappenkamp · Lokaler Testbetrieb ·
+    <a id="footerFamilyPortal" href="/gast" style="color:inherit">Familienportal</a> ·
+    <a id="footerTeamPortal" href="/team" style="color:inherit">Mitarbeiterbereich</a>
+    <div class="developer-support">
+      Entwickelt von <a href="https://github.com/Focus1111">Nickysgames (GitHub: Focus1111)</a><br>
+      Content Creator · Kleingewerbe „Nickysgames-Robert Zielinski“ · Content Creation und Programmierung<br>
+      <a class="support-link" href="https://streamelements.com/nickysgames9999/tip" target="_blank" rel="noopener noreferrer" aria-label="Entwicklung über StreamElements unterstützen (öffnet neuen Tab)">Entwicklung unterstützen</a><br>
+      Freiwillige Unterstützung über StreamElements für die Entwicklung, nicht für den ErlebnisWald.
+    </div>
+  </footer>
+
+  <script id="previewServerCheck">
+    (() => {
+      function showStaticPreviewHelp() {
+        document.getElementById("previewServerNotice").hidden = false;
+        document.getElementById("footerFamilyPortal").href = "http://127.0.0.1:4177/gast";
+        document.getElementById("footerTeamPortal").href = "http://127.0.0.1:4177/team";
+      }
+
+      if (location.protocol === "file:") {
+        showStaticPreviewHelp();
+      } else if (location.protocol === "http:" &&
+          ["localhost", "127.0.0.1"].includes(location.hostname) && location.port === "5500") {
+        fetch("/api/status", { cache: "no-store" }).then(async (response) => {
+          if (response.status === 404 && (await response.text()).includes("Cannot GET /api/status")) {
+            showStaticPreviewHelp();
+          }
+        }).catch((error) => console.error("Die lokale Vorschau konnte nicht geprüft werden:", error));
+      }
+    })();
+  </script>
+
+  <dialog id="requestDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="dialogTitle">Anfrage vorbereiten</h2>
+          <p id="dialogSummary"></p>
+        </div>
+        <button class="close-button" id="closeDialog" type="button" aria-label="Fenster schließen">×</button>
+      </div>
+      <form id="requestForm">
+        <div class="dialog-fields">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Telefon (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <p class="demo-form-notice">Lokaler Test: Bitte nur Testdaten verwenden. Die Anfrage wird auf diesem Computer gespeichert; es wird keine E-Mail versendet.</p>
+        <button class="request-button" type="submit">Testanfrage speichern</button>
+        <div class="success-message" id="successMessage" role="status"></div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const familyBooking = location.pathname === "/familienbuchung";
+      if (familyBooking) {
+        fetch("/api/guest/session").then((response) => {
+          if (!response.ok) throw new Error("Familienkonto konnte nicht geladen werden.");
+          return response.json();
+        }).then((session) => {
+          if (!session.authenticated || session.childMode || session.mustChangePassword) {
+            throw new Error("Bitte melde dich im entsperrten Familienkonto an.");
+          }
+          document.getElementById("name").defaultValue = session.displayName;
+          document.getElementById("email").defaultValue = session.email;
+        }).catch((error) => {
+          const banner = document.querySelector(".family-booking-banner");
+          const message = document.createElement("p");
+          message.textContent = error.message;
+          message.setAttribute("role", "alert");
+          banner.appendChild(message);
+        });
+      }
+      const highlights = document.querySelector(".photo-highlights");
+      const highlightButtons = Array.from(document.querySelectorAll(".photo-controls button[aria-controls]"));
+      const photoToggle = document.getElementById("photoToggle");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let autoplayEnabled = !reducedMotion.matches;
+      let focusPaused = false;
+      let highlightIndex = 0;
+      let highlightTimer;
+
+      function showHighlight(index) {
+        highlightIndex = index;
+        highlightButtons.forEach((item, itemIndex) => {
+          const active = itemIndex === index;
+          item.setAttribute("aria-pressed", String(active));
+          document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
+        });
+      }
+
+      function scheduleHighlights() {
+        clearTimeout(highlightTimer);
+        if (!autoplayEnabled || document.hidden || highlights.matches(":hover") || focusPaused) return;
+        highlightTimer = setTimeout(() => {
+          showHighlight((highlightIndex + 1) % highlightButtons.length);
+          scheduleHighlights();
+        }, 7000);
+      }
+
+      function updatePhotoToggle() {
+        photoToggle.textContent = autoplayEnabled ? "Pause" : "Start";
+        photoToggle.setAttribute("aria-label", autoplayEnabled ?
+          "Automatischen Bildwechsel anhalten" : "Automatischen Bildwechsel starten");
+      }
+
+      highlightButtons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          showHighlight(index);
+          scheduleHighlights();
+        });
+      });
+      photoToggle.addEventListener("click", () => {
+        autoplayEnabled = !autoplayEnabled;
+        if (autoplayEnabled) focusPaused = false;
+        updatePhotoToggle();
+        scheduleHighlights();
+      });
+      highlights.addEventListener("mouseenter", scheduleHighlights);
+      highlights.addEventListener("mouseleave", scheduleHighlights);
+      highlights.addEventListener("focusin", () => {
+        focusPaused = true;
+        scheduleHighlights();
+      });
+      highlights.addEventListener("focusout", () => requestAnimationFrame(() => {
+        if (!highlights.contains(document.activeElement)) {
+          focusPaused = false;
+          scheduleHighlights();
+        }
+      }));
+      document.addEventListener("visibilitychange", scheduleHighlights);
+      reducedMotion.addEventListener("change", (event) => {
+        if (event.matches) {
+          autoplayEnabled = false;
+          updatePhotoToggle();
+          scheduleHighlights();
+        }
+      });
+      photoToggle.hidden = false;
+      updatePhotoToggle();
+      scheduleHighlights();
+
+      const calendar = document.getElementById("calendar");
+      const monthTitle = document.getElementById("monthTitle");
+      const previousMonth = document.getElementById("previousMonth");
+      const nextMonth = document.getElementById("nextMonth");
+      const selectedDateLabel = document.getElementById("selectedDate");
+      const requestButton = document.getElementById("requestButton");
+      const offerChoice = document.getElementById("offer");
+      const facilityChoice = document.getElementById("facilityChoice");
+      const facilitySelect = document.getElementById("facilityId");
+      const facilityOptions = document.getElementById("facilityOptions");
+      const facilityInformation = document.getElementById("facilityInformation");
+      const facilityAvailability = document.getElementById("facilityAvailability");
+      const programChoice = document.getElementById("programChoice");
+      const programIntro = document.getElementById("programIntro");
+      const programOptions = document.getElementById("programOptions");
+      const programCustomLabel = document.getElementById("programCustomLabel");
+      const programCustom = document.getElementById("programCustom");
+      const eventsList = document.getElementById("eventsList");
+      const eventsStatus = document.getElementById("eventsStatus");
+      const requestDialog = document.getElementById("requestDialog");
+      const dialogSummary = document.getElementById("dialogSummary");
+      const requestForm = document.getElementById("requestForm");
+      const successMessage = document.getElementById("successMessage");
+      const foodRequestOptions = document.getElementById("foodRequestOptions");
+      const menuCatalog = document.getElementById("menuCatalog");
+      const menuPriceSummary = document.getElementById("menuPriceSummary");
+      const foodModeInputs = document.querySelectorAll('input[name="foodMode"]');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const startMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      let visibleMonth = new Date(startMonth);
+      let chosenDate = null;
+      let pendingRequest = null;
+      let menuProducts = [];
+      let facilityAvailabilityRequest = 0;
+      const facilityPhotoSources = [
+        {
+          match: ["ringwall"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/7/f/csm_250419_Ringwall-Pavillon_203882bd69.jpg",
+          alt: "Ringwall-Pavillon mit überdachten Sitzplätzen"
+        },
+        {
+          match: ["kota"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/7/5/csm_131212_o_ForstSH_EWT_Grillplaetze_Kota_JuliaGabler_IMG_2710_6a134cc1c0.jpeg",
+          alt: "Finnische Grill-Kota im ErlebnisWald"
+        },
+        {
+          match: ["grillhaus"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/7/c/csm_180720_i_o_ForstSH_EWT_Grillplaetze_JuliaGabler_IMG_2697_6b6f86424d.jpg",
+          alt: "Grillhaus mit überdachter Terrasse"
+        },
+        {
+          match: ["joda"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/4/4/csm_180720_i_IMG_20180720_103730_hdr_73cb9fef18.jpg",
+          alt: "Joda-Pavillon mit Grillplätzen"
+        },
+        {
+          match: ["köhler", "koehler"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/9/f/csm_210806_IMG_1026_6e62242c88.jpg",
+          alt: "Köhlerhütte mit Sitzplätzen und Grill"
+        },
+        {
+          match: ["grillpilz"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/2/4/csm_180720_io_ForstSH_Grillpilz_ohne_Menschen_Oktober_2010_019_StefanMense_2fb6db0c6c.jpg",
+          alt: "Überdachter Grillpilz"
+        },
+        {
+          match: ["grillgarten"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/8/8/csm_180720_i_IMG_20180720_104150_hdr_ee67af1c7d.jpg",
+          alt: "Grillgarten mit Tisch-Bank-Kombinationen"
+        },
+        {
+          match: ["grilltonne"],
+          src: "https://www.erlebniswald-trappenkamp.de/fileadmin/_processed_/6/1/csm_250424_Grilltonne_06d20ee37c.jpg",
+          alt: "Grilltonne im ErlebnisWald"
+        }
+      ];
+
+      const offerPrograms = {
+        "Gruppenangebot": {
+          intro: "Beispiele für Gruppen, Schulen und Kindergärten. Waldpädagogische Angebote sollen laut ErlebnisWald mindestens zwei Wochen vorher angefragt werden. Die Aufsicht liegt bei den Begleitpersonen; wettergerechte Kleidung wird empfohlen. Bitte aktuelle Bedingungen bestätigen lassen.",
+          url: "https://www.erlebniswald-trappenkamp.de/waldpaedagogik/",
+          items: [
+            ["Familienfest im Wald", "Ein gemeinsamer Tag mit Waldspaziergang, Kutschfahrt, Falknerei und Verpflegung. Leistungen und Preis werden individuell abgestimmt.", "/fileadmin/_processed_/e/a/csm_201020_ForstSH_Erlebniswald_HOchzeit_2b113677ac.jpg", ["Ab 20 Personen", "Preis abhängig von den Leistungen"]],
+            ["Teamentwicklung", "Gruppen lösen Aufgaben zu Orientierung, Kommunikation und Kreativität. Das Beispielprogramm umfasst eine Mittagspause und einen Besuch der Falknerei; ein Barbecue ist optional.", "/fileadmin/_processed_/6/b/csm_190115_o_ForstSH_EWT_HAT06052012_Pano_2_15_35_k_RalfSeiler_von-Nord-nach-Sued_87adbdd71b.jpg", ["Ablauf und Konditionen bitte bestätigen lassen"]],
+            ["Waldentdeckungsreise (K1)", "Beim Suchen, Sammeln und Bewegen entdecken Kinder Tiere, Pflanzen und Pilze im Wechsel der Jahreszeiten.", "/fileadmin/_processed_/5/2/csm__i_die_Welt_der_Pilze_820x542_336b60b02e.jpg", ["Kindergarten", "Ganzjährig"]],
+            ["Kleine Naturwerkstatt (K3)", "Geschichten regen die Fantasie an; anschließend entstehen draußen Bilder oder Figuren aus Waldmaterialien.", "/fileadmin/_processed_/5/1/csm_181212_P1010613_JuliaGotthold_26a567d5c6.jpg", ["Kindergarten", "Ganzjährig"]],
+            ["Wald für Einsteiger:innen (S1)", "Eine Einführung in die Vielfalt des Waldes: Die Gruppe lernt Tiere, Pflanzen und ihre Zusammenhänge kennen.", "/fileadmin/_processed_/0/1/csm_200609_o_ForstSH_Kinder-Holunderbl%C3%BCte_2020_001_Stefan-Polte_21a030d291.jpg", ["Ab Klasse 1", "Ganzjährig"]],
+            ["Kleine Waldolympiade (S8)", "Kleingruppen entwickeln und absolvieren gemeinsam Stationen eines Waldparcours.", "/fileadmin/_processed_/7/d/csm_190128_b_ForstSH_EWT_Jugendwaldspiele_2010_-0079__StefanPolte_91f859f8dd.jpg", ["Klasse 1 bis 6", "Mindestens 2 Begleitpersonen erforderlich"]],
+            ["Klimaheld Baum (P1)", "Im Waldcamp geht es um CO₂, seine natürliche Wirkung und die Folgen seiner Zunahme für Klima und Umwelt.", "/fileadmin/_processed_/b/b/csm_190128_b_ForstSH_Fichtenforst_2018_001_Stefan-Polte_U_a023108e20.jpg", ["Ab Klasse 4", "Ort: Waldcamp"]],
+            ["Eine Nacht im Waldcamp (P4)", "Die Gruppe verbringt einen Abend am Lagerfeuer und übernachtet in einer Jurte. Auch als Fledermauscamp buchbar.", "/fileadmin/_processed_/d/3/csm_250520_EWT_Waldcamp_f9ba9299d7.jpg", ["Klasse 3 bis 6", "Mai bis September", "16 bis 10 Uhr", "Ab 18 Personen", "40 € pro Kind bis 15 Jahre", "45 € pro Person ab 16 Jahren"]]
+          ]
+        },
+        "Führung": {
+          intro: "Wähle ein Waldprogramm oder frage eine individuelle Führung an. Das Team klärt, ob sie am Wunschtermin möglich ist.",
+          url: "https://www.erlebniswald-trappenkamp.de/waldpaedagogik/",
+          items: [
+            ["Individuelle Waldführung", "Wunsch nach einer begleiteten Walderkundung; Thema, Zielgruppe, Dauer und Preis bitte mit dem Team abstimmen.", "/fileadmin/_processed_/7/c/csm_181212_o_ForstSH_Spaziergang_2_2015_StefanPolte_26336b8f22.jpg", ["Individuelle Anfrage"]],
+            ["Wald für Einsteiger:innen (S1)", "Eine Einführung in die Vielfalt des Waldes: Die Gruppe lernt Tiere, Pflanzen und ihre Zusammenhänge kennen.", "/fileadmin/_processed_/0/1/csm_200609_o_ForstSH_Kinder-Holunderbl%C3%BCte_2020_001_Stefan-Polte_21a030d291.jpg", ["Ab Klasse 1", "Ganzjährig"]],
+            ["Lebensraum Waldteich (S5)", "Mit Kescher, Lupe und Bestimmungsbogen untersucht die Gruppe die Lebewesen und Beziehungen im Teich.", "/fileadmin/_processed_/4/d/csm_171005_i_o_ForstSH_Erdkroete_Hand_001_StefanPolte_12c24360e4.jpg", ["Klasse 3 bis 6", "April bis Oktober"]]
+          ]
+        },
+        "Kindergeburtstag": {
+          intro: "Laut ErlebnisWald dauern die Kindergeburtstage etwa 90 Minuten und kosten 70 € zuzüglich Eintritt für bis zu 10 Kinder und 2 Erwachsene; weitere Kinder auf Anfrage. Eine erwachsene Begleitperson muss die Aufsicht übernehmen. Außer der Holzwerkstatt finden die Programme draußen statt. Angaben und Verfügbarkeit bitte bestätigen lassen.",
+          url: "https://www.erlebniswald-trappenkamp.de/kindergeburtstage/",
+          commonFacts: ["Dauer: ca. 90 Minuten", "Grundpreis: 70 € plus Eintritt", "Bis 10 Kinder und 2 Erwachsene"],
+          items: [
+            ["Waldzauberer und Hexenfest", "Bei einem fantasievollen Waldspaziergang wird gespielt und gesucht. Aus Naturmaterialien gestaltet jedes Kind ein eigenes Hexentier.", "/fileadmin/_processed_/1/1/csm_230505_AdobeStock_383060734_c8d645a6f1.jpeg", ["5 bis 8 Jahre", "Ganzjährig"]],
+            ["Waldbasteln", "Eine Waldgeschichte liefert Ideen für eigene Bilder, Figuren oder Mobiles aus gesammelten und bereitgestellten Materialien.", "/fileadmin/_processed_/e/b/csm_220117_o_ForstSH_Familie_EWT_Wald_entdecken_21_011_Stefan_Polte_e8d25b44a9.jpg", ["5 bis 10 Jahre", "Ganzjährig"]],
+            ["Schmetterlingsfest", "Bewegungsspiele und eine Geschichte begleiten den Weg von der Raupe zum Schmetterling. Zum Abschluss wird gebastelt.", "/fileadmin/_processed_/1/d/csm__i_o_EWT-Schmetterlingsgarten_2012_001_StephanMense_820x542_fe38662634.jpg", ["5 bis 8 Jahre", "Mai bis September"]],
+            ["Wald-Kräuterwerkstatt", "Kinder lernen verschiedene Kräuter kennen und stellen Kräutersalz und ein Stück Seife her.", "/fileadmin/Images/Angebote/Kindergeburtstag/_i_ForstSH_Hexenkraut_08.22_001_Stefan_Polte.png", ["8 bis 12 Jahre", "Mai bis September", "5 € Aufpreis pro Kind", "Maximal 10 Kinder"]],
+            ["Die kleine Holzwerkstatt", "In der Werkstatt entstehen je nach Alter und Geschick kleine Spielsachen aus Holz, etwa eine Schatzkiste.", "/fileadmin/_processed_/b/4/csm_230505_iStock-1064343768_736678db4b.jpg", ["8 bis 12 Jahre", "Ganzjährig", "5 € Aufpreis pro Kind", "Maximal 10 Kinder"]],
+            ["Der kleinste Wald der Welt", "In einem kleinen Karton gestalten die Kinder mit Naturmaterialien eine Waldlandschaft für ein hölzernes Tier.", "/fileadmin/_processed_/0/e/csm_190128_o_ForstSH_Waldpaedagogik-EWT_2011_096_StefanPolte_8612226b24.jpg", ["8 bis 12 Jahre", "Ganzjährig", "5 € Aufpreis pro Kind"]],
+            ["Naturvölker Nordamerikas", "Ein spielerisches Programm rund um das Leben indigener Völker Nordamerikas, unter anderem mit Pfeil und Bogen.", "/fileadmin/_processed_/1/f/csm_191206_o_ForstSH_Schlacht-Suentana_2015_Nadine-Neuburg-_16__53475a363f.jpg", ["5 bis 10 Jahre", "Ganzjährig"]],
+            ["Wald-Entdeckung", "Bei Spielen erkunden die Kinder den Wald mit seinen Tieren, Pflanzen, Gerüchen und Geräuschen. Fernglas oder Kamera können mitgebracht werden.", "/fileadmin/_processed_/7/c/csm_181212_o_ForstSH_Spaziergang_2_2015_StefanPolte_26336b8f22.jpg", ["5 bis 12 Jahre", "Ganzjährig"]],
+            ["Ronjas Räuberwald", "Als Räubergruppe erkunden die Kinder besondere Waldwege und legen unterwegs eine Rast ein. Messer und Seil gehören laut Veranstalter zum Abenteuer.", "/fileadmin/_processed_/1/5/csm_170824_i_o_ForstSH_Naturwald_Buchholz_Nasse010_2a2b5d432b.jpeg", ["8 bis 12 Jahre", "Ganzjährig"]],
+            ["Wald-Schatzsuche", "Bei einer gemeinsamen Rallye warten Rätsel und Geschicklichkeitsaufgaben auf die Gruppe.", "/fileadmin/_processed_/e/5/csm_180202_i_o_ForstSH_Keimlinge_Jens-Birger_Bosse__3__68d61b310b.jpeg", ["8 bis 10 Jahre", "Ganzjährig"]],
+            ["Im Wald von Robin Hood", "Ein bewegungsreiches Abenteuer im Wald rund um die Zeit von Robin Hood.", "/fileadmin/Images/Angebote/Kindergeburtstag/_i_ForstSH_Wanderung_Hahnheide_Naturwald_2017_042_Stefan_Polte.png", ["8 bis 10 Jahre", "Ganzjährig"]],
+            ["Walddetektive", "Bei einer Rallye sammelt die Gruppe Hinweise und versucht gemeinsam, einen Fall zu lösen.", "/fileadmin/_processed_/5/c/csm_171005_i_o_ForstSH_Dialog_Waldpaedagogik_EWT_2017_071_Stefan_Polte_37bddfde69.jpg", ["10 bis 12 Jahre", "Ganzjährig"]]
+          ]
+        }
+      };
+
+      function selectedOffer() {
+        return offerChoice.querySelector('input[name="offer"]:checked').value;
+      }
+
+      function updateRequestButton() {
+        const offer = selectedOffer();
+        requestButton.disabled = !chosenDate ||
+          (offer === "Grillplatz" && !facilitySelect.value) ||
+          (Boolean(offerPrograms[offer]) && !programOptions.querySelector('input:checked')) ||
+          (offer === "Sonstiges Angebot" && !programCustom.value.trim());
+      }
+
+      function renderOfferPrograms() {
+        const category = selectedOffer();
+        const catalog = offerPrograms[category];
+        programChoice.hidden = category === "Grillplatz";
+        programCustomLabel.hidden = category !== "Sonstiges Angebot";
+        programCustom.value = "";
+        programOptions.replaceChildren();
+        programIntro.replaceChildren();
+        if (catalog) {
+          programIntro.append(document.createTextNode(`${catalog.intro} `));
+          const link = document.createElement("a");
+          link.href = catalog.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Zur offiziellen Angebotsübersicht";
+          programIntro.appendChild(link);
+          if (category === "Gruppenangebot") {
+            const groupLink = document.createElement("a");
+            groupLink.href = "https://www.erlebniswald-trappenkamp.de/angebote/";
+            groupLink.target = "_blank";
+            groupLink.rel = "noopener noreferrer";
+            groupLink.textContent = "Weitere Gruppenangebote";
+            programIntro.append(document.createTextNode(" · "), groupLink);
+          }
+          for (const [title, description, photoPath, facts = []] of catalog.items) {
+            const card = document.createElement("label");
+            card.className = "facility-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "programOption";
+            radio.value = title;
+            radio.setAttribute("aria-label", title);
+            radio.addEventListener("change", () => {
+              programOptions.querySelectorAll(".facility-option").forEach((item) => {
+                const selected = item.querySelector("input").checked;
+                item.classList.toggle("selected", selected);
+                item.querySelector(".facility-option-status").textContent = selected
+                  ? "Ausgewählt – unverbindliche Anfrage"
+                  : "Programm auswählen";
+              });
+              updateRequestButton();
+            });
+            const image = document.createElement("img");
+            image.src = `https://www.erlebniswald-trappenkamp.de${photoPath}`;
+            image.alt = "";
+            image.loading = "lazy";
+            image.addEventListener("error", () => {
+              const placeholder = document.createElement("span");
+              placeholder.className = "facility-photo-placeholder";
+              placeholder.textContent = "Das Foto ist momentan nicht verfügbar.";
+              image.replaceWith(placeholder);
+            }, { once: true });
+            const copy = document.createElement("span");
+            copy.className = "facility-option-copy";
+            const name = document.createElement("strong");
+            name.textContent = title;
+            const details = document.createElement("span");
+            details.className = "facility-option-description";
+            details.textContent = description;
+            const meta = document.createElement("span");
+            meta.className = "facility-option-meta";
+            for (const fact of [...facts, ...(catalog.commonFacts || [])]) {
+              const badge = document.createElement("small");
+              badge.textContent = fact;
+              meta.appendChild(badge);
+            }
+            const status = document.createElement("span");
+            status.className = "facility-option-status";
+            status.textContent = "Programm auswählen";
+            const source = document.createElement("small");
+            source.className = "facility-option-source";
+            source.textContent = "Foto: ErlebnisWald Trappenkamp";
+            copy.append(name, details, meta, status, source);
+            card.append(radio, image, copy);
+            programOptions.appendChild(card);
+          }
+        } else if (category === "Sonstiges Angebot") {
+          programIntro.textContent =
+            "Beschreibe kurz deinen Wunsch. Das Team prüft, ob und wie er umgesetzt werden kann.";
+        }
+        updateRequestButton();
+      }
+
+      function getFacilityPhoto(facility) {
+        const searchText = `${facility.groupName || ""} ${facility.name}`.toLocaleLowerCase("de-DE");
+        return facilityPhotoSources.find((photo) =>
+          photo.match.some((term) => searchText.includes(term))
+        ) || null;
+      }
+
+      function appendFacilityPhoto(card, facility) {
+        const photo = getFacilityPhoto(facility);
+        if (!photo) {
+          const placeholder = document.createElement("div");
+          placeholder.className = "facility-photo-placeholder";
+          placeholder.textContent = "Für diesen Platz ist noch kein Foto hinterlegt.";
+          card.appendChild(placeholder);
+          return photo;
+        }
+
+        const image = document.createElement("img");
+        image.src = photo.src;
+        image.alt = photo.alt;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => {
+          image.replaceWith(Object.assign(document.createElement("div"), {
+            className: "facility-photo-placeholder",
+            textContent: "Das Foto ist momentan nicht verfügbar."
+          }));
+        }, { once: true });
+        card.appendChild(image);
+        return photo;
+      }
+
+      function renderFacilityOption(facility, capacitySufficient, selected, hasDate) {
+        const unavailable = !facility.available || !capacitySufficient;
+        const card = document.createElement("label");
+        card.className = `facility-option${selected ? " selected" : ""}${unavailable ? " unavailable" : ""}${hasDate ? "" : " needs-date"}`;
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "facilityOption";
+        radio.value = String(facility.id);
+        radio.checked = selected;
+        radio.disabled = !hasDate || unavailable;
+        radio.setAttribute("aria-label", facility.name);
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          facilitySelect.value = radio.value;
+          facilityOptions.querySelectorAll(".facility-option").forEach((optionCard) => {
+            const optionRadio = optionCard.querySelector('input[type="radio"]');
+            optionCard.classList.toggle("selected", optionRadio.checked);
+            if (!optionRadio.disabled) {
+              optionCard.querySelector(".facility-selection").textContent = optionRadio.checked
+                ? "Ausgewählt – euer Grillplatz"
+                : "Nicht ausgewählt – Grillplatz wählen";
+            }
+          });
+          facilitySelect.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        card.appendChild(radio);
+
+        const photo = appendFacilityPhoto(card, facility);
+
+        const copy = document.createElement("span");
+        copy.className = "facility-option-copy";
+        const name = document.createElement("strong");
+        name.textContent = facility.groupName && facility.groupName !== facility.name
+          ? `${facility.groupName} · ${facility.name}`
+          : facility.name;
+        const description = document.createElement("span");
+        description.className = "facility-option-description";
+        description.textContent = facility.publicDetails ||
+          "Weitere Ausstattungsdetails sind noch nicht hinterlegt.";
+        const meta = document.createElement("span");
+        meta.className = "facility-option-meta";
+        const capacity = document.createElement("small");
+        capacity.textContent = facility.capacity
+          ? `Bis ca. ${facility.capacity} Personen`
+          : "Kapazität bitte beim Team erfragen";
+        meta.appendChild(capacity);
+        const price = document.createElement("small");
+        if (facility.priceCents === null || facility.priceCents === undefined) {
+          price.textContent = "Preis bitte beim Team erfragen";
+        } else {
+          const priceText = formatPrice(facility.priceCents);
+          price.textContent = facility.pricePeriod
+            ? `${priceText} ${facility.pricePeriod}`
+            : priceText;
+        }
+        meta.appendChild(price);
+
+        const amenities = document.createElement("span");
+        amenities.className = "facility-option-amenities";
+        for (const amenity of facility.amenities || []) {
+          const item = document.createElement("span");
+          item.textContent = amenity;
+          amenities.appendChild(item);
+        }
+
+        const availability = document.createElement("span");
+        availability.className = "facility-option-status";
+        availability.textContent = !hasDate
+          ? "Wunschtermin wählen, um die Verfügbarkeit zu prüfen"
+          : !facility.available
+          ? "An diesem Tag belegt"
+          : !capacitySufficient
+            ? "Für die angegebene Gruppengröße nicht ausreichend"
+            : "Für diesen Tag verfügbar";
+        const selection = document.createElement("span");
+        selection.className = "facility-selection";
+        selection.setAttribute("aria-hidden", "true");
+        selection.textContent = !hasDate
+          ? "Zuerst Termin auswählen"
+          : unavailable
+            ? "Nicht auswählbar"
+            : selected
+              ? "Ausgewählt – euer Grillplatz"
+              : "Nicht ausgewählt – Grillplatz wählen";
+        const rules = document.createElement("span");
+        rules.className = "facility-option-description";
+        rules.textContent = facility.publicRules || "";
+        rules.hidden = !facility.publicRules;
+        const source = document.createElement("small");
+        source.className = "facility-option-source";
+        source.textContent = photo
+          ? "Foto: ErlebnisWald Trappenkamp"
+          : "Foto folgt";
+        copy.append(name, description, meta);
+        if (amenities.childElementCount) copy.appendChild(amenities);
+        copy.append(availability, selection, rules, source);
+        card.appendChild(copy);
+        return card;
+      }
+
+      function renderGrilltonneInformation() {
+        const facility = { name: "Grilltonne" };
+        const card = document.createElement("article");
+        card.className = "facility-option facility-information";
+        appendFacilityPhoto(card, facility);
+
+        const copy = document.createElement("span");
+        copy.className = "facility-option-copy";
+        const name = document.createElement("strong");
+        name.textContent = "Grilltonne";
+        const description = document.createElement("span");
+        description.className = "facility-option-description";
+        description.textContent =
+          "Für spontane Picknicks im Freien. Insgesamt 17 Grilltonnen, jeweils für etwa 10 Personen; Tische sind nicht vorhanden.";
+        const meta = document.createElement("span");
+        meta.className = "facility-option-meta";
+        const price = document.createElement("small");
+        price.textContent = "15 € laut offizieller Website";
+        meta.appendChild(price);
+        const status = document.createElement("span");
+        status.className = "facility-option-status";
+        status.textContent = "Keine Vorabreservierung möglich – nicht online auswählbar.";
+        const source = document.createElement("small");
+        source.className = "facility-option-source";
+        source.textContent = "Angaben und Foto: ErlebnisWald Trappenkamp";
+        copy.append(name, description, meta, status, source);
+        card.appendChild(copy);
+        return card;
+      }
+
+      async function loadFacilityAvailability() {
+        const requestId = ++facilityAvailabilityRequest;
+        const previousValue = facilitySelect.value;
+        const isGrillplatz = selectedOffer() === "Grillplatz";
+        const hasDate = Boolean(chosenDate);
+        facilityChoice.hidden = !isGrillplatz;
+        facilityInformation.hidden = !isGrillplatz;
+        facilitySelect.replaceChildren();
+        facilityOptions.replaceChildren();
+        facilitySelect.disabled = true;
+        if (!isGrillplatz) {
+          facilityInformation.replaceChildren();
+          updateRequestButton();
+          return;
+        }
+        facilityInformation.replaceChildren(renderGrilltonneInformation());
+
+        facilitySelect.append(new Option("Verfügbarkeit wird geprüft …", ""));
+        facilityAvailability.textContent = "Verfügbarkeit wird geprüft …";
+        try {
+          const facilitiesUrl = hasDate
+            ? `/api/facilities?date=${encodeURIComponent(dateValue(chosenDate))}`
+            : "/api/facilities";
+          const response = await fetch(facilitiesUrl);
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Die Verfügbarkeit konnte nicht geladen werden.");
+          if (requestId !== facilityAvailabilityRequest) return;
+          facilitySelect.replaceChildren(new Option("Bitte verfügbaren Grillplatz wählen", ""));
+          let freeCount = 0;
+          let suitableCount = 0;
+          const guestCount = Number(document.getElementById("guests").value);
+          for (const facility of result.facilities) {
+            const capacitySufficient = !facility.capacity || guestCount <= facility.capacity;
+            const option = new Option(
+              `${facility.groupName && facility.groupName !== facility.name
+                ? `${facility.groupName} · ${facility.name}`
+                : facility.name}` +
+                `${facility.capacity ? ` · bis ca. ${facility.capacity} Personen` : ""}` +
+                (!facility.available ? " · belegt" : capacitySufficient ? "" : " · zu klein für die Gruppe"),
+              String(facility.id)
+            );
+            option.dataset.facilityName = facility.name;
+            option.disabled = !hasDate || !facility.available || !capacitySufficient;
+            facilitySelect.appendChild(option);
+            const selected = hasDate && String(facility.id) === previousValue && !option.disabled;
+            facilityOptions.appendChild(
+              renderFacilityOption(facility, capacitySufficient, selected, hasDate)
+            );
+            if (selected) facilitySelect.value = String(facility.id);
+            if (facility.available) freeCount += 1;
+            if (facility.available && capacitySufficient) suitableCount += 1;
+          }
+          facilitySelect.disabled = !hasDate || suitableCount === 0;
+          if (!hasDate) {
+            facilityAvailability.textContent =
+              "Wähle zuerst einen Wunschtermin, um die Verfügbarkeit zu prüfen. Die Fotos und Ausstattungsinfos kannst du schon vorher ansehen.";
+            updateRequestButton();
+            return;
+          }
+          const freeSummary = result.facilities.length
+            ? `${freeCount} von ${result.facilities.length} für Gäste freigegebenen Grillplätzen sind an diesem Tag noch frei.`
+            : "Für diesen Termin sind keine Grillplätze im Tool für Gäste freigegeben.";
+          const capacitySummary = freeCount > 0 && suitableCount === 0
+            ? " Keiner der freien Plätze passt zur angegebenen Gruppengröße."
+            : suitableCount > 0 && suitableCount < freeCount
+              ? ` ${suitableCount} davon passen zur angegebenen Gruppengröße.`
+              : "";
+          const confirmationSummary = suitableCount > 0
+            ? " Die Anfrage wird erst nach Prüfung durch das Team bestätigt."
+            : "";
+          facilityAvailability.textContent =
+            `${freeSummary}${capacitySummary}${confirmationSummary}`;
+        } catch (error) {
+          if (requestId !== facilityAvailabilityRequest) return;
+          facilityOptions.replaceChildren();
+          facilitySelect.replaceChildren(new Option("Verfügbarkeit nicht erreichbar", ""));
+          facilityAvailability.textContent = error.message;
+        }
+        updateRequestButton();
+      }
+
+      function updateFoodRequestOptions() {
+        const requestFood = document.querySelector('input[name="foodMode"]:checked').value === "request";
+        foodRequestOptions.hidden = !requestFood;
+        foodRequestOptions.querySelectorAll("input, select, textarea").forEach(function (field) {
+          field.disabled = !requestFood;
+        });
+      }
+
+      function formatDate(date, options) {
+        return new Intl.DateTimeFormat("de-DE", options).format(date);
+      }
+
+      function formatPrice(priceCents) {
+        return new Intl.NumberFormat("de-DE", {
+          style: "currency",
+          currency: "EUR"
+        }).format(priceCents / 100);
+      }
+
+      function getMenuVariant(itemId, variantId) {
+        const product = menuProducts.find(function (item) { return item.id === itemId; });
+        return product && product.variants.find(function (variant) { return variant.id === variantId; });
+      }
+
+      function selectedMenuProducts() {
+        return Array.from(menuCatalog.querySelectorAll(".menu-item"))
+          .map(function (row) {
+            const quantity = Number(row.querySelector(".menu-item-quantity").value);
+            const variantId = row.querySelector(".menu-item-variant").value;
+            if (!Number.isInteger(quantity) || quantity < 1) return null;
+            return {
+              id: Number(row.dataset.menuItemId),
+              variantId: variantId,
+              quantity: quantity
+            };
+          })
+          .filter(Boolean);
+      }
+
+      function calculateMenuTotals() {
+        const selections = selectedMenuProducts();
+        let itemTotal = 0;
+        let depositTotal = 0;
+        for (const selection of selections) {
+          const variant = getMenuVariant(selection.id, selection.variantId);
+          if (!variant) continue;
+          const discountPercent = variant.discount_min_quantity > 0 &&
+            selection.quantity >= variant.discount_min_quantity
+            ? variant.discount_percent
+            : 0;
+          itemTotal += Math.round(
+            variant.price_cents * selection.quantity * (100 - discountPercent) / 100
+          );
+          depositTotal += variant.deposit_cents * selection.quantity;
+        }
+        return { selections: selections, itemTotal: itemTotal, depositTotal: depositTotal };
+      }
+
+      function updateMenuTotals() {
+        const totals = calculateMenuTotals();
+        menuPriceSummary.hidden = totals.selections.length === 0;
+        if (totals.selections.length > 0) {
+          menuPriceSummary.textContent =
+            `Artikel: ${formatPrice(totals.itemTotal)} · Pfand: ${formatPrice(totals.depositTotal)} · ` +
+            `unverbindlich gesamt: ${formatPrice(totals.itemTotal + totals.depositTotal)}. ` +
+            "Das Team bestätigt Preis und Verfügbarkeit.";
+        }
+      }
+
+      function renderMenu(items) {
+        menuProducts = items;
+        menuCatalog.replaceChildren();
+        menuPriceSummary.hidden = true;
+        if (items.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "menu-empty";
+          empty.textContent = "Das Team hat noch keine Angebote mit freigegebenen Preisen eingetragen. Du kannst deinen Wunsch unten im Textfeld beschreiben.";
+          menuCatalog.appendChild(empty);
+          return;
+        }
+
+        const categories = new Map();
+        for (const item of items) {
+          if (!categories.has(item.category)) categories.set(item.category, new Map());
+          const subcategory = item.subcategory || "Noch nicht einsortiert";
+          const subcategories = categories.get(item.category);
+          if (!subcategories.has(subcategory)) subcategories.set(subcategory, []);
+          subcategories.get(subcategory).push(item);
+        }
+
+        for (const [category, subcategories] of categories) {
+          const categoryGroup = document.createElement("section");
+          categoryGroup.className = "menu-category-group";
+          const categoryHeading = document.createElement("h4");
+          categoryHeading.textContent = category;
+          categoryGroup.appendChild(categoryHeading);
+          for (const [subcategory, categoryItems] of subcategories) {
+            const subcategoryGroup = document.createElement("section");
+            subcategoryGroup.className = "menu-subcategory-group";
+            const subcategoryHeading = document.createElement("h5");
+            subcategoryHeading.textContent = subcategory;
+            subcategoryGroup.appendChild(subcategoryHeading);
+            for (const item of categoryItems) {
+              const row = document.createElement("div");
+              row.className = "menu-item";
+              const description = document.createElement("div");
+              if (item.image_url) {
+                const image = document.createElement("img");
+                image.className = "menu-product-image";
+                image.src = item.image_url;
+                image.alt = "Produktbild: " + item.name;
+                image.loading = "lazy";
+                description.appendChild(image);
+              }
+              const name = document.createElement("span");
+              name.className = "menu-item-name";
+              name.textContent = item.name;
+              description.appendChild(name);
+              const meta = document.createElement("span");
+              meta.className = "menu-item-meta";
+              meta.textContent = item.size || "";
+              description.appendChild(meta);
+              const facts = document.createElement("div");
+              facts.className = "menu-product-facts";
+              for (const [label, value] of [
+                ["Zutaten", item.ingredients],
+                ["Allergene / Warnhinweise", item.allergens],
+                ["Zusatzstoffe", item.additives],
+                ["Nährwerte", item.nutrition]
+              ]) {
+                if (!value) continue;
+                const fact = document.createElement("p");
+                const factLabel = document.createElement("strong");
+                factLabel.textContent = label + ": ";
+                fact.append(factLabel, document.createTextNode(value));
+                facts.appendChild(fact);
+              }
+              if (item.supplier_url) {
+                const source = document.createElement("a");
+                source.href = item.supplier_url;
+                source.target = "_blank";
+                source.rel = "noopener noreferrer";
+                source.textContent = "Produktquelle beim Hofladen";
+                const attribution = document.createElement("p");
+                attribution.appendChild(source);
+                facts.appendChild(attribution);
+              }
+              if (facts.childElementCount) description.appendChild(facts);
+              const controls = document.createElement("div");
+              controls.className = "menu-item-controls";
+              const variantLabel = document.createElement("label");
+              variantLabel.textContent = "Verkaufsformat";
+              variantLabel.htmlFor = "menu-variant-" + item.id;
+              const variantSelect = document.createElement("select");
+              variantSelect.className = "menu-item-variant";
+              variantSelect.id = variantLabel.htmlFor;
+              for (const variant of item.variants) {
+                const option = document.createElement("option");
+                option.value = variant.id;
+                const packageDescription = variant.package_units > 1
+                  ? ` · ${variant.package_units} × ${item.size || "Einheiten"}`
+                  : "";
+                const depositDescription = variant.deposit_cents > 0
+                  ? ` · + Pfand ${formatPrice(variant.deposit_cents)}`
+                  : "";
+                const discountDescription = variant.discount_min_quantity > 0
+                  ? ` · ab ${variant.discount_min_quantity}: ${variant.discount_percent}% Rabatt`
+                  : "";
+                option.textContent =
+                  `${variant.label}${packageDescription} · ${formatPrice(variant.price_cents)}` +
+                  `${depositDescription}${discountDescription}`;
+                variantSelect.appendChild(option);
+              }
+              const quantityLabel = document.createElement("label");
+              quantityLabel.textContent = "Menge";
+              quantityLabel.htmlFor = "menu-quantity-" + item.id;
+              const quantity = document.createElement("input");
+              quantity.type = "number";
+              quantity.className = "menu-item-quantity";
+              quantity.min = "0";
+              quantity.max = "100";
+              quantity.value = "0";
+              quantity.id = quantityLabel.htmlFor;
+              quantity.setAttribute("aria-label", item.name + ", Menge");
+              variantSelect.addEventListener("change", updateMenuTotals);
+              quantity.addEventListener("input", updateMenuTotals);
+              controls.append(variantLabel, variantSelect, quantityLabel, quantity);
+              row.dataset.menuItemId = String(item.id);
+              row.append(description, controls);
+              subcategoryGroup.appendChild(row);
+            }
+            categoryGroup.appendChild(subcategoryGroup);
+          }
+          menuCatalog.appendChild(categoryGroup);
+        }
+      }
+
+      function dateValue(date) {
+        return [
+          date.getFullYear(),
+          String(date.getMonth() + 1).padStart(2, "0"),
+          String(date.getDate()).padStart(2, "0")
+        ].join("-");
+      }
+
+      function renderCalendar() {
+        calendar.querySelectorAll(".day, .empty-day").forEach(function (cell) {
+          cell.remove();
+        });
+
+        monthTitle.textContent = formatDate(visibleMonth, { month: "long", year: "numeric" });
+        previousMonth.disabled =
+          visibleMonth.getFullYear() === startMonth.getFullYear() &&
+          visibleMonth.getMonth() === startMonth.getMonth();
+
+        const year = visibleMonth.getFullYear();
+        const month = visibleMonth.getMonth();
+        const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        for (let blank = 0; blank < firstWeekday; blank += 1) {
+          const empty = document.createElement("span");
+          empty.className = "empty-day";
+          empty.setAttribute("role", "gridcell");
+          calendar.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const date = new Date(year, month, day);
+          const isPast = date < today;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "day available" + (isPast ? " past" : "");
+          button.textContent = String(day);
+          button.setAttribute("role", "gridcell");
+          button.setAttribute(
+            "aria-label",
+            formatDate(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+              (isPast ? ", vergangen" : ", Wunschtermin anfragbar")
+          );
+          button.disabled = isPast;
+
+          if (chosenDate && date.toDateString() === chosenDate.toDateString()) {
+            button.classList.add("selected");
+            button.setAttribute("aria-pressed", "true");
+          } else {
+            button.setAttribute("aria-pressed", "false");
+          }
+
+          if (!button.disabled) {
+            button.addEventListener("click", function () {
+              chosenDate = date;
+              selectedDateLabel.textContent = formatDate(date, {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              });
+              facilitySelect.value = "";
+              loadFacilityAvailability();
+              renderCalendar();
+            });
+          }
+
+          calendar.appendChild(button);
+        }
+
+        nextMonth.disabled = false;
+      }
+
+      previousMonth.addEventListener("click", function () {
+        if (previousMonth.disabled) return;
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+        renderCalendar();
+      });
+
+      nextMonth.addEventListener("click", function () {
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+        renderCalendar();
+      });
+
+      offerChoice.addEventListener("change", function () {
+        facilitySelect.value = "";
+        renderOfferPrograms();
+        loadFacilityAvailability();
+      });
+      programCustom.addEventListener("input", updateRequestButton);
+      facilitySelect.addEventListener("change", function () {
+        updateRequestButton();
+      });
+      document.getElementById("guests").addEventListener("change", function () {
+        if (selectedOffer() === "Grillplatz" && chosenDate) {
+          facilitySelect.value = "";
+          loadFacilityAvailability();
+        }
+      });
+
+      requestButton.addEventListener("click", function () {
+        if (!chosenDate) return;
+        const offer = selectedOffer();
+        const guests = document.getElementById("guests").value;
+        const selectedProgram = programOptions.querySelector('input:checked');
+        const requestFood = document.querySelector('input[name="foodMode"]:checked').value === "request";
+        const menuTotals = calculateMenuTotals();
+        const selectedMenuItems = requestFood ? menuTotals.selections : [];
+        pendingRequest = {
+          offer: offer,
+          offerDetail: offer === "Sonstiges Angebot"
+            ? programCustom.value.trim()
+            : selectedProgram ? selectedProgram.value : "",
+          requestedDate: dateValue(chosenDate),
+          facilityId: offer === "Grillplatz" ? Number(facilitySelect.value) : null,
+          facilityName: offer === "Grillplatz"
+            ? facilitySelect.selectedOptions[0].dataset.facilityName
+            : "",
+          guests: Number(guests),
+          foodMode: requestFood ? "request" : "bring",
+          foodItems: [],
+          menuItems: selectedMenuItems,
+          foodNotes: requestFood ? document.getElementById("foodNotes").value.trim() : "",
+          accessibilityItems: Array.from(document.querySelectorAll('input[name="accessibilityItems"]:checked'))
+            .map(function (item) { return item.value; }),
+          accessibilityNotes: document.getElementById("accessibilityNotes").value.trim()
+        };
+        dialogSummary.textContent =
+          pendingRequest.offer + " · " +
+          (pendingRequest.offerDetail ? pendingRequest.offerDetail + " · " : "") +
+          formatDate(chosenDate, { day: "numeric", month: "long", year: "numeric" }) +
+          (pendingRequest.facilityName ? " · " + pendingRequest.facilityName : "") +
+          " · " + pendingRequest.guests +
+          (pendingRequest.guests === 1 ? " Person" : " Personen") +
+          (selectedMenuItems.length
+            ? ` · Verpflegung inkl. Pfand unverbindlich ca. ${formatPrice(menuTotals.itemTotal + menuTotals.depositTotal)}`
+            : "");
+        successMessage.classList.remove("visible");
+        requestForm.reset();
+        requestForm.querySelector('button[type="submit"]').disabled = false;
+        requestDialog.showModal();
+      });
+
+      foodModeInputs.forEach(function (input) {
+        input.addEventListener("change", updateFoodRequestOptions);
+      });
+
+      fetch("/api/events")
+        .then(function (response) {
+          if (!response.ok) throw new Error("Veranstaltungen konnten nicht geladen werden.");
+          return response.json();
+        })
+        .then(function (result) {
+          eventsList.replaceChildren();
+          for (const event of result.events) {
+            const card = document.createElement("article");
+            card.className = "event-card";
+            if (event.imageUrl) {
+              const image = document.createElement("img");
+              image.src = event.imageUrl;
+              image.alt = "";
+              image.loading = "lazy";
+              image.referrerPolicy = "no-referrer";
+              image.addEventListener("error", function () {
+                const error = document.createElement("span");
+                error.className = "event-image-error";
+                error.textContent = "Das Veranstaltungsbild ist momentan nicht verfügbar.";
+                image.replaceWith(error);
+              }, { once: true });
+              card.appendChild(image);
+            }
+            const content = document.createElement("div");
+            content.className = "event-card-content";
+            const date = document.createElement("time");
+            date.dateTime = event.eventDate;
+            date.textContent = new Intl.DateTimeFormat("de-DE", {
+              weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+            }).format(new Date(`${event.eventDate}T12:00:00Z`));
+            const title = document.createElement("h3");
+            title.textContent = event.title;
+            const description = document.createElement("p");
+            description.textContent = event.body;
+            content.append(date, title, description);
+            card.appendChild(content);
+            eventsList.appendChild(card);
+          }
+          eventsStatus.textContent = result.events.length
+            ? ""
+            : "Zurzeit sind keine Veranstaltungen öffentlich angekündigt.";
+        })
+        .catch(function () {
+          eventsStatus.textContent = "Veranstaltungen konnten nicht geladen werden. Bitte lade die Seite erneut.";
+        });
+
+      fetch("/api/menu")
+        .then(function (response) {
+          if (!response.ok) throw new Error("Die Angebotspreise konnten nicht geladen werden.");
+          return response.json();
+        })
+        .then(function (result) {
+          renderMenu(result.items);
+        })
+        .catch(function () {
+          menuCatalog.replaceChildren();
+          const error = document.createElement("p");
+          error.className = "menu-empty";
+          error.textContent = "Die Angebotspreise sind gerade nicht erreichbar. Bitte lade die Seite erneut.";
+          menuCatalog.appendChild(error);
+        });
+
+      document.getElementById("closeDialog").addEventListener("click", function () {
+        requestDialog.close();
+      });
+
+      requestDialog.addEventListener("click", function (event) {
+        if (event.target === requestDialog) requestDialog.close();
+      });
+
+      requestForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!pendingRequest) return;
+
+        const submitButton = requestForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        successMessage.classList.remove("visible", "error");
+        const formData = new FormData(requestForm);
+        const payload = {
+          ...pendingRequest,
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: formData.get("phone")
+        };
+
+        try {
+          const response = await fetch(familyBooking ? "/api/guest/bookings" : "/api/bookings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok) {
+            if (response.status === 409) {
+              facilitySelect.value = "";
+              await loadFacilityAvailability();
+            }
+            throw new Error(result.error || "Die Anfrage konnte nicht gespeichert werden.");
+          }
+          successMessage.textContent = result.message + " Referenz: " + result.id.slice(0, 8);
+          if (familyBooking) {
+            const back = document.createElement("a");
+            back.href = "/gast";
+            back.textContent = " Zurück zum Familienkonto";
+            successMessage.appendChild(back);
+          }
+          successMessage.classList.add("visible");
+          requestForm.reset();
+          pendingRequest = null;
+        } catch (error) {
+          successMessage.textContent = error.message || "Der lokale Server ist nicht erreichbar.";
+          successMessage.classList.add("visible", "error");
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      updateFoodRequestOptions();
+      renderCalendar();
+      loadFacilityAvailability();
+    }());
+  </script>
+</body>
+</html>
