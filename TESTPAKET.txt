@@ -1,0 +1,48 @@
+ErlebnisWald Trappenkamp - lokales Testpaket
+
+START
+1. Das ZIP vollstaendig entpacken (nicht aus der ZIP-Vorschau starten).
+2. start-testpaket.bat doppelklicken.
+3. Die Buchungsseite oeffnet sich im Browser.
+
+ZUGAENGE
+Buchungsseite:       http://127.0.0.1:4178/
+Familienportal:      http://127.0.0.1:4178/gast
+Mitarbeiterbereich:  http://127.0.0.1:4178/team
+Admin-E-Mail:        test-admin@example.invalid
+Passwort:            Trappenkamp-Test-2026!
+Familien-E-Mail:     test-familie@example.invalid
+Familien-Passwort:   Trappenkamp-Familie-2026!
+
+Das Admin-Testkonto kann alle Verwaltungsbereiche aufrufen und unter
+Verwaltung > Familienportal Mitteilungen veroeffentlichen sowie Familienfeedback
+bearbeiten. Das Familienkonto zeigt eine vergangene, bestaetigte Platzbuchung
+mit Verpflegung, Beispiel-News und eine offene Demo-Nachricht. Es kann
+Veranstaltungen und neue Sortimentsartikel sehen sowie eigene Ideen oder
+Eventwuensche senden. Weitere Beispieldaten umfassen Buchungsanfragen, Bestand,
+Fahrzeug, Einkaufsbedarf und eine Aufgabe. Node.js und die benoetigten Pakete
+sind im ZIP enthalten; eine separate Installation ist nicht erforderlich.
+
+Bei bestaetigten Huettenbuchungen verlangt die Schluesseluebergabe den Namen
+der empfangenden erwachsenen Person. Optional laesst sich markieren, ob ein
+Ausweis vorgezeigt wurde. Es werden keine Ausweisnummern oder -bilder erfasst.
+
+PASSWORT VERGESSEN
+Ein Admin kann unter Verwaltung > Konten (Mitarbeiter) oder im Familienportal
+(Familienkonto) ein zufaelliges temporaeres Kennwort erzeugen. Es wird nur
+einmal angezeigt und muss ueber einen separaten sicheren Weg weitergegeben
+werden. Beim naechsten Login muss die Person ein eigenes Passwort mit mindestens
+12 Zeichen festlegen. Es gibt keinen E-Mail-Versand oder Self-Service-Reset.
+Wenn das einzige Admin-Konto gesperrt ist, kann kein eingeloggter Admin einen
+Reset ausfuehren; im lokalen Testpaket stehen die Admin-Demozugangsdaten oben.
+
+DATENSCHUTZ UND TESTSICHERHEIT
+- Alle Daten werden in testdaten/bookings.sqlite in diesem Paket gespeichert.
+- Die bestehende Datenbank des Projekts wird nicht verwendet oder veraendert.
+- Der Server ist nur auf diesem Computer unter 127.0.0.1 erreichbar.
+- Familienkonten und Mitarbeiterkonten sind getrennt. Es werden keine
+  Kinderkonten oder Kinderdaten angelegt.
+- Das Paket enthaelt Node.js fuer Windows 64-bit.
+- Die Zugangsdaten sind ausschliesslich fuer dieses lokale Testpaket bestimmt.
+- Keine echten Personen- oder Betriebsdaten in die Testdatenbank eintragen.
+- Zum Beenden im Serverfenster Strg+C druecken.
